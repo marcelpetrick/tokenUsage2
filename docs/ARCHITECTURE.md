@@ -46,6 +46,13 @@ C4Context
     Rel(tu2, opencode, "Reads", "SQLite, read-only")
     Rel(tu2, procfs, "Scans", "read-only")
     Rel(tu2, status, "Polls when enabled", "HTTPS, bounded")
+
+    UpdateRelStyle(dev, tu2, $offsetX="-100", $offsetY="-100")
+    UpdateRelStyle(tu2, claude, $offsetX="-40", $offsetY="10")
+    UpdateRelStyle(tu2, codex, $offsetX="10", $offsetY="-60")
+    UpdateRelStyle(tu2, opencode, $offsetX="-150", $offsetY="-90")
+    UpdateRelStyle(tu2, procfs, $offsetX="10", $offsetY="140")
+    UpdateRelStyle(tu2, status, $offsetX="-100", $offsetY="240")
 ```
 
 The only network access is the opt-in provider-status poll, which sends no
@@ -76,6 +83,9 @@ C4Container
     Rel(cli, config, "Reads")
     Rel(cli, sources, "Tails incrementally", "read-only")
     Rel(cli, status, "Polls in a background thread", "HTTPS")
+
+    UpdateRelStyle(cli, archive, $offsetX="-50", $offsetY="-65")
+    UpdateRelStyle(cli, status, $offsetX="-200", $offsetY="-60")
 ```
 
 Several dashboards may share one archive. Each writer takes the write lock,
