@@ -101,3 +101,60 @@ def test_codex_reconciliation_ignores_a_non_text_sqlite_home(tmp_path: Path) -> 
     assert reconcile(account, [increment("codex:t:100", 100)]) == (
         "parsed 100 vs Codex threads.tokens_used 100 (+0.0%)"
     )
+
+
+def _threads(path: Path, rows: list[tuple[str, int | None]]) -> None:
+    with closing(sqlite3.connect(path)) as connection, connection:
+        connection.execute("CREATE TABLE threads (id TEXT, tokens_used INTEGER)")
+        connection.executemany("INSERT INTO threads VALUES (?, ?)", rows)
+
+
+def test_codex_reconciliation_reports_the_signed_difference(tmp_path: Path) -> None:
+    # A thread without a count adds nothing to Codex's total, but its events
+    # still count as parsed.
+    _threads(tmp_path / "state_5.sqlite", [("t", 150), ("z", None)])
+    account = Account("codex:x", Tool.CODEX, tmp_path, "x")
+    events = [increment("codex:t:150", 150), increment("codex:z:6", 6, "z")]
+    assert reconcile(account, events) == "parsed 156 vs Codex threads.tokens_used 150 (+4.0%)"
+    assert reconcile(account, [increment("codex:t:120", 120)]) == (
+        "parsed 120 vs Codex threads.tokens_used 150 (-20.0%)"
+    )
+
+
+def test_codex_reconciliation_sums_every_increment_before_the_last_restart(
+    tmp_path: Path,
+) -> None:
+    _threads(tmp_path / "state_5.sqlite", [("t", 30), ("u", 7)])
+    account = Account("codex:x", Tool.CODEX, tmp_path, "x")
+    events = [
+        # The newest restart is seen first: an older increment that follows
+        # must not lower the thread's restart count.
+        increment("codex:t:30:r2", 30),
+        increment("codex:t:1000:r1", 1000),
+        increment("codex:t:500", 500),
+        increment("codex:u:7:r1", 7, "u"),
+        increment("codex:u:40", 40, "u"),
+    ]
+    assert reconcile(account, events) == (
+        "parsed 37 vs Codex threads.tokens_used 37 (+0.0%); "
+        "1.5k more before compaction restarted the count in 2 threads"
+    )
+
+
+def test_codex_reconciliation_prefers_the_newest_numeric_state_database(tmp_path: Path) -> None:
+    # Codex names its database after the schema version; a numeric version
+    # outranks any other name, and the highest version wins.
+    _threads(tmp_path / "state_0.sqlite", [("t", 10)])
+    _threads(tmp_path / "state_backup.sqlite", [("t", 99)])
+    account = Account("codex:x", Tool.CODEX, tmp_path, "x")
+    assert reconcile(account, [increment("codex:t:10", 10)]) == (
+        "parsed 10 vs Codex threads.tokens_used 10 (+0.0%)"
+    )
+    for version in (2, 10, 9):
+        _threads(tmp_path / f"state_{version}.sqlite", [("t", version)])
+    assert reconcile(account, [increment("codex:t:10", 10)]) == (
+        "parsed 10 vs Codex threads.tokens_used 10 (+0.0%)"
+    )
+    assert reconcile(account, [increment("codex:t:9", 9)]) == (
+        "parsed 9 vs Codex threads.tokens_used 10 (-10.0%)"
+    )
