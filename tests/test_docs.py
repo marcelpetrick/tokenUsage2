@@ -56,3 +56,31 @@ def test_markdown_has_no_trailing_whitespace() -> None:
             number for number, line in enumerate(lines, 1) if line.rstrip("\r\n") != line.rstrip()
         ]
         assert not trailing, f"trailing whitespace in {path.relative_to(ROOT)}: {trailing}"
+
+
+def _anchors(path: Path) -> set[str]:
+    """GitHub's heading anchors: lower-case, punctuation dropped, spaces to hyphens."""
+    anchors: set[str] = set()
+    seen: dict[str, int] = {}
+    for line in _body(path):
+        if match := re.match(r"^#+ (.+)$", line):
+            text = re.sub(r"`|\*\*|\[([^\]]*)\]\([^)]*\)", r"\1", match.group(1).strip())
+            slug = re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
+            count = seen.get(slug, 0)
+            seen[slug] = count + 1
+            anchors.add(slug if count == 0 else f"{slug}-{count}")
+    return anchors
+
+
+def test_every_local_markdown_anchor_resolves() -> None:
+    for path in MARKDOWN:
+        for target in LINK.findall("\n".join(_body(path))):
+            if target.startswith(("http://", "https://", "mailto:")) or "#" not in target:
+                continue
+            relative, anchor = target.split("#", 1)
+            document = (path.parent / relative) if relative else path
+            if document.suffix != ".md":
+                continue
+            assert anchor in _anchors(document), (
+                f"missing anchor {target!r} in {path.relative_to(ROOT)}"
+            )
