@@ -1,0 +1,1332 @@
+{
+  "generated_at": "2026-09-10T12:00:00+00:00",
+  "period": "week",
+  "group": "account",
+  "metric": "cost",
+  "totals": {
+    "today": {
+      "calls": 133,
+      "input": 547241,
+      "cache_read": 10511151,
+      "cache_write": 115950,
+      "output": 193094,
+      "reasoning": 26673,
+      "unsplit": 0,
+      "cache_write_1h": 115950,
+      "cost": 15.437446700000002,
+      "unpriced": 767807,
+      "total": 11367436
+    },
+    "week": {
+      "calls": 1530,
+      "input": 6392602,
+      "cache_read": 117537494,
+      "cache_write": 1305381,
+      "output": 2280207,
+      "reasoning": 324175,
+      "unsplit": 0,
+      "cache_write_1h": 1305381,
+      "cost": 159.07363669999995,
+      "unpriced": 10009429,
+      "total": 127515684
+    },
+    "month": {
+      "calls": 3347,
+      "input": 14764013,
+      "cache_read": 262349574,
+      "cache_write": 2759112,
+      "output": 5073265,
+      "reasoning": 744160,
+      "unsplit": 0,
+      "cache_write_1h": 2759112,
+      "cost": 360.35996149999994,
+      "unpriced": 21410259,
+      "total": 284945964
+    },
+    "all": {
+      "calls": 17696,
+      "input": 70794980,
+      "cache_read": 1423249718,
+      "cache_write": 15632942,
+      "output": 26520600,
+      "reasoning": 3645132,
+      "unsplit": 342368532,
+      "cache_write_1h": 15632942,
+      "cost": 1632.9501183000002,
+      "unpriced": 471941000,
+      "total": 1878566772
+    }
+  },
+  "rate_tokens_per_minute": 55515.8,
+  "fresh_rate_tokens_per_minute": 3925.0,
+  "rate": {
+    "window_seconds": 300,
+    "requests": 3,
+    "tokens": {
+      "input": 13740,
+      "cache_read": 257954,
+      "cache_write": 0,
+      "output": 5885,
+      "reasoning": 468,
+      "fresh": 19625,
+      "total": 277579
+    },
+    "tokens_per_minute": {
+      "input": 2748.0,
+      "cache_read": 51590.8,
+      "cache_write": 0.0,
+      "output": 1177.0,
+      "reasoning": 93.6,
+      "fresh": 3925.0,
+      "total": 55515.8
+    }
+  },
+  "provider_status": [],
+  "accounts": [
+    {
+      "id": "claude:~/.claude",
+      "label": "claude",
+      "tool": "claude",
+      "identity": "you@example.com",
+      "plan": "max 20x",
+      "running": 2,
+      "archived": false,
+      "last_request": "2026-09-10T11:59:10+00:00",
+      "today": {
+        "calls": 65,
+        "input": 12498,
+        "cache_read": 5937674,
+        "cache_write": 115950,
+        "output": 85801,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 115950,
+        "cost": 4.716108700000001,
+        "unpriced": 767807,
+        "total": 6151923
+      },
+      "week": {
+        "calls": 791,
+        "input": 162469,
+        "cache_read": 66754954,
+        "cache_write": 1305381,
+        "output": 997660,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 1305381,
+        "cost": 49.3030535,
+        "unpriced": 10009429,
+        "total": 69220464
+      },
+      "month": {
+        "calls": 1637,
+        "input": 331022,
+        "cache_read": 139633835,
+        "cache_write": 2759112,
+        "output": 2071380,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 2759112,
+        "cost": 101.05656789999996,
+        "unpriced": 21410259,
+        "total": 144795349
+      },
+      "all": {
+        "calls": 9435,
+        "input": 1884977,
+        "cache_read": 820084126,
+        "cache_write": 15632942,
+        "output": 12004875,
+        "reasoning": 0,
+        "unsplit": 342368532,
+        "cache_write_1h": 15632942,
+        "cost": 575.0168935000002,
+        "unpriced": 471941000,
+        "total": 1191975452
+      },
+      "quotas": [
+        {
+          "window": "5h",
+          "used_percent": 38,
+          "rolled": false,
+          "resets_at": "2026-09-10T13:40:00+00:00",
+          "observed_at": "2026-09-10T11:59:30+00:00",
+          "source": "demo"
+        },
+        {
+          "window": "week",
+          "used_percent": 49,
+          "rolled": false,
+          "resets_at": "2026-09-13T16:00:00+00:00",
+          "observed_at": "2026-09-10T11:59:30+00:00",
+          "source": "demo"
+        }
+      ]
+    },
+    {
+      "id": "codex:~/.codex",
+      "label": "codex",
+      "tool": "codex",
+      "identity": "you@example.com",
+      "plan": "plus",
+      "running": 1,
+      "archived": false,
+      "last_request": "2026-09-10T11:57:51+00:00",
+      "today": {
+        "calls": 32,
+        "input": 222837,
+        "cache_read": 1986695,
+        "cache_write": 0,
+        "output": 54215,
+        "reasoning": 12697,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 2.7703260000000007,
+        "unpriced": 0,
+        "total": 2263747
+      },
+      "week": {
+        "calls": 445,
+        "input": 3751630,
+        "cache_read": 31126578,
+        "cache_write": 0,
+        "output": 792823,
+        "reasoning": 198867,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 43.313611199999954,
+        "unpriced": 0,
+        "total": 35671031
+      },
+      "month": {
+        "calls": 1041,
+        "input": 8836521,
+        "cache_read": 75846699,
+        "cache_write": 0,
+        "output": 1867693,
+        "reasoning": 460046,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 103.03862360000018,
+        "unpriced": 0,
+        "total": 86550913
+      },
+      "all": {
+        "calls": 6401,
+        "input": 53012453,
+        "cache_read": 474245732,
+        "cache_write": 0,
+        "output": 11318465,
+        "reasoning": 2851770,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 628.1174048,
+        "unpriced": 0,
+        "total": 538576650
+      },
+      "quotas": [
+        {
+          "window": "5h",
+          "used_percent": 81,
+          "rolled": false,
+          "resets_at": "2026-09-10T13:08:20+00:00",
+          "observed_at": "2026-09-10T11:59:30+00:00",
+          "source": "demo"
+        },
+        {
+          "window": "week",
+          "used_percent": 13,
+          "rolled": false,
+          "resets_at": "2026-09-15T12:00:00+00:00",
+          "observed_at": "2026-09-10T11:59:30+00:00",
+          "source": "demo"
+        }
+      ]
+    },
+    {
+      "id": "codex:~/.codex-work",
+      "label": "codex-work",
+      "tool": "codex",
+      "identity": "you@work.example",
+      "plan": "team",
+      "running": 0,
+      "archived": false,
+      "last_request": "2026-09-10T11:42:15+00:00",
+      "today": {
+        "calls": 33,
+        "input": 279998,
+        "cache_read": 2586782,
+        "cache_write": 0,
+        "output": 51285,
+        "reasoning": 13976,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 7.9510119999999995,
+        "unpriced": 0,
+        "total": 2918065
+      },
+      "week": {
+        "calls": 279,
+        "input": 2279626,
+        "cache_read": 19655962,
+        "cache_write": 0,
+        "output": 480095,
+        "reasoning": 125308,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 66.45697200000002,
+        "unpriced": 0,
+        "total": 22415683
+      },
+      "month": {
+        "calls": 649,
+        "input": 5334688,
+        "cache_read": 46869040,
+        "cache_write": 0,
+        "output": 1120977,
+        "reasoning": 284114,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 156.2647699999998,
+        "unpriced": 0,
+        "total": 53324705
+      },
+      "all": {
+        "calls": 1766,
+        "input": 14467336,
+        "cache_read": 128919860,
+        "cache_write": 0,
+        "output": 3124452,
+        "reasoning": 793362,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 429.81582000000003,
+        "unpriced": 0,
+        "total": 146511648
+      },
+      "quotas": [
+        {
+          "window": "5h",
+          "used_percent": 27,
+          "rolled": false,
+          "resets_at": "2026-09-10T14:30:00+00:00",
+          "observed_at": "2026-09-10T11:59:30+00:00",
+          "source": "demo"
+        },
+        {
+          "window": "week",
+          "used_percent": 4,
+          "rolled": false,
+          "resets_at": "2026-09-17T07:00:00+00:00",
+          "observed_at": "2026-09-10T11:59:30+00:00",
+          "source": "demo"
+        }
+      ]
+    },
+    {
+      "id": "opencode:~/.local/share/opencode/opencode.db",
+      "label": "opencode",
+      "tool": "opencode",
+      "identity": null,
+      "plan": null,
+      "running": 0,
+      "archived": false,
+      "last_request": "2026-09-10T09:53:56+00:00",
+      "today": {
+        "calls": 3,
+        "input": 31908,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 1793,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 33701
+      },
+      "week": {
+        "calls": 15,
+        "input": 198877,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 9629,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 208506
+      },
+      "month": {
+        "calls": 20,
+        "input": 261782,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 13215,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 274997
+      },
+      "all": {
+        "calls": 94,
+        "input": 1430214,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 72808,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 1503022
+      },
+      "quotas": []
+    }
+  ],
+  "buckets": [
+    {
+      "start": "2026-06-08",
+      "label": "week 24 \u00b7 08 Jun - 14 Jun",
+      "total": {
+        "calls": 48,
+        "input": 364270,
+        "cache_read": 3691807,
+        "cache_write": 0,
+        "output": 83964,
+        "reasoning": 18116,
+        "unsplit": 68576011,
+        "cache_write_1h": 0,
+        "cost": 4.613082800000001,
+        "unpriced": 68576011,
+        "total": 72716052
+      },
+      "cache_share": 0.9102,
+      "groups": {
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 68576011,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 68576011,
+          "total": 68576011
+        },
+        "codex": {
+          "calls": 48,
+          "input": 364270,
+          "cache_read": 3691807,
+          "cache_write": 0,
+          "output": 83964,
+          "reasoning": 18116,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 4.613082800000001,
+          "unpriced": 0,
+          "total": 4140041
+        }
+      }
+    },
+    {
+      "start": "2026-06-15",
+      "label": "week 25 \u00b7 15 Jun - 21 Jun",
+      "total": {
+        "calls": 399,
+        "input": 3188595,
+        "cache_read": 29374891,
+        "cache_write": 0,
+        "output": 709400,
+        "reasoning": 172123,
+        "unsplit": 99830775,
+        "cache_write_1h": 0,
+        "cost": 38.69233640000001,
+        "unpriced": 99830775,
+        "total": 133103661
+      },
+      "cache_share": 0.9021,
+      "groups": {
+        "codex": {
+          "calls": 399,
+          "input": 3188595,
+          "cache_read": 29374891,
+          "cache_write": 0,
+          "output": 709400,
+          "reasoning": 172123,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 38.69233640000001,
+          "unpriced": 0,
+          "total": 33272886
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 99830775,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 99830775,
+          "total": 99830775
+        }
+      }
+    },
+    {
+      "start": "2026-06-22",
+      "label": "week 26 \u00b7 22 Jun - 28 Jun",
+      "total": {
+        "calls": 451,
+        "input": 3545658,
+        "cache_read": 32656140,
+        "cache_write": 0,
+        "output": 800584,
+        "reasoning": 197463,
+        "unsplit": 136270227,
+        "cache_write_1h": 0,
+        "cost": 43.256768,
+        "unpriced": 136270227,
+        "total": 173272609
+      },
+      "cache_share": 0.9021,
+      "groups": {
+        "codex": {
+          "calls": 451,
+          "input": 3545658,
+          "cache_read": 32656140,
+          "cache_write": 0,
+          "output": 800584,
+          "reasoning": 197463,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 43.256768,
+          "unpriced": 0,
+          "total": 37002382
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 136270227,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 136270227,
+          "total": 136270227
+        }
+      }
+    },
+    {
+      "start": "2026-06-29",
+      "label": "week 27 \u00b7 29 Jun - 05 Jul",
+      "total": {
+        "calls": 542,
+        "input": 1866180,
+        "cache_read": 44567860,
+        "cache_write": 504754,
+        "output": 823000,
+        "reasoning": 101973,
+        "unsplit": 37691519,
+        "cache_write_1h": 504754,
+        "cost": 41.63106990000001,
+        "unpriced": 41614520,
+        "total": 85453313
+      },
+      "cache_share": 0.9495,
+      "groups": {
+        "codex": {
+          "calls": 220,
+          "input": 1800482,
+          "cache_read": 16878140,
+          "cache_write": 0,
+          "output": 400227,
+          "reasoning": 101973,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 21.957724000000006,
+          "unpriced": 0,
+          "total": 19078849
+        },
+        "claude": {
+          "calls": 322,
+          "input": 65698,
+          "cache_read": 27689720,
+          "cache_write": 504754,
+          "output": 422773,
+          "reasoning": 0,
+          "unsplit": 37691519,
+          "cache_write_1h": 504754,
+          "cost": 19.6733459,
+          "unpriced": 41614520,
+          "total": 66374464
+        }
+      }
+    },
+    {
+      "start": "2026-07-06",
+      "label": "week 28 \u00b7 06 Jul - 12 Jul",
+      "total": {
+        "calls": 1075,
+        "input": 3343578,
+        "cache_read": 91704848,
+        "cache_write": 1184215,
+        "output": 1555761,
+        "reasoning": 171040,
+        "unsplit": 0,
+        "cache_write_1h": 1184215,
+        "cost": 81.52221320000004,
+        "unpriced": 10027919,
+        "total": 97788402
+      },
+      "cache_share": 0.9529,
+      "groups": {
+        "claude": {
+          "calls": 703,
+          "input": 138229,
+          "cache_read": 62954609,
+          "cache_write": 1184215,
+          "output": 891747,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 1184215,
+          "cost": 43.9204416,
+          "unpriced": 10027919,
+          "total": 65168800
+        },
+        "codex": {
+          "calls": 372,
+          "input": 3205349,
+          "cache_read": 28750239,
+          "cache_write": 0,
+          "output": 664014,
+          "reasoning": 171040,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 37.60177160000004,
+          "unpriced": 0,
+          "total": 32619602
+        }
+      }
+    },
+    {
+      "start": "2026-07-13",
+      "label": "week 29 \u00b7 13 Jul - 19 Jul",
+      "total": {
+        "calls": 938,
+        "input": 4515861,
+        "cache_read": 74528674,
+        "cache_write": 706646,
+        "output": 1453707,
+        "reasoning": 249918,
+        "unsplit": 0,
+        "cache_write_1h": 706646,
+        "cost": 76.49630429999996,
+        "unpriced": 5633560,
+        "total": 81204888
+      },
+      "cache_share": 0.9345,
+      "groups": {
+        "codex": {
+          "calls": 529,
+          "input": 4310556,
+          "cache_read": 39452111,
+          "cache_write": 0,
+          "output": 957451,
+          "reasoning": 249918,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 52.172088399999964,
+          "unpriced": 0,
+          "total": 44720118
+        },
+        "claude": {
+          "calls": 400,
+          "input": 81316,
+          "cache_read": 35076563,
+          "cache_write": 706646,
+          "output": 488207,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 706646,
+          "cost": 24.32421589999999,
+          "unpriced": 5633560,
+          "total": 36352732
+        },
+        "opencode": {
+          "calls": 9,
+          "input": 123989,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 8049,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 132038
+        }
+      }
+    },
+    {
+      "start": "2026-07-20",
+      "label": "week 30 \u00b7 20 Jul - 26 Jul",
+      "total": {
+        "calls": 1179,
+        "input": 3903981,
+        "cache_read": 98400981,
+        "cache_write": 1100666,
+        "output": 1686544,
+        "reasoning": 200870,
+        "unsplit": 0,
+        "cache_write_1h": 1100666,
+        "cost": 87.8362804,
+        "unpriced": 9186614,
+        "total": 105092172
+      },
+      "cache_share": 0.9516,
+      "groups": {
+        "claude": {
+          "calls": 720,
+          "input": 138015,
+          "cache_read": 64645843,
+          "cache_write": 1100666,
+          "output": 901792,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 1100666,
+          "cost": 44.06828919999999,
+          "unpriced": 9186614,
+          "total": 66786316
+        },
+        "codex": {
+          "calls": 452,
+          "input": 3673059,
+          "cache_read": 33755138,
+          "cache_write": 0,
+          "output": 778685,
+          "reasoning": 200870,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 43.76799120000002,
+          "unpriced": 0,
+          "total": 38206882
+        },
+        "opencode": {
+          "calls": 7,
+          "input": 92907,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 6067,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 98974
+        }
+      }
+    },
+    {
+      "start": "2026-07-27",
+      "label": "week 31 \u00b7 27 Jul - 02 Aug",
+      "total": {
+        "calls": 1395,
+        "input": 3492751,
+        "cache_read": 117169250,
+        "cache_write": 1675121,
+        "output": 1971539,
+        "reasoning": 159447,
+        "unsplit": 0,
+        "cache_write_1h": 1675121,
+        "cost": 98.26255750000004,
+        "unpriced": 16001307,
+        "total": 124308661
+      },
+      "cache_share": 0.9578,
+      "groups": {
+        "claude": {
+          "calls": 1031,
+          "input": 207312,
+          "cache_read": 91744963,
+          "cache_write": 1675121,
+          "output": 1348000,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 1675121,
+          "cost": 63.79766270000003,
+          "unpriced": 16001307,
+          "total": 94975396
+        },
+        "opencode": {
+          "calls": 17,
+          "input": 257889,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 14290,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 272179
+        },
+        "codex": {
+          "calls": 347,
+          "input": 3027550,
+          "cache_read": 25424287,
+          "cache_write": 0,
+          "output": 609249,
+          "reasoning": 159447,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 34.46489480000002,
+          "unpriced": 0,
+          "total": 29061086
+        }
+      }
+    },
+    {
+      "start": "2026-08-03",
+      "label": "week 32 \u00b7 03 Aug - 09 Aug",
+      "total": {
+        "calls": 1708,
+        "input": 5856335,
+        "cache_read": 137299942,
+        "cache_write": 1778324,
+        "output": 2525979,
+        "reasoning": 307005,
+        "unsplit": 0,
+        "cache_write_1h": 1778324,
+        "cost": 129.12910219999998,
+        "unpriced": 13410845,
+        "total": 147460580
+      },
+      "cache_share": 0.9473,
+      "groups": {
+        "codex": {
+          "calls": 690,
+          "input": 5662414,
+          "cache_read": 50977523,
+          "cache_write": 0,
+          "output": 1232901,
+          "reasoning": 307005,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 67.69868519999996,
+          "unpriced": 0,
+          "total": 57872838
+        },
+        "claude": {
+          "calls": 1018,
+          "input": 193921,
+          "cache_read": 86322419,
+          "cache_write": 1778324,
+          "output": 1293078,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 1778324,
+          "cost": 61.430417000000006,
+          "unpriced": 13410845,
+          "total": 89587742
+        }
+      }
+    },
+    {
+      "start": "2026-08-10",
+      "label": "week 33 \u00b7 10 Aug - 16 Aug",
+      "total": {
+        "calls": 2129,
+        "input": 7744596,
+        "cache_read": 173413313,
+        "cache_write": 1964014,
+        "output": 3202998,
+        "reasoning": 417066,
+        "unsplit": 0,
+        "cache_write_1h": 1964014,
+        "cost": 188.56747689999997,
+        "unpriced": 15988269,
+        "total": 186324921
+      },
+      "cache_share": 0.947,
+      "groups": {
+        "claude": {
+          "calls": 1234,
+          "input": 250286,
+          "cache_read": 106993452,
+          "cache_write": 1964014,
+          "output": 1592923,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 1964014,
+          "cost": 75.60012429999999,
+          "unpriced": 15988269,
+          "total": 110800675
+        },
+        "codex": {
+          "calls": 730,
+          "input": 6031920,
+          "cache_read": 54406014,
+          "cache_write": 0,
+          "output": 1300833,
+          "reasoning": 333783,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 71.9067456,
+          "unpriced": 0,
+          "total": 61738767
+        },
+        "codex-work": {
+          "calls": 160,
+          "input": 1380626,
+          "cache_read": 12013847,
+          "cache_write": 0,
+          "output": 304810,
+          "reasoning": 83283,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 41.06060699999999,
+          "unpriced": 0,
+          "total": 13699283
+        },
+        "opencode": {
+          "calls": 5,
+          "input": 81764,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 4432,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 86196
+        }
+      }
+    },
+    {
+      "start": "2026-08-17",
+      "label": "week 34 \u00b7 17 Aug - 23 Aug",
+      "total": {
+        "calls": 1994,
+        "input": 8055461,
+        "cache_read": 159819468,
+        "cache_write": 1811814,
+        "output": 3000882,
+        "reasoning": 411071,
+        "unsplit": 0,
+        "cache_write_1h": 1811814,
+        "cost": 215.1840133000001,
+        "unpriced": 16295839,
+        "total": 172687625
+      },
+      "cache_share": 0.9419,
+      "groups": {
+        "opencode": {
+          "calls": 10,
+          "input": 148748,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 7583,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 156331
+        },
+        "claude": {
+          "calls": 1054,
+          "input": 216692,
+          "cache_read": 91626302,
+          "cache_write": 1811814,
+          "output": 1352974,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 1811814,
+          "cost": 61.98284030000008,
+          "unpriced": 16295839,
+          "total": 95007782
+        },
+        "codex-work": {
+          "calls": 427,
+          "input": 3474587,
+          "cache_read": 31174001,
+          "cache_write": 0,
+          "output": 760180,
+          "reasoning": 192524,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 103.92887100000002,
+          "unpriced": 0,
+          "total": 35408768
+        },
+        "codex": {
+          "calls": 503,
+          "input": 4215434,
+          "cache_read": 37019165,
+          "cache_write": 0,
+          "output": 880145,
+          "reasoning": 218547,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 49.27230199999999,
+          "unpriced": 0,
+          "total": 42114744
+        }
+      }
+    },
+    {
+      "start": "2026-08-24",
+      "label": "week 35 \u00b7 24 Aug - 30 Aug",
+      "total": {
+        "calls": 2121,
+        "input": 8756620,
+        "cache_read": 169351922,
+        "cache_write": 1794181,
+        "output": 3110343,
+        "reasoning": 425296,
+        "unsplit": 0,
+        "cache_write_1h": 1794181,
+        "cost": 227.77352799999994,
+        "unpriced": 14902076,
+        "total": 183013066
+      },
+      "cache_share": 0.9414,
+      "groups": {
+        "claude": {
+          "calls": 1106,
+          "input": 218196,
+          "cache_read": 95748657,
+          "cache_write": 1794181,
+          "output": 1394387,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 1794181,
+          "cost": 66.12713439999996,
+          "unpriced": 14902076,
+          "total": 99155421
+        },
+        "codex-work": {
+          "calls": 453,
+          "input": 3637543,
+          "cache_read": 33364856,
+          "cache_write": 0,
+          "output": 804136,
+          "reasoning": 199246,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 109.94708600000001,
+          "unpriced": 0,
+          "total": 37806535
+        },
+        "opencode": {
+          "calls": 26,
+          "input": 463135,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 19172,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 482307
+        },
+        "codex": {
+          "calls": 536,
+          "input": 4437746,
+          "cache_read": 40238409,
+          "cache_write": 0,
+          "output": 892648,
+          "reasoning": 226050,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 51.699307599999976,
+          "unpriced": 0,
+          "total": 45568803
+        }
+      }
+    },
+    {
+      "start": "2026-08-31",
+      "label": "week 36 \u00b7 31 Aug - 06 Sep",
+      "total": {
+        "calls": 2187,
+        "input": 9768492,
+        "cache_read": 173733128,
+        "cache_write": 1807826,
+        "output": 3315692,
+        "reasoning": 489569,
+        "unsplit": 0,
+        "cache_write_1h": 1807826,
+        "cost": 240.91174869999986,
+        "unpriced": 14193609,
+        "total": 188625138
+      },
+      "cache_share": 0.9375,
+      "groups": {
+        "codex": {
+          "calls": 679,
+          "input": 5797790,
+          "cache_read": 50495290,
+          "cache_write": 0,
+          "output": 1215541,
+          "reasoning": 296568,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 67.70009599999997,
+          "unpriced": 0,
+          "total": 57508621
+        },
+        "claude": {
+          "calls": 1056,
+          "input": 212843,
+          "cache_read": 90526644,
+          "cache_write": 1807826,
+          "output": 1321334,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 1807826,
+          "cost": 64.78936869999986,
+          "unpriced": 14193609,
+          "total": 93868647
+        },
+        "codex-work": {
+          "calls": 447,
+          "input": 3694954,
+          "cache_read": 32711194,
+          "cache_write": 0,
+          "output": 775231,
+          "reasoning": 193001,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 108.42228400000005,
+          "unpriced": 0,
+          "total": 37181379
+        },
+        "opencode": {
+          "calls": 5,
+          "input": 62905,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 3586,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 66491
+        }
+      }
+    },
+    {
+      "start": "2026-09-07",
+      "label": "week 37 \u00b7 07 Sep - 13 Sep",
+      "total": {
+        "calls": 1530,
+        "input": 6392602,
+        "cache_read": 117537494,
+        "cache_write": 1305381,
+        "output": 2280207,
+        "reasoning": 324175,
+        "unsplit": 0,
+        "cache_write_1h": 1305381,
+        "cost": 159.07363669999995,
+        "unpriced": 10009429,
+        "total": 127515684
+      },
+      "cache_share": 0.9385,
+      "groups": {
+        "claude": {
+          "calls": 791,
+          "input": 162469,
+          "cache_read": 66754954,
+          "cache_write": 1305381,
+          "output": 997660,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 1305381,
+          "cost": 49.3030535,
+          "unpriced": 10009429,
+          "total": 69220464
+        },
+        "codex": {
+          "calls": 445,
+          "input": 3751630,
+          "cache_read": 31126578,
+          "cache_write": 0,
+          "output": 792823,
+          "reasoning": 198867,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 43.313611199999954,
+          "unpriced": 0,
+          "total": 35671031
+        },
+        "codex-work": {
+          "calls": 279,
+          "input": 2279626,
+          "cache_read": 19655962,
+          "cache_write": 0,
+          "output": 480095,
+          "reasoning": 125308,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 66.45697200000002,
+          "unpriced": 0,
+          "total": 22415683
+        },
+        "opencode": {
+          "calls": 15,
+          "input": 198877,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 9629,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 208506
+        }
+      }
+    }
+  ],
+  "breakdown": {
+    "bucket": "week 37 \u00b7 07 Sep - 13 Sep",
+    "by": "model",
+    "rows": [
+      {
+        "name": "gpt-6-astra",
+        "extra": "openai",
+        "calls": 279,
+        "input": 2279626,
+        "cache_read": 19655962,
+        "cache_write": 0,
+        "output": 480095,
+        "reasoning": 125308,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 66.45697200000002,
+        "unpriced": 0,
+        "total": 22415683
+      },
+      {
+        "name": "claude-opus-5",
+        "extra": "anthropic",
+        "calls": 460,
+        "input": 94310,
+        "cache_read": 38323918,
+        "cache_write": 753361,
+        "output": 594278,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 753361,
+        "cost": 42.024068999999976,
+        "unpriced": 0,
+        "total": 39765867
+      },
+      {
+        "name": "gpt-5.6-sol",
+        "extra": "openai",
+        "calls": 363,
+        "input": 3088106,
+        "cache_read": 25618419,
+        "cache_write": 0,
+        "output": 641694,
+        "reasoning": 165300,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 35.43367159999998,
+        "unpriced": 0,
+        "total": 29348219
+      },
+      {
+        "name": "gpt-5.6-sol-mini",
+        "extra": "openai",
+        "calls": 82,
+        "input": 663524,
+        "cache_read": 5508159,
+        "cache_write": 0,
+        "output": 151129,
+        "reasoning": 33567,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 7.879939600000001,
+        "unpriced": 0,
+        "total": 6322812
+      },
+      {
+        "name": "claude-sonnet-5",
+        "extra": "anthropic",
+        "calls": 187,
+        "input": 38258,
+        "cache_read": 16719694,
+        "cache_write": 282436,
+        "output": 227107,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 282436,
+        "cost": 6.8212687999999995,
+        "unpriced": 0,
+        "total": 17267495
+      },
+      {
+        "name": "claude-haiku-4-5",
+        "extra": "anthropic",
+        "calls": 27,
+        "input": 5203,
+        "cache_read": 2098037,
+        "cache_write": 43152,
+        "output": 31281,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 43152,
+        "cost": 0.45771570000000006,
+        "unpriced": 0,
+        "total": 2177673
+      },
+      {
+        "name": "north-mini-code-1.0:q4_K_M",
+        "extra": "ollama@gpu-box",
+        "calls": 117,
+        "input": 24698,
+        "cache_read": 9613305,
+        "cache_write": 226432,
+        "output": 144994,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 226432,
+        "cost": 0.0,
+        "unpriced": 10009429,
+        "total": 10009429
+      },
+      {
+        "name": "qwen3.6:35b-a3b",
+        "extra": "ollama-local",
+        "calls": 15,
+        "input": 198877,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 9629,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 208506
+      }
+    ]
+  },
+  "alerts": []
+}

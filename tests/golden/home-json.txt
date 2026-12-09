@@ -1,0 +1,763 @@
+{
+  "generated_at": "2026-09-10T14:00:00+02:00",
+  "period": "day",
+  "group": "account",
+  "metric": "total",
+  "totals": {
+    "today": {
+      "calls": 5,
+      "input": 1510,
+      "cache_read": 3100,
+      "cache_write": 100,
+      "output": 575,
+      "reasoning": 5,
+      "unsplit": 0,
+      "cache_write_1h": 0,
+      "cost": 0.012865,
+      "unpriced": 700,
+      "total": 5285
+    },
+    "week": {
+      "calls": 6,
+      "input": 2510,
+      "cache_read": 6100,
+      "cache_write": 100,
+      "output": 1575,
+      "reasoning": 5,
+      "unsplit": 0,
+      "cache_write_1h": 0,
+      "cost": 0.075865,
+      "unpriced": 700,
+      "total": 10285
+    },
+    "month": {
+      "calls": 6,
+      "input": 2510,
+      "cache_read": 6100,
+      "cache_write": 100,
+      "output": 1575,
+      "reasoning": 5,
+      "unsplit": 5000,
+      "cache_write_1h": 0,
+      "cost": 0.075865,
+      "unpriced": 5700,
+      "total": 15285
+    },
+    "all": {
+      "calls": 6,
+      "input": 2510,
+      "cache_read": 6100,
+      "cache_write": 100,
+      "output": 1575,
+      "reasoning": 5,
+      "unsplit": 5000,
+      "cache_write_1h": 0,
+      "cost": 0.075865,
+      "unpriced": 5700,
+      "total": 15285
+    }
+  },
+  "rate_tokens_per_minute": 0.0,
+  "fresh_rate_tokens_per_minute": 0.0,
+  "rate": {
+    "window_seconds": 300,
+    "requests": 0,
+    "tokens": {
+      "input": 0,
+      "cache_read": 0,
+      "cache_write": 0,
+      "output": 0,
+      "reasoning": 0,
+      "fresh": 0,
+      "total": 0
+    },
+    "tokens_per_minute": {
+      "input": 0.0,
+      "cache_read": 0.0,
+      "cache_write": 0.0,
+      "output": 0.0,
+      "reasoning": 0.0,
+      "fresh": 0.0,
+      "total": 0.0
+    }
+  },
+  "provider_status": [],
+  "accounts": [
+    {
+      "id": "claude:~/.claude",
+      "label": "claude",
+      "tool": "claude",
+      "identity": "me@example.com",
+      "plan": "max",
+      "running": 0,
+      "archived": false,
+      "last_request": "2026-09-10T11:00:00+02:00",
+      "today": {
+        "calls": 2,
+        "input": 510,
+        "cache_read": 1000,
+        "cache_write": 100,
+        "output": 250,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.002425,
+        "unpriced": 700,
+        "total": 1860
+      },
+      "week": {
+        "calls": 2,
+        "input": 510,
+        "cache_read": 1000,
+        "cache_write": 100,
+        "output": 250,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.002425,
+        "unpriced": 700,
+        "total": 1860
+      },
+      "month": {
+        "calls": 2,
+        "input": 510,
+        "cache_read": 1000,
+        "cache_write": 100,
+        "output": 250,
+        "reasoning": 0,
+        "unsplit": 5000,
+        "cache_write_1h": 0,
+        "cost": 0.002425,
+        "unpriced": 5700,
+        "total": 6860
+      },
+      "all": {
+        "calls": 2,
+        "input": 510,
+        "cache_read": 1000,
+        "cache_write": 100,
+        "output": 250,
+        "reasoning": 0,
+        "unsplit": 5000,
+        "cache_write_1h": 0,
+        "cost": 0.002425,
+        "unpriced": 5700,
+        "total": 6860
+      },
+      "quotas": [
+        {
+          "window": "5h",
+          "used_percent": 38.0,
+          "rolled": false,
+          "resets_at": "2026-09-10T15:00:00+02:00",
+          "observed_at": "2026-09-10T13:59:00+02:00",
+          "source": "~/.claude/abtop-rate-limits.json"
+        },
+        {
+          "window": "week",
+          "used_percent": 49.0,
+          "rolled": false,
+          "resets_at": "2026-09-11T14:00:00+02:00",
+          "observed_at": "2026-09-10T13:59:00+02:00",
+          "source": "~/.claude/abtop-rate-limits.json"
+        }
+      ]
+    },
+    {
+      "id": "codex:~/.codex-work",
+      "label": "codex-work",
+      "tool": "codex",
+      "identity": "work@corp.example",
+      "plan": "team",
+      "running": 0,
+      "archived": false,
+      "last_request": "2026-09-09T12:00:00+02:00",
+      "today": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "week": {
+        "calls": 1,
+        "input": 1000,
+        "cache_read": 3000,
+        "cache_write": 0,
+        "output": 1000,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.063,
+        "unpriced": 0,
+        "total": 5000
+      },
+      "month": {
+        "calls": 1,
+        "input": 1000,
+        "cache_read": 3000,
+        "cache_write": 0,
+        "output": 1000,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.063,
+        "unpriced": 0,
+        "total": 5000
+      },
+      "all": {
+        "calls": 1,
+        "input": 1000,
+        "cache_read": 3000,
+        "cache_write": 0,
+        "output": 1000,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.063,
+        "unpriced": 0,
+        "total": 5000
+      },
+      "quotas": []
+    },
+    {
+      "id": "codex:~/profiles/codex-client",
+      "label": "codex-client",
+      "tool": "codex",
+      "identity": "API key",
+      "plan": null,
+      "running": 0,
+      "archived": false,
+      "last_request": null,
+      "today": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "week": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "month": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "all": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "quotas": []
+    },
+    {
+      "id": "codex:~/.codex",
+      "label": "codex",
+      "tool": "codex",
+      "identity": "me@example.com",
+      "plan": "plus",
+      "running": 0,
+      "archived": false,
+      "last_request": "2026-09-10T12:05:00+02:00",
+      "today": {
+        "calls": 2,
+        "input": 900,
+        "cache_read": 2100,
+        "cache_write": 0,
+        "output": 300,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.01044,
+        "unpriced": 0,
+        "total": 3300
+      },
+      "week": {
+        "calls": 2,
+        "input": 900,
+        "cache_read": 2100,
+        "cache_write": 0,
+        "output": 300,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.01044,
+        "unpriced": 0,
+        "total": 3300
+      },
+      "month": {
+        "calls": 2,
+        "input": 900,
+        "cache_read": 2100,
+        "cache_write": 0,
+        "output": 300,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.01044,
+        "unpriced": 0,
+        "total": 3300
+      },
+      "all": {
+        "calls": 2,
+        "input": 900,
+        "cache_read": 2100,
+        "cache_write": 0,
+        "output": 300,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.01044,
+        "unpriced": 0,
+        "total": 3300
+      },
+      "quotas": [
+        {
+          "window": "5h",
+          "used_percent": 22.0,
+          "rolled": false,
+          "resets_at": "2026-09-10T15:00:00+02:00",
+          "observed_at": "2026-09-10T12:00:06+02:00",
+          "source": "codex rollout"
+        },
+        {
+          "window": "week",
+          "used_percent": 60.0,
+          "rolled": false,
+          "resets_at": "2026-09-11T14:00:00+02:00",
+          "observed_at": "2026-09-10T12:00:06+02:00",
+          "source": "codex rollout"
+        }
+      ]
+    },
+    {
+      "id": "opencode:~/.local/share/opencode/opencode.db",
+      "label": "opencode",
+      "tool": "opencode",
+      "identity": null,
+      "plan": null,
+      "running": 0,
+      "archived": false,
+      "last_request": "2026-09-10T13:00:00+02:00",
+      "today": {
+        "calls": 1,
+        "input": 100,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 25,
+        "reasoning": 5,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 125
+      },
+      "week": {
+        "calls": 1,
+        "input": 100,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 25,
+        "reasoning": 5,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 125
+      },
+      "month": {
+        "calls": 1,
+        "input": 100,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 25,
+        "reasoning": 5,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 125
+      },
+      "all": {
+        "calls": 1,
+        "input": 100,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 25,
+        "reasoning": 5,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 125
+      },
+      "quotas": []
+    }
+  ],
+  "buckets": [
+    {
+      "start": "2026-09-01",
+      "label": "Tue 01 Sep 2026",
+      "total": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 5000,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 5000,
+        "total": 5000
+      },
+      "cache_share": 0.0,
+      "groups": {
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 5000,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 5000,
+          "total": 5000
+        }
+      }
+    },
+    {
+      "start": "2026-09-02",
+      "label": "Wed 02 Sep 2026",
+      "total": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "cache_share": 0.0,
+      "groups": {}
+    },
+    {
+      "start": "2026-09-03",
+      "label": "Thu 03 Sep 2026",
+      "total": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "cache_share": 0.0,
+      "groups": {}
+    },
+    {
+      "start": "2026-09-04",
+      "label": "Fri 04 Sep 2026",
+      "total": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "cache_share": 0.0,
+      "groups": {}
+    },
+    {
+      "start": "2026-09-05",
+      "label": "Sat 05 Sep 2026",
+      "total": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "cache_share": 0.0,
+      "groups": {}
+    },
+    {
+      "start": "2026-09-06",
+      "label": "Sun 06 Sep 2026",
+      "total": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "cache_share": 0.0,
+      "groups": {}
+    },
+    {
+      "start": "2026-09-07",
+      "label": "Mon 07 Sep 2026",
+      "total": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "cache_share": 0.0,
+      "groups": {}
+    },
+    {
+      "start": "2026-09-08",
+      "label": "Tue 08 Sep 2026",
+      "total": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "cache_share": 0.0,
+      "groups": {}
+    },
+    {
+      "start": "2026-09-09",
+      "label": "Wed 09 Sep 2026",
+      "total": {
+        "calls": 1,
+        "input": 1000,
+        "cache_read": 3000,
+        "cache_write": 0,
+        "output": 1000,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.063,
+        "unpriced": 0,
+        "total": 5000
+      },
+      "cache_share": 0.75,
+      "groups": {
+        "codex-work": {
+          "calls": 1,
+          "input": 1000,
+          "cache_read": 3000,
+          "cache_write": 0,
+          "output": 1000,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.063,
+          "unpriced": 0,
+          "total": 5000
+        }
+      }
+    },
+    {
+      "start": "2026-09-10",
+      "label": "Thu 10 Sep 2026",
+      "total": {
+        "calls": 5,
+        "input": 1510,
+        "cache_read": 3100,
+        "cache_write": 100,
+        "output": 575,
+        "reasoning": 5,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.012865,
+        "unpriced": 700,
+        "total": 5285
+      },
+      "cache_share": 0.6582,
+      "groups": {
+        "claude": {
+          "calls": 2,
+          "input": 510,
+          "cache_read": 1000,
+          "cache_write": 100,
+          "output": 250,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.002425,
+          "unpriced": 700,
+          "total": 1860
+        },
+        "codex": {
+          "calls": 2,
+          "input": 900,
+          "cache_read": 2100,
+          "cache_write": 0,
+          "output": 300,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.01044,
+          "unpriced": 0,
+          "total": 3300
+        },
+        "opencode": {
+          "calls": 1,
+          "input": 100,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 25,
+          "reasoning": 5,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 125
+        }
+      }
+    }
+  ],
+  "breakdown": {
+    "bucket": "Thu 10 Sep 2026",
+    "by": "model",
+    "rows": [
+      {
+        "name": "gpt-5.6-sol",
+        "extra": "openai",
+        "calls": 2,
+        "input": 900,
+        "cache_read": 2100,
+        "cache_write": 0,
+        "output": 300,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.01044,
+        "unpriced": 0,
+        "total": 3300
+      },
+      {
+        "name": "claude-opus-5",
+        "extra": "anthropic",
+        "calls": 1,
+        "input": 10,
+        "cache_read": 1000,
+        "cache_write": 100,
+        "output": 50,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.002425,
+        "unpriced": 0,
+        "total": 1160
+      },
+      {
+        "name": "north-mini:q4",
+        "extra": "ollama@10.0.0.5",
+        "calls": 1,
+        "input": 500,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 200,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 700,
+        "total": 700
+      },
+      {
+        "name": "qwen2.5-coder:7b",
+        "extra": "ollama-local",
+        "calls": 1,
+        "input": 100,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 25,
+        "reasoning": 5,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 125
+      }
+    ]
+  },
+  "alerts": []
+}
