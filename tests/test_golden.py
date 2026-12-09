@@ -24,8 +24,12 @@ import pytest
 from conftest import BERLIN, NOW, FakeHome
 from tokenusage2.aggregate import GroupBy, Metric, Period
 from tokenusage2.cli import main
+from tokenusage2.config import Config
 from tokenusage2.demo import DemoSource
+from tokenusage2.export import export
+from tokenusage2.live import LiveSource
 from tokenusage2.render import View, render
+from tokenusage2.store import Store
 from tokenusage2.tui import bucket_count, data_span, take_snapshot
 from tokenusage2.version import __version__
 
@@ -217,3 +221,57 @@ def test_view_states_render_unchanged(name: str, tmp_path: Path) -> None:
     source.close()
     assert all(len(line) >= width for line in lines)
     _check(name, _normalise("\n".join(lines) + "\n", tmp_path))
+
+
+def test_csv_exports_are_unchanged_private_and_never_overwritten(tmp_path: Path) -> None:
+    source = DemoSource(BERLIN, clock=lambda: NOW)
+    view = View(period=Period.WEEK, cursor=2, detail=GroupBy.PROJECT)
+    snapshot = take_snapshot(source, view, now=NOW, tz=BERLIN, count=6)
+    source.close()
+    directory = tmp_path / "exports" / "nested"
+    timeline, breakdown = export(snapshot, directory, "stamp")
+    assert (timeline.name, breakdown.name) == ("timeline-stamp.csv", "breakdown-stamp.csv")
+    assert directory.stat().st_mode & 0o777 == 0o700
+    _check("export-timeline", timeline.read_text(encoding="utf-8"))
+    _check("export-breakdown", breakdown.read_text(encoding="utf-8"))
+    # Either existing file of a pair claims the stamp for the next export.
+    timeline.unlink()
+    assert export(snapshot, directory, "stamp")[0].name == "timeline-stamp-2.csv"
+    (directory / "timeline-stamp-3.csv").write_text("kept", encoding="utf-8")
+    assert export(snapshot, directory, "stamp")[1].name == "breakdown-stamp-4.csv"
+    assert (directory / "timeline-stamp-3.csv").read_text(encoding="utf-8") == "kept"
+
+
+def test_live_sources_overlay_and_project_labels_are_unchanged(
+    home: FakeHome, tmp_path: Path
+) -> None:
+    source = LiveSource(
+        Store(tmp_path / "state" / "archive.sqlite"),
+        home.root,
+        home.env,
+        Config(),
+        BERLIN,
+        tmp_path / "proc",
+        clock=lambda: NOW,
+    )
+    try:
+        source.scan()
+        projects = sorted({event.project for event in source.events()})
+        labels = [f"{path or '(none)'} -> {source.project_of(path)}" for path in projects]
+        backends = sorted(
+            {f"{e.tool}/{e.model} -> {source.backend_of(e)}" for e in source.events()}
+        )
+        text = "\n".join(
+            [
+                *source.sources(),
+                "",
+                "REDACTED",
+                *source.sources(redact=True),
+                "",
+                *labels,
+                *backends,
+            ]
+        )
+    finally:
+        source.close()
+    _check("home-sources", _normalise(text + "\n", tmp_path))
