@@ -59,7 +59,7 @@ is 42.8 seconds. The palette frame was visually checked during release work.
 The 11 October 2026 corpus and performance observations remain dated reference
 runs, not new 0.14.0 benchmarks. Earlier changelog, plan and publication records
 retain their original version-specific evidence. See the
-[documentation index](docs/README.md) for current and archived material.
+[documentation index](README.md) for current and archived material.
 
 ## Documentation validation
 

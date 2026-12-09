@@ -51,6 +51,6 @@ are excluded.
 Focused regressions cover the repaired paths. The shared pipeline passed all
 12 stages with 421 tests and 98.94% branch coverage. CI and the release workflow
 passed, and v0.14.2 was published with both artifacts; see the
-[plan](../PLAN.md#full-state-review-78-november-2026) for the recorded runs.
+[plan](PLAN.md#full-state-review-78-november-2026) for the recorded runs.
 An archive that already contains an invalid timestamp is preserved and needs
 maintainer-assisted recovery; the parser repairs prevent new invalid records.

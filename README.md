@@ -468,8 +468,8 @@ and uploads coverage, stage logs and built distributions. Every push to
 sdist, wheel and that version's changelog section as the notes
 ([`release.yml`](.github/workflows/release.yml)). The C4-style architecture
 diagrams are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and the design
-rationale is in [`PLAN.md`](PLAN.md); the latest documentation audit and release verification are in
-[`review.md`](review.md). Current and archived documentation is indexed in
+rationale is in [`docs/PLAN.md`](docs/PLAN.md); the latest documentation audit and release verification are in
+[`docs/review.md`](docs/review.md). Current and archived documentation is indexed in
 [`docs/README.md`](docs/README.md).
 
 ## Project history

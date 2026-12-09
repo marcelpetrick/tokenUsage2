@@ -10,7 +10,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Review source, architecture, tests and Markdown for up to twenty confirmed,
 ranked findings. The twelve confirmed findings and their repairs are recorded in
-[`docs/full_state_review_2026-11-07.md`](docs/full_state_review_2026-11-07.md).
+[`docs/full_state_review_2026-11-07.md`](full_state_review_2026-11-07.md).
 The local pipeline passed all 12 stages with 421 tests and 98.94% branch
 coverage. [CI](https://github.com/marcelpetrick/tokenUsage2/actions/runs/42497828837)
 and the [release workflow](https://github.com/marcelpetrick/tokenUsage2/actions/runs/42497828970)
@@ -26,7 +26,7 @@ per tool, per account and per backend, as daily, weekly and monthly views.
 Release prepared: [v0.15.0](https://github.com/marcelpetrick/tokenUsage2/releases/tag/v0.15.0)
 (section 17). Press `i` for the About overlay and `p` to explore saved category palettes;
 `Space` pauses/resumes refresh and `t` changes the overall theme. Start with the
-[documentation index](docs/README.md) for current guides and historical records.
+[documentation index](README.md) for current guides and historical records.
 
 The 0.14.3 handoff corrects the review's stale next steps and documents how to
 preserve an archive with an invalid timestamp. The full local pipeline passed
@@ -328,9 +328,9 @@ implying semantic agent evaluation or prompt inspection.
 | Status | Work | Acceptance evidence |
 |--------|------|---------------------|
 | ☑ | Review the existing LinkedIn fact sheet and archived quick post without modifying either source document. | The review identifies the evergreen facts, the historical limitations of the old post and the audience-specific launch message. |
-| ☑ | Add release positioning, current launch copy, audience-specific hashtags and follow-up topics. | [`docs/LI_release_positioning_01335.md`](docs/LI_release_positioning_01335.md) and [`media/LI_release_post_01335.md`](media/LI_release_post_01335.md) are committed separately from the software release. |
-| ☑ | Preserve the review findings and claim boundaries as an auditable record. | [`docs/LI_review_findings_01335.md`](docs/LI_review_findings_01335.md) distinguishes verified, qualified, rejected and unprovable claims and links its repository and publishing evidence. |
-| ☑ | Add durable contributor guidance for future coding agents. | [`AGENTS.md`](AGENTS.md) records the product invariants, validation matrix, documentation/media workflow and atomic release discipline. |
+| ☑ | Add release positioning, current launch copy, audience-specific hashtags and follow-up topics. | [`docs/LI_release_positioning_01335.md`](LI_release_positioning_01335.md) and [`media/LI_release_post_01335.md`](../media/LI_release_post_01335.md) are committed separately from the software release. |
+| ☑ | Preserve the review findings and claim boundaries as an auditable record. | [`docs/LI_review_findings_01335.md`](LI_review_findings_01335.md) distinguishes verified, qualified, rejected and unprovable claims and links its repository and publishing evidence. |
+| ☑ | Add durable contributor guidance for future coding agents. | [`AGENTS.md`](../AGENTS.md) records the product invariants, validation matrix, documentation/media workflow and atomic release discipline. |
 
 Communication invariants:
 
@@ -435,7 +435,7 @@ Status legend: ☐ pending · ◐ in progress · ☑ verified and committed.
 | ☑ | Stop presenting a rolled quota window as 0% used. A provider reset timestamp alone does not prove the window is available; show the window as reset with unknown usage until a newer observation arrives. | Real case (24 November 2026): the newest Codex `codex` limit record (14:19Z) reported 80% weekly use resetting at 16:35Z; later turns logged only a window-less `premium` limit. The dashboard then showed `0% reset` while Codex refused work. Commit `f11c628` renders `?% reset`, exports `used_percent: null` and `rolled: true`, and adds view, cell and JSON regressions. |
 | ☑ | Raise the coverage gate to at least 99% for lines and 99% for branches, each enforced separately. | Commit `15c6196`: `scripts/quality_gates.py` checks `coverage.xml`; lines 99.33% → 99.55%, branches 97.74% → 99.27% (1229/1238). |
 | ☑ | Add mutation testing with a common, exactly pinned Python framework and a mutation-score bar of at least 60%. | mutmut 3.8.1, opt-in `./localPipeline.sh --mutation`. Reference run: 10,935 mutants from scratch in 48 minutes on 20 CPU threads; with the About overlay, 11,146 mutants score 75.17% (8,361 killed, 18 timeouts, 2,762 survived, 5 without tests). Too slow for every CI push, so it is not part of CI. |
-| ☑ | Add a C4-style architecture document with Mermaid diagrams and a fuller README badge set. | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): context, container, component, refresh and quota flows; all five diagrams render with Mermaid CLI. New badges: mutation gate, pytest and last commit. |
+| ☑ | Add a C4-style architecture document with Mermaid diagrams and a fuller README badge set. | [`docs/ARCHITECTURE.md`](ARCHITECTURE.md): context, container, component, refresh and quota flows; all five diagrams render with Mermaid CLI. New badges: mutation gate, pytest and last commit. |
 | ☑ | Release 0.15.0 (minor bump), full gate, branch review, local deployment; commit without pushing. | `./localPipeline.sh --noRun --mutation` passed all 13 stages (449 tests, lines 99.55%, branches 99.28%, mutation 75.17%). Two branch reviews found a documentation inaccuracy and About-overlay clipping at 80 columns; both are fixed. The 0.15.0 wheel is installed in `.venv`. The `i` About overlay was added before release. Live confirmation: Codex next logged a fresh window at 20:21 local, showing 0% weekly use with a new reset of 1 December 20:20, so the real reset came about three hours after the 17:35 time Codex had reported. Pushed to `master`; the release workflow publishes v0.15.0. |
 
 Handoff: surviving mutants are the next quality lever. List them with
