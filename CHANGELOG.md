@@ -12,6 +12,16 @@ refuses a newer archive.
 
 ## Unreleased
 
+## 0.15.5
+
+### Performance
+
+- Reuse visible daily account buckets for matching current summaries when the
+  snapshot is unpriced, while preserving the original path for cost views,
+  ambiguous account labels and other periods.
+- Include the history generator's cached blob reads and the profiler's safe
+  temporary-database cleanup from 0.15.4.
+
 ## 0.15.4
 
 ### Performance

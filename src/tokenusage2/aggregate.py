@@ -492,6 +492,26 @@ def build_snapshot(
     newest = shift(period, period_start(period, today), -window_back)
     starts = [shift(period, newest, step) for step in range(-(count - 1), 2)]
     edges = [midnight(day, tz) for day in starts]
+    day_start = midnight(today, tz)
+    week_start = midnight(period_start(Period.WEEK, today), tz)
+    month_start = midnight(period_start(Period.MONTH, today), tz)
+
+    # Unpriced daily account buckets already contain exact integer components
+    # for summaries whose start coincides with a visible bucket edge. Other
+    # periods, priced tallies and ambiguous labels retain the original path.
+    reusable_starts: dict[str, int] = {}
+    if (
+        period is Period.DAY
+        and group is GroupBy.ACCOUNT
+        and not priced
+        and edges[-1] >= visible_end
+    ):
+        for name, start in (("month", month_start), ("week", week_start), ("today", day_start)):
+            index = bisect_left(edges, start)
+            if index < len(starts) - 1 and edges[index] == start:
+                reusable_starts[name] = index
+    reuse_accounts = bool(reusable_starts)
+    bucket_accounts: dict[str, str] = {}
 
     buckets = []
     for index, start in enumerate(starts[:-1]):
@@ -519,6 +539,10 @@ def build_snapshot(
         for position in _slice(timestamps, bucket.start_ts, min(bucket.end_ts, visible_end)):
             event = events[position]
             key = key_of(event)
+            if reuse_accounts:
+                previous = bucket_accounts.setdefault(key, event.account)
+                if previous != event.account:
+                    reuse_accounts = False
             tally = tallies.get(key)
             if tally is None:
                 tally = tallies[key] = Tally()
@@ -563,9 +587,6 @@ def build_snapshot(
         breakdown_rows.values(), key=lambda row: (-row.tally.value(metric), row.name)
     )
 
-    day_start = midnight(today, tz)
-    week_start = midnight(period_start(Period.WEEK, today), tz)
-    month_start = midnight(period_start(Period.MONTH, today), tz)
     archived_ids = set(archived)
     live = running or {}
     rows = {
@@ -622,12 +643,21 @@ def build_snapshot(
     # Only the current month, week and day are walked; all-time totals are kept.
     for name, start in (("month", month_start), ("week", week_start), ("today", day_start)):
         per_account: dict[str, Tally] = {}
-        for position in _slice(timestamps, start, visible_end):
-            event = events[position]
-            tally = per_account.get(event.account)
-            if tally is None:
-                tally = per_account[event.account] = Tally()
-            tally.add(event.usage, rates_of(event) if priced else None)
+        if reuse_accounts and name in reusable_starts:
+            for bucket in buckets[reusable_starts[name] :]:
+                for key, subtotal in bucket.groups.items():
+                    account_id = bucket_accounts[key]
+                    tally = per_account.get(account_id)
+                    if tally is None:
+                        tally = per_account[account_id] = Tally()
+                    tally.merge(subtotal)
+        else:
+            for position in _slice(timestamps, start, visible_end):
+                event = events[position]
+                tally = per_account.get(event.account)
+                if tally is None:
+                    tally = per_account[event.account] = Tally()
+                tally.add(event.usage, rates_of(event) if priced else None)
         for account_id, tally in per_account.items():
             overall[name].merge(tally)
             row = rows.get(account_id)

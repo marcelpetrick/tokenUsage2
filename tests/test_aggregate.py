@@ -93,6 +93,48 @@ def test_the_dst_change_day_is_exactly_one_bucket() -> None:
     assert [b.end_ts - b.start_ts for b in snapshot.buckets] == [86400, 90000, 86400]
 
 
+@pytest.mark.parametrize("now", [NOW, datetime(2026, 10, 26, 12, tzinfo=BERLIN).timestamp()])
+@pytest.mark.parametrize("count", [1, 30])
+@pytest.mark.parametrize("colliding_labels", [False, True])
+@pytest.mark.parametrize("period", list(Period))
+def test_account_summaries_match_request_by_request_path(
+    now: float, count: int, colliding_labels: bool, period: Period
+) -> None:
+    accounts = ACCOUNTS
+    if colliding_labels:
+        # A synthetic account label can collide with a disambiguated label.
+        accounts = [
+            Account("a", Tool.CLAUDE, Path("/a"), "same"),
+            Account("b", Tool.CODEX, Path("/b"), "same"),
+            Account("c", Tool.CLAUDE, Path("/c"), "same [a]"),
+        ]
+    events = [
+        ev(now - 12 * 86400, usage=Usage(unsplit=17)),
+        ev(now - 8 * 86400, "b", usage=Usage(input=101, cache_read=11)),
+        ev(now - 86400, usage=Usage(input=103, output=7)),
+        ev(now, "b", usage=Usage(input=107, output=3)),
+        ev(now + 1, usage=Usage(input=999)),
+    ]
+    if colliding_labels:
+        events.insert(3, ev(now - 60, "c", usage=Usage(input=31)))
+    events.sort(key=lambda event: event.ts)
+    options = {
+        "now": now,
+        "tz": BERLIN,
+        "count": count,
+        "period": period,
+        "group": GroupBy.ACCOUNT,
+        "pricing": lambda *_: None,
+    }
+    fast = build_snapshot(events, accounts, [], priced=False, **options)
+    reference = build_snapshot(events, accounts, [], priced=True, **options)
+    for window in ("today", "week", "month", "all"):
+        assert getattr(fast, window) == getattr(reference, window)
+        assert [getattr(row, window) for row in fast.accounts] == [
+            getattr(row, window) for row in reference.accounts
+        ]
+
+
 def test_totals_buckets_and_group_order() -> None:
     events = [ev(at(0, 9)), ev(at(0, 10), "b", usage=Usage(input=300)), ev(at(1)), ev(at(40))]
     snapshot = snap(events, count=7)

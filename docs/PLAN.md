@@ -17,14 +17,23 @@ SPDX-License-Identifier: GPL-3.0-or-later
    2.66 s for warm start and 49.7 ms for an unchanged rescan. Median snapshots
    took 309–381 ms, a 160 × 48 render took 7.9 ms and JSON export 3.7 ms
    (`scripts/profile_app.py --repeat 3 --top 8`, provider status disabled).
-3. **In progress:** the Git-history check reread unchanged blobs before its
+3. **Verified improvements:** the Git-history check reread unchanged blobs before its
    cache lookup. Caching reduced a same-checkout check from 104.7 s to 9.88 s
-   with byte-identical generated output; timings were collected under varying
-   system load. Snapshot aggregation and cold ingestion remain under review.
-4. Add targeted equivalence and regression tests, compare before/after timings
-   under the same conditions, and rerun the complete non-mutation quality gate.
-5. Commit and publish verified improvements according to the existing release
-   process; report residual costs and any measurement limitations.
+   with byte-identical generated output. A paired benchmark over a separate
+   297,583-event archive backup measured daily account snapshots at 290.8 ms
+   before and 254.8 ms after (median CPU time, seven interleaved samples). After
+   limiting the optimization to daily views, another paired run measured
+   331.8 ms versus 302.2 ms for daily, 453.6 versus 454.6 ms for weekly and
+   460.6 versus 456.7 ms for monthly; complete snapshots matched in each pair.
+   Timings were collected under varying system load. Cold ingestion remains
+   dominated by source reading and JSON decoding.
+4. **Verified locally:** targeted equivalence tests and the complete
+   non-mutation pipeline passed for the performance candidate: 479 tests, 99.56% line coverage,
+   99.29% branch coverage and a clean-wheel smoke check. The history check took
+   3.7 s in that run; differences in machine load limit direct time comparisons.
+5. Push only after the final gate; verify the exact commit in CI, the public
+   release and locally installed wheel. See the latest GitHub release and CI
+   run for publication evidence. Cold scans remain the largest measured cost.
 
 ## Full-state review (7–8 November 2026)
 
