@@ -12,6 +12,12 @@ refuses a newer archive.
 
 ## Unreleased
 
+## 0.15.1
+
+### Dependencies
+
+- Update the pinned Ruff development tool from 0.17.6 to 0.17.7.
+
 ## 0.15.0
 
 ### Added
