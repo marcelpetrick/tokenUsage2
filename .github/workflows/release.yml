@@ -5,7 +5,8 @@
 # -----------------------------------------------------------------------------
 # tokenUsage2 releases
 #
-# A push to master whose version is not fully released runs the local pipeline,
+# A successful tokenUsage2 CI run for a master push whose version is not fully
+# released runs the local pipeline,
 # builds sdist and wheel, and creates the tag and release. If a previous run
 # left a tag or release incomplete, missing assets are built from the tagged
 # commit and uploaded without replacing existing assets.
@@ -16,7 +17,9 @@
 name: Release
 
 on:
-  push:
+  workflow_run:
+    workflows: [tokenUsage2]
+    types: [completed]
     branches: [master]
   workflow_dispatch:
 
@@ -30,13 +33,21 @@ concurrency:
 jobs:
   release:
     name: Release the pushed version
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      RELEASE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
       - name: Check out the repository with its tags
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Set up Python 3.14
         uses: actions/setup-python@v7.1.0
@@ -98,7 +109,7 @@ jobs:
             verify+=(--verify-tag)
           fi
           gh release create "v${{ steps.version.outputs.version }}" dist/* \
-            --target "${{ github.sha }}" \
+            --target "${RELEASE_SHA}" \
             --title "tokenUsage2 ${{ steps.version.outputs.version }}" \
             --notes-file release-notes.md "${verify[@]}"
 

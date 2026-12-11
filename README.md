@@ -12,6 +12,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 [![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Runtime dependencies: none](https://img.shields.io/badge/runtime%20dependencies-none-2ea44f.svg)](pyproject.toml)
 [![Coverage gate: 99% lines and branches](https://img.shields.io/badge/coverage%20gate-99%25%20lines%20%26%20branches-2ea44f.svg)](localPipeline.sh)
+[![Measured line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarcelpetrick%2FtokenUsage2%2Fbadges%2Fcoverage-lines.json)](https://github.com/marcelpetrick/tokenUsage2/actions/workflows/tokenUsage2.yml)
+[![Measured branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarcelpetrick%2FtokenUsage2%2Fbadges%2Fcoverage-branches.json)](https://github.com/marcelpetrick/tokenUsage2/actions/workflows/tokenUsage2.yml)
 [![Mutation gate: 60% with mutmut](https://img.shields.io/badge/mutation%20gate-60%25%20mutmut-2ea44f.svg)](#development)
 [![Tested with pytest](https://img.shields.io/badge/tested%20with-pytest-0A9EDC.svg?logo=pytest&logoColor=white)](https://docs.pytest.org/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
@@ -34,8 +36,8 @@ and no API keys.
 and moved here with its full history (see `CHANGELOG.md` 0.3.8); all work
 continues in this repository.
 
-Latest stable release: [**v0.15.0 — truthful quotas and stronger gates**](https://github.com/marcelpetrick/tokenUsage2/releases/tag/v0.15.0),
-published on 24 November 2026 with wheel and source downloads.
+See the [latest stable release](https://github.com/marcelpetrick/tokenUsage2/releases/latest)
+for the current version, release notes, wheel and source downloads.
 See the [documentation index](docs/README.md) for current guides and historical material.
 
 ## New in 0.14.2: accounting and reliability

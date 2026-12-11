@@ -12,6 +12,14 @@ refuses a newer archive.
 
 ## Unreleased
 
+## 0.15.3
+
+### Build
+
+- Publish measured line and branch coverage badges from successful CI reports.
+- Start automatic releases only after the quality workflow succeeds for the
+  corresponding push, and build the release from that exact commit.
+
 ## 0.15.2
 
 ### Documentation

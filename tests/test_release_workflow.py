@@ -17,6 +17,16 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "release.yml"
 
 
+def test_automatic_release_uses_successful_push_workflow_commit() -> None:
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "workflow_run:" in text
+    assert "github.event.workflow_run.conclusion == 'success'" in text
+    assert "github.event.workflow_run.event == 'push'" in text
+    assert "github.event.workflow_run.head_repository.full_name == github.repository" in text
+    assert "ref: ${{ github.event.workflow_run.head_sha || github.sha }}" in text
+    assert '--target "${RELEASE_SHA}"' in text
+
+
 def workflow_script(step: str) -> str:
     lines = WORKFLOW.read_text(encoding="utf-8").splitlines()
     start = next(i for i, line in enumerate(lines) if line.strip() == f"- name: {step}")
