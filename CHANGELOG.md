@@ -12,6 +12,12 @@ refuses a newer archive.
 
 ## Unreleased
 
+## 0.15.2
+
+### Documentation
+
+- Move the plan and documentation review into `docs/` and update their links.
+
 ## 0.15.1
 
 ### Dependencies

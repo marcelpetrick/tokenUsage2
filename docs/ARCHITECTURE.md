@@ -9,7 +9,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 This document describes tokenUsage2 in the [C4 model](https://c4model.com/)
 style: system context, containers, components and two runtime flows. The
 diagrams use Mermaid, which GitHub renders directly. The module list in
-[`PLAN.md`](../PLAN.md#4-architecture) stays the short reference; this page
+[`PLAN.md`](PLAN.md#4-architecture) stays the short reference; this page
 explains how the parts fit together.
 
 ## Design constraints

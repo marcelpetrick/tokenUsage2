@@ -53,7 +53,7 @@ Preserve these invariants:
 
 ## Working method
 
-1. Read `PLAN.md`, the relevant README section and existing tests before
+1. Read `docs/PLAN.md`, the relevant README section and existing tests before
    changing behavior. Resume the newest incomplete plan section before starting
    a parallel replacement effort.
 2. Preserve unrelated user changes and inspect the worktree before staging.
@@ -87,7 +87,7 @@ pipeline's explicit skip rather than claiming that stage passed.
 
 ## Documentation and public media
 
-- Keep `README.md`, `PLAN.md`, `CHANGELOG.md`, architecture notes and CLI help
+- Keep `README.md`, `docs/PLAN.md`, `CHANGELOG.md`, architecture notes and CLI help
   synchronized with current behavior.
 - Every Markdown file needs one top-level heading, valid heading nesting,
   resolvable local links and no trailing whitespace; `tests/test_docs.py`
