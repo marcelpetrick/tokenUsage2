@@ -41,6 +41,34 @@ def test_line_count_ignores_blank_and_source_comments_but_keeps_markdown_heading
     assert history.count_lines("README.md", b"# Heading\n\ntext\n<!-- comment -->\n") == 3
 
 
+def test_history_reads_unchanged_blobs_once_and_keeps_version(monkeypatch, tmp_path: Path) -> None:
+    reads = []
+
+    def git(*args: str, root: Path) -> bytes:
+        if args[0] == "rev-list":
+            return b"a\nb\n"
+        if args[0] == "show":
+            return b"2026-01-01T00:00:00+00:00\0subject\n"
+        if args[0] == "cat-file":
+            reads.append(args[-1])
+            return b'__version__ = "1.0.0"\n' if args[-1] == "version" else b"value = 1\n"
+        raise AssertionError(args)
+
+    monkeypatch.setattr(history, "_git", git)
+    monkeypatch.setattr(
+        history,
+        "_tree",
+        lambda commit, root: [
+            ("version", "src/tokenusage2/version.py"),
+            ("code", "src/tokenusage2/a.py"),
+        ],
+    )
+    points = history.measure_history(tmp_path)
+    assert [point.version for point in points] == ["1.0.0", "1.0.0"]
+    assert [point.total for point in points] == [2, 2]
+    assert reads == ["version", "code"]
+
+
 def point(version: str, values: tuple[int, int, int, int, int], commit: str = "a") -> object:
     lines = {area.key: value for area, value in zip(history.AREAS, values, strict=True)}
     files = {area.key: 1 for area in history.AREAS}

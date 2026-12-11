@@ -25,6 +25,7 @@ import sys
 import tempfile
 import time
 from collections.abc import Callable
+from contextlib import closing
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,35 +81,50 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as scratch:
 
         def cold_source(name: str) -> LiveSource:
-            return LiveSource(Store(Path(scratch) / f"{name}.sqlite"), home, env, config, tz)
+            return LiveSource(
+                Store(Path(scratch) / f"{name}.sqlite"),
+                home,
+                env,
+                config,
+                tz,
+                provider_status=False,
+            )
 
         started = time.perf_counter()
-        source = cold_source("timed")
-        report = source.scan()
-        rows.append(
-            (
-                "cold index (discover + scan)",
-                (time.perf_counter() - started) * 1000,
-                f"{report.files_read} files · {report.bytes_read / 2**20:,.0f} MiB · "
-                f"{report.events_changed:,} events",
+        with closing(cold_source("timed")) as source:
+            report = source.scan()
+            rows.append(
+                (
+                    "cold index (discover + scan)",
+                    (time.perf_counter() - started) * 1000,
+                    f"{report.files_read} files · {report.bytes_read / 2**20:,.0f} MiB · "
+                    f"{report.events_changed:,} events",
+                )
             )
-        )
-        source.close()
-        profiles["cold index"] = profiled(lambda: cold_source("profiled").scan(), 1, args.top)
+
+        def scan_cold() -> None:
+            with closing(cold_source("profiled")) as sample:
+                sample.scan()
+
+        profiles["cold index"] = profiled(scan_cold, 1, args.top)
 
         archive = Path(scratch) / "timed.sqlite"
 
         def warm_start() -> LiveSource:
-            return LiveSource(Store(archive), home, env, config, tz)
+            return LiveSource(Store(archive), home, env, config, tz, provider_status=False)
+
+        def measured_warm_start() -> int:
+            with closing(warm_start()) as sample:
+                return len(sample.events())
 
         rows.append(
             (
                 "warm start (load archive)",
-                median_ms(warm_start, args.repeat),
-                f"{len(warm_start().events()):,} events",
+                median_ms(measured_warm_start, args.repeat),
+                f"{measured_warm_start():,} events",
             )
         )
-        profiles["warm start"] = profiled(warm_start, args.repeat, args.top)
+        profiles["warm start"] = profiled(measured_warm_start, args.repeat, args.top)
 
         source = warm_start()
         source.scan()

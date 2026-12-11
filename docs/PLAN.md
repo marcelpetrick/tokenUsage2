@@ -8,15 +8,19 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ## Maintenance and performance investigation (December 2026)
 
-1. Complete the non-mutation maintenance gate, publish the verified release,
-   and deploy that release locally. Preserve the separate unpublished work in
-   the original checkout.
-2. Measure the history-generation check and the application's cold scan, warm
-   start, unchanged rescan, snapshot, render and JSON export on a repeatable
-   corpus. Record workload, timings and profiling settings without identities.
-3. Inspect the hottest paths, including Git-history blob reads and snapshot
-   aggregation. Fix only bottlenecks supported by measurements; preserve output,
-   archive data and incremental ingestion behavior.
+1. **Done:** published v0.15.3 at `909f586`, after CI run 48871295182 and
+   release run 48871516280 passed. Both release artifacts passed SHA-256
+   verification and the public wheel was installed locally. The original
+   checkout's unpublished work was preserved.
+2. **Measured:** on 11 December 2026, a temporary archive covering 2,159 source
+   files (6,673 MiB read; 149,732 retained events) took 68.6 s for a cold scan,
+   2.66 s for warm start and 49.7 ms for an unchanged rescan. Median snapshots
+   took 309–381 ms, a 160 × 48 render took 7.9 ms and JSON export 3.7 ms
+   (`scripts/profile_app.py --repeat 3 --top 8`, provider status disabled).
+3. **In progress:** the Git-history check reread unchanged blobs before its
+   cache lookup. Caching reduced a same-checkout check from 104.7 s to 9.88 s
+   with byte-identical generated output; timings were collected under varying
+   system load. Snapshot aggregation and cold ingestion remain under review.
 4. Add targeted equivalence and regression tests, compare before/after timings
    under the same conditions, and rerun the complete non-mutation quality gate.
 5. Commit and publish verified improvements according to the existing release

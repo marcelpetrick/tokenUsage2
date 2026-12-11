@@ -12,6 +12,15 @@ refuses a newer archive.
 
 ## Unreleased
 
+## 0.15.4
+
+### Performance
+
+- Reuse measured Git blobs when generating the project-history chart instead of
+  spawning a Git process for each unchanged file in every commit.
+- Close temporary profiler databases after cold and warm samples and disable
+  optional provider-status checks during repeatable profiling.
+
 ## 0.15.3
 
 ### Build

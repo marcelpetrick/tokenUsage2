@@ -126,6 +126,7 @@ def measure_history(root: Path = ROOT) -> list[Point]:
     """Measure every first-parent commit reachable from HEAD, oldest first."""
     commits = _git("rev-list", "--first-parent", "--reverse", "HEAD", root=root).decode().split()
     blob_cache: dict[tuple[str, bool], int] = {}
+    versions: dict[str, str | None] = {}
     points = []
     version_pattern = re.compile(rb'__version__\s*=\s*["\']([^"\']+)["\']')
     for commit in commits:
@@ -138,16 +139,19 @@ def measure_history(root: Path = ROOT) -> list[Point]:
             area = classify(path)
             if area is None:
                 continue
-            content = _git("cat-file", "blob", blob, root=root)
             key = (blob, Path(path).suffix in {".md", ".rst"})
-            measured = blob_cache.get(key)
-            if measured is None:
-                measured = blob_cache[key] = count_lines(path, content)
-            lines[area] += measured
+            is_version = path == "src/tokenusage2/version.py"
+            if key not in blob_cache or (is_version and blob not in versions):
+                content = _git("cat-file", "blob", blob, root=root)
+                if key not in blob_cache:
+                    blob_cache[key] = count_lines(path, content)
+                if is_version and blob not in versions:
+                    match = version_pattern.search(content)
+                    versions[blob] = match.group(1).decode() if match else None
+            lines[area] += blob_cache[key]
             files[area] += 1
-            if path == "src/tokenusage2/version.py":
-                match = version_pattern.search(content)
-                version = match.group(1).decode() if match else None
+            if is_version:
+                version = versions[blob]
         points.append(Point(commit, date, subject, version, lines, files))
     return points
 
