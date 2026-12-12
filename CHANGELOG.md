@@ -12,6 +12,14 @@ refuses a newer archive.
 
 ## Unreleased
 
+### Quality
+
+- Pin the exact output of fixed scenarios in golden files
+  ([`tests/test_golden.py`](tests/test_golden.py)): demo frames across periods,
+  groupings, metrics, themes, sizes and overlays, plus the fictional test
+  home's frame, `--doctor` report, JSON and CSV exports. Substring checks could
+  not notice a changed label, number or column; mutation testing showed it.
+
 ## 0.15.5
 
 ### Performance

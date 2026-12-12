@@ -1,0 +1,48 @@
+ ◆ tokenUsage2 <version>  LIVE      today 5.3k  ·  week 10.3k  ·  month 15.3k  ·  all 15.3k       ⚡ 0/min incl cache · 0/min fresh · 5m avg   Thu 10 Sep  14:00:00 
+╭─ Accounts ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 5 found · 0 running ─╮
+│   account         identity                     today    week   month last 24h                 5h quota            weekly quota          idle  incl/m fresh/m │
+│ · claude          me@example.com                1.9k    1.9k    6.9k                     █    ███░░░░░  38% 1h00m ████░░░░  49% 1d00h  3h00m       —       — │
+│ · codex-work      work@corp.example                0    5.0k    5.0k                          —                   —                    1d02h       —       — │
+│ · codex-client    API key                          0       0       0                          —                   —                        —       —       — │
+│ · codex           me@example.com                3.3k    3.3k    3.3k                       █  ██░░░░░░  22% 1h00m █████░░░  60% 1d00h  1h55m       —       — │
+│ · opencode        —                              125     125     125                       █  —                   —                    1h00m       —       — │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Tokens per day · by account · all tokens incl. cache ─────────────────────────────────────────────────────────────────────────── ←→ select · d/w/m · g · v ─╮
+│  5.3k ┤                                        ░░░░░░░                                                                         ▂▂▂▂▂▂▂   5.3k███             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│  2.8k ┤                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
+│     0 └28        29        30        31        01        02        03        04        05        06        07        08        09        10                  │
+│cache%                                                                                                                          ▆▆▆▆▆▆▆   ▅▅▅▅▅▅▅             │
+│ ■ claude  ■ codex-work  ■ codex  ■ opencode  ▒ retained daily total (split unknown)  ▆ cache read / prompt                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Thu 10 Sep 2026 · by model · cache read 66% of prompt ────────────────── b: switch ─╮╭─ Live feed · newest first ────────────────────────────── h: heatmap ─╮
+│ model            calls   fresh cache r cache w  output   total    cost share         ││ time     account     model               fresh  cache    out   total │
+│ gpt-5.6-sol          2  900tok    2.1k    0tok  300tok    3.3k   $0.01 █████░░░  62% ││ 13:00:00 opencode    qwen2.5-coder:7b   100tok   0tok  25tok  125tok │
+│ claude-opus-5        1   10tok    1.0k  100tok   50tok    1.2k  <$0.01 ██░░░░░░  22% ││ 12:05:00 codex       gpt-5.6-sol        500tok   1.5k 200tok    2.2k │
+│ north-mini:q4        1  500tok    0tok    0tok  200tok  700tok       — █░░░░░░░  13% ││ 12:00:05 codex       gpt-5.6-sol        400tok 600tok 100tok    1.1k │
+│ qwen2.5-coder:…      1  100tok    0tok    0tok   25tok  125tok      $0 ░░░░░░░░   2% ││ 11:00:00 claude      north-mini:q4      500tok   0tok 200tok  700tok │
+│                                                                                      ││ 10:00:01 claude      claude-opus-5       10tok   1.1k  50tok    1.2k │
+│                                                                                      ││ 09 Sep   codex-work  gpt-6-astra          1.0k   3.0k   1.0k    5.0k │
+│                                                                                      ││                                                                      │
+│                                                                                      ││                                                                      │
+│                                                                                      ││                                                                      │
+│                                                                                      ││                                                                      │
+│                                                                                      ││                                                                      │
+│                                                                                      ││                                                                      │
+│                                                                                      ││                                                                      │
+│                                                                                      ││                                                                      │
+│ Σ 4 rows             5    1.5k    3.1k  100tok  575tok    5.3k  ≥$0.01               ││                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────╯
+ q quit  d/w/m period  ←→ select  g group  b breakdown  v metric  a account  h heatmap  s sources  p palette  t theme   7 events · scan <n> ms · refresh every 2s 

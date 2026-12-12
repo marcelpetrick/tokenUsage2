@@ -186,3 +186,93 @@ def test_invalid_provider_status_settings_raise(tmp_path: Path, content: str) ->
     path.write_text(content)
     with pytest.raises(ConfigError):
         load_config(path, tmp_path, {})
+
+
+@pytest.mark.parametrize(
+    ("content", "message"),
+    [
+        ("discovery = 3", "[discovery] must be a table"),
+        ("[discovery]\nscan_home = 'yes'", "discovery.scan_home must be true or false"),
+        ("[discovery]\nopencode_dbs = [1]", "discovery.opencode_dbs must be a list of paths"),
+        ("[labels]\nx = 1", "[labels] must map strings to strings"),
+        ("alerts = 1", "[alerts] must be a table"),
+        ("[alerts]\nsiren = 1\nhorn = 2", "[alerts]: unknown keys horn, siren"),
+        ("[alerts]\nbell = 1", "alerts.bell must be true or false"),
+        (
+            "[alerts]\nquota_percent = 100.5",
+            "alerts.quota_percent must be a number between 0 and 100",
+        ),
+        (
+            "[alerts]\nquota_percent = -0.5",
+            "alerts.quota_percent must be a number between 0 and 100",
+        ),
+        ("[alerts]\nburn_floor = -1", "alerts.burn_floor must be a number >= 0"),
+        ("provider_status = 1", "[provider_status] must be a table"),
+        ("[provider_status]\nx = 1\ny = 2", "[provider_status]: unknown keys x, y"),
+        ("[provider_status]\nenabled = 1", "provider_status.enabled must be true or false"),
+        (
+            "[provider_status]\nrefresh_seconds = 3600.5",
+            "provider_status.refresh_seconds must be between 30 and 3600",
+        ),
+        (
+            "[provider_status]\ntimeout_seconds = 10.5",
+            "provider_status.timeout_seconds must be between 0.1 and 10",
+        ),
+        ("prices = 3", "[prices] must be a table of model globs"),
+        ('[prices]\n"gpt" = 1', "prices.'gpt' must be a table"),
+        ('[prices."gpt"]\nb = 1\na = 2', "prices.'gpt': unknown keys a, b"),
+        ('[prices."gpt"]\ninput = -1', "prices.'gpt'.input must be a number >= 0"),
+        ('[prices."gpt"]\noutput = 1', "prices.'gpt' needs at least input and output"),
+    ],
+)
+def test_invalid_settings_say_exactly_what_is_wrong(
+    tmp_path: Path, content: str, message: str
+) -> None:
+    path = tmp_path / "config.toml"
+    path.write_text(content)
+    with pytest.raises(ConfigError) as error:
+        load_config(path, tmp_path, {})
+    assert str(error.value) == message
+
+
+def test_an_unreadable_file_names_itself(tmp_path: Path) -> None:
+    path = tmp_path / "config.toml"
+    path.write_text("not toml [")
+    with pytest.raises(ConfigError) as error:
+        load_config(path, tmp_path, {})
+    assert str(error.value).startswith(f"{path}: ")
+
+
+def test_bounds_are_inclusive(tmp_path: Path) -> None:
+    path = tmp_path / "config.toml"
+    path.write_text(
+        "[alerts]\nquota_percent = 0\nburn_factor = 0\nburn_floor = 0\nbell = true\n"
+        "[provider_status]\nrefresh_seconds = 30\ntimeout_seconds = 0.1\n"
+    )
+    config = load_config(path, tmp_path, {})
+    assert config.alerts == AlertSettings(0.0, 0.0, 0.0, notify=False, bell=True)
+    assert config.provider_status == ProviderStatusSettings(False, 30.0, 0.1)
+    path.write_text(
+        "[alerts]\nquota_percent = 100\n[provider_status]\nrefresh_seconds = 3600\n"
+        "timeout_seconds = 10\n"
+    )
+    config = load_config(path, tmp_path, {})
+    assert config.alerts.quota_percent == 100.0
+    assert config.provider_status == ProviderStatusSettings(False, 3600.0, 10.0)
+
+
+def test_discovery_defaults_and_expanded_database_paths(tmp_path: Path) -> None:
+    path = tmp_path / "config.toml"
+    path.write_text('[discovery]\nopencode_dbs = ["~/oc.db", "$DATA/oc2.db"]\n')
+    config = load_config(path, tmp_path, {"DATA": "/data"})
+    assert config.opencode_dbs == (tmp_path / "oc.db", Path("/data/oc2.db"))
+    assert config.scan_home is True
+    assert config.rc_files is None
+
+
+def test_a_price_without_a_1h_rate_uses_the_cache_write_rate(tmp_path: Path) -> None:
+    path = tmp_path / "config.toml"
+    path.write_text('[prices."m"]\ninput = 1\noutput = 2\ncache_write = 3\n')
+    assert load_config(path, tmp_path, {}).prices == (("m", Rates(1.0, 2.0, 1.0, 3.0, 3.0)),)
+    path.write_text('[prices."m"]\ninput = 1\noutput = 2\ncache_write_1h = 4\n')
+    assert load_config(path, tmp_path, {}).prices == (("m", Rates(1.0, 2.0, 1.0, 1.0, 4.0)),)

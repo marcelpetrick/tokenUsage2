@@ -338,3 +338,16 @@ def build_home(root: Path) -> FakeHome:
 @pytest.fixture
 def home(tmp_path: Path) -> FakeHome:
     return build_home(tmp_path / "home")
+
+
+@pytest.fixture(autouse=True)
+def _fresh_caches() -> None:
+    """Recompute memoised results in every test.
+
+    A cache filled by an earlier test (or inherited by a forked test process)
+    would hide what the cached function computes now.
+    """
+    from tokenusage2 import about, render
+
+    about.installed_about_lines.cache_clear()
+    render._palette_order.cache_clear()

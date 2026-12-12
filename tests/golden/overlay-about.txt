@@ -1,0 +1,44 @@
+ ◆ tokenUsage2 <version>  DEMO       today 17.9M  ·  week 134M  ·  month 291M  ·  all 1.9B      ⚡ 50.9k/min incl cache · 3.3k/min fresh
+╭─ Accounts ───────────────────────────────────────────────────────────────────────────────────────────────── 4 found · 2 running ─╮
+│   account          today    week   month last 24h                 5h quota            weekly quota          idle  incl/m fresh/m │
+│ ● claude            8.6M   71.7M    147M ▅▇▅▆▄▃▄▆▃▃▁      ▁▂▇▆█▂▅ ███░░░░░  38% 1h40m ████░░░░  49% 3d04h    22s   39.6k     305 │
+│ ● codex             5.9M   39.3M   90.2M ▁▄▃▂▂▁▄▂▂▁▁     ▁▂▃▆▄█▄▄ ██████░░  81% 1h08m █░░░░░░░  13% 5d00h     2m   11.3k    3.0k │
+│ · codex-work        3.4M   22.9M   53.8M ▂▆▂▄▂▁▂▁▅▃      ▁▁▃▆█▃▅▄ ██░░░░░░  27% 2h30m ░░░░░░░░   4% 6d19h    10m       —       — │
+│ · opencode             0    175k    241k ▂ ▅   █                  —                   —                   17h09m       —       — │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Tokens per day · by account · all tokens incl. cache ─────────────────────────────────────────────── ←→ select · d/w/m · g · v ─╮
+│ 44.0M ┤                                                                                              ▂       ▂           █       │
+│       │                        ╭─ About ─────────────────────────────────────────── esc: close ─╮    █       █           █   ▁   │
+│       │                        │ tokenUsage2 <version>                                             │    █       █           █   █   │
+│       │                        │ Local usage observability for Claude Code, Codex CLI and       │  ▇ █       █   ▄ ▁     █ █ █   │
+│       │                        │ OpenCode.                                                      │  █ █     ▇ █ ▂ █ █     █ █ █   │
+│       │                    ▂   │                                                                │▄ █ █     █ █ █ █ █     █ █ █   │
+│       │  ▄                 █   │ Author    Marcel Petrick                                       │█ █ █     █ █ █ █ █     █ █ █   │
+│ 22.0M ┤  █       ▆         █   │ Project   https://github.com/marcelpetrick/tokenUsage2         │█ █ █     █ █ █ █ █     █ █17.9M│
+│       │  █       █     ▂   █ ▅ │ Issues    https://github.com/marcelpetrick/tokenUsage2/issues  │█ █ █     █ █ █ █ █     █ █ █ ▆ │
+│       │  █       █     █   █ █ │                                                                │█ █ █     █ █ █ █ █     █ █ █ █ │
+│       │  █ ▂     █     █   █ █ │ Licence   GPL-3.0-or-later (GNU GPL v3 or later)               │█ █ █ ▃ ▄ █ █ █ █ █ ▂ ▅ █ █ █ █ │
+│       │  █ █     █ ▆   █   █ █ │           Free software: you may share and change it under     │█ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ │
+│       │  █ █ ▇ █ █ █ ▇ █ ▄ █ █ │           that licence.                                        │█ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ │
+│       │▆ █ █ █ █ █ █ █ █ █ █ █ │           It comes with ABSOLUTELY NO WARRANTY.                │█ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ │
+│     0 └12  14  16  18  20  22  │                                                                │  27  29  31  02  04  06  08  10│
+│cache%  ▇ █ ▇ ▇ ▇ █ █ ▇ █ ▇ █ █ │ Runtime   Python 3.14.10, standard library only; no            │█ ▇ █ █ █ █ █ █ ▇ ▇ █ ▇ █ ▇ █ █ │
+│ ■ claude  ■ codex  ■ codex-work│           third-party packages.                                │                                │
+╰────────────────────────────────│ Dev tools pytest==9.2.0, pytest-cov==7.1.0, ruff==0.17.7,      │────────────────────────────────╯
+╭─ Thu 10 Sep 2026 · by model · c│           build==1.6.1, mutmut==3.10.0                         │ ────────────────── h: heatmap ─╮
+│ model            calls cache r │                                                                │l                 cache   total │
+│ claude-opus-5       53    4.5M │ Agent files are read-only inputs. Prompts, responses and       │de-opus-5         39.8k   41.0k │
+│ gpt-5.6-sol         54    4.0M │ credentials are never stored or shown. Costs are standard-rate │de-sonnet-5        157k    157k │
+│ gpt-6-astra         36    3.1M │ estimates, not invoices.                                       │5.6-sol           41.0k   56.3k │
+│ claude-sonnet-5     25    2.3M ╰────────────────────────────────────────────────────────────────╯5.6-sol           82.2k   92.5k │
+│ gpt-5.6-sol-mi…     15    1.1M   24.7k    1.3M   $1.39 █░░░░░░░   7% ││ 13:53:09 claude      claude-opus-5         48.7k   50.9k │
+│ north-mini-cod…     11    921k    9.9k    971k       — ░░░░░░░░   5% ││ 13:52:55 claude      claude-sonnet-5       97.8k   98.7k │
+│ claude-haiku-4…      5    588k    7.7k    602k   $0.11 ░░░░░░░░   3% ││ 13:49:57 codex-work  gpt-6-astra            109k    123k │
+│                                                                      ││ 13:49:09 claude      claude-sonnet-5       99.2k    102k │
+│                                                                      ││ 13:42:12 codex       gpt-5.6-sol           17.2k   30.6k │
+│                                                                      ││ 13:41:07 codex-work  gpt-6-astra           75.9k   82.8k │
+│                                                                      ││ 13:36:14 codex-work  gpt-6-astra            133k    149k │
+│                                                                      ││ 13:33:52 codex       gpt-5.6-sol            129k    139k │
+│ Σ 7 rows           199   16.5M    325k   17.9M ≥$22.81               ││ 13:32:58 claude      claude-opus-5          114k    116k │
+╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+ q quit  d/w/m period  ←→ select  g group  b breakdown  v metric  a account  h heatmap  s sources  p palette  t theme        golden 

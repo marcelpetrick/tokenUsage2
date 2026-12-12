@@ -1,0 +1,86 @@
+archive    <tmp>/state/archive.sqlite
+config     none (optional)
+rc files   .zshrc
+processes  0 running agent processes
+
+ACCOUNTS
+  claude   claude           ~/.claude  [found via default]
+           me@example.com · max · 0 running
+           1 files · 3 events · 2026-09-01 → 2026-09-10
+           quota 5h: 38% · observed 1m ago via ~/.claude/abtop-rate-limits.json
+           quota week: 49% · observed 1m ago via ~/.claude/abtop-rate-limits.json
+           1.9k from transcripts + 5.0k retained daily totals (stats-cache not scaled: no whole day shared with transcripts)
+  codex    codex-work       ~/.codex-work  [found via rc:.zshrc]
+           work@corp.example · team · 0 running
+           1 files · 1 events · 2026-09-09 → 2026-09-09
+  codex    codex-client     ~/profiles/codex-client  [found via rc:.zshrc]
+           API key · 0 running
+           0 files · 0 events · — → —
+  codex    codex            ~/.codex  [found via default]
+           me@example.com · plus · 0 running
+           1 files · 2 events · 2026-09-10 → 2026-09-10
+           quota 5h: 22% · observed 1h59m ago via codex rollout
+           quota week: 60% · observed 1h59m ago via codex rollout
+           parsed 3.3k vs Codex threads.tokens_used 3.3k (+0.0%)
+  opencode opencode         ~/.local/share/opencode/opencode.db  [found via default]
+           identity unknown · 0 running
+           database · 1 events · 2026-09-10 → 2026-09-10
+
+BACKENDS (models routed away from Anthropic)
+  claude-gpu         ollama@10.0.0.5            north-mini:q4  [.zshrc]
+  claude-proxy       localhost:4747             qwen/coder  [.zshrc]
+
+LAST SCAN  4 files seen · 4 read · 0.0 MiB · 8 events changed · 1 unparsable lines · <n> ms
+
+PROVIDER STATUS
+provider checks disabled (enable [provider_status] or --provider-status)
+
+REDACTED
+archive    <tmp>/state/archive.sqlite
+config     none (optional)
+rc files   .zshrc
+processes  0 running agent processes
+
+ACCOUNTS
+  claude   claude           ~/.claude  [found via default]
+           m…@e….com · max · 0 running
+           1 files · 3 events · 2026-09-01 → 2026-09-10
+           quota 5h: 38% · observed 1m ago via ~/.claude/abtop-rate-limits.json
+           quota week: 49% · observed 1m ago via ~/.claude/abtop-rate-limits.json
+           1.9k from transcripts + 5.0k retained daily totals (stats-cache not scaled: no whole day shared with transcripts)
+  codex    codex-work       ~/.codex-work  [found via rc:.zshrc]
+           w…@c….example · team · 0 running
+           1 files · 1 events · 2026-09-09 → 2026-09-09
+  codex    codex-client     ~/profiles/codex-client  [found via rc:.zshrc]
+           API key · 0 running
+           0 files · 0 events · — → —
+  codex    codex            ~/.codex  [found via default]
+           m…@e….com · plus · 0 running
+           1 files · 2 events · 2026-09-10 → 2026-09-10
+           quota 5h: 22% · observed 1h59m ago via codex rollout
+           quota week: 60% · observed 1h59m ago via codex rollout
+           parsed 3.3k vs Codex threads.tokens_used 3.3k (+0.0%)
+  opencode opencode         ~/.local/share/opencode/opencode.db  [found via default]
+           identity unknown · 0 running
+           database · 1 events · 2026-09-10 → 2026-09-10
+
+BACKENDS (models routed away from Anthropic)
+  claude-gpu         ollama@10.0.0.5            north-mini:q4  [.zshrc]
+  claude-proxy       localhost:4747             qwen/coder  [.zshrc]
+
+LAST SCAN  4 files seen · 4 read · 0.0 MiB · 8 events changed · 1 unparsable lines · <n> ms
+
+PROVIDER STATUS
+provider checks disabled (enable [provider_status] or --provider-status)
+
+(retained daily total) -> (retained daily total)
+/work/alpha -> alpha
+/work/beta -> beta
+/work/delta -> delta
+/work/gamma -> gamma
+claude/claude-opus-4-7 -> anthropic
+claude/claude-opus-5 -> anthropic
+claude/north-mini:q4 -> ollama@10.0.0.5
+codex/gpt-5.6-sol -> openai
+codex/gpt-6-astra -> openai
+opencode/qwen2.5-coder:7b -> ollama-local

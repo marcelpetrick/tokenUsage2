@@ -1,0 +1,5067 @@
+{
+  "generated_at": "2026-09-10T14:00:00+02:00",
+  "period": "day",
+  "group": "account",
+  "metric": "total",
+  "totals": {
+    "today": {
+      "calls": 199,
+      "input": 905875,
+      "cache_read": 16480733,
+      "cache_write": 185614,
+      "output": 324944,
+      "reasoning": 50800,
+      "unsplit": 0,
+      "cache_write_1h": 185614,
+      "cost": 22.8058298,
+      "unpriced": 971353,
+      "total": 17897166
+    },
+    "week": {
+      "calls": 1596,
+      "input": 6751236,
+      "cache_read": 123507076,
+      "cache_write": 1375045,
+      "output": 2412057,
+      "reasoning": 348302,
+      "unsplit": 0,
+      "cache_write_1h": 1375045,
+      "cost": 166.44201980000005,
+      "unpriced": 10212975,
+      "total": 134045414
+    },
+    "month": {
+      "calls": 3413,
+      "input": 15122647,
+      "cache_read": 268319156,
+      "cache_write": 2828776,
+      "output": 5205115,
+      "reasoning": 768287,
+      "unsplit": 0,
+      "cache_write_1h": 2828776,
+      "cost": 367.72834459999984,
+      "unpriced": 21613805,
+      "total": 291475694
+    },
+    "all": {
+      "calls": 17762,
+      "input": 71153614,
+      "cache_read": 1429219300,
+      "cache_write": 15702606,
+      "output": 26652450,
+      "reasoning": 3669259,
+      "unsplit": 342368532,
+      "cache_write_1h": 15702606,
+      "cost": 1640.3185014000003,
+      "unpriced": 472144546,
+      "total": 1885096502
+    }
+  },
+  "rate_tokens_per_minute": 50868.8,
+  "fresh_rate_tokens_per_minute": 3347.6,
+  "rate": {
+    "window_seconds": 300,
+    "requests": 3,
+    "tokens": {
+      "input": 14739,
+      "cache_read": 237606,
+      "cache_write": 0,
+      "output": 1999,
+      "reasoning": 63,
+      "fresh": 16738,
+      "total": 254344
+    },
+    "tokens_per_minute": {
+      "input": 2947.8,
+      "cache_read": 47521.2,
+      "cache_write": 0.0,
+      "output": 399.8,
+      "reasoning": 12.6,
+      "fresh": 3347.6,
+      "total": 50868.8
+    }
+  },
+  "provider_status": [],
+  "accounts": [
+    {
+      "id": "claude:~/.claude",
+      "label": "claude",
+      "tool": "claude",
+      "identity": "you@example.com",
+      "plan": "max 20x",
+      "running": 2,
+      "archived": false,
+      "last_request": "2026-09-10T13:59:37+02:00",
+      "today": {
+        "calls": 94,
+        "input": 17586,
+        "cache_read": 8267052,
+        "cache_write": 185614,
+        "output": 129267,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 185614,
+        "cost": 6.333913599999999,
+        "unpriced": 971353,
+        "total": 8599519
+      },
+      "week": {
+        "calls": 820,
+        "input": 167557,
+        "cache_read": 69084332,
+        "cache_write": 1375045,
+        "output": 1041126,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 1375045,
+        "cost": 50.920858400000014,
+        "unpriced": 10212975,
+        "total": 71668060
+      },
+      "month": {
+        "calls": 1666,
+        "input": 336110,
+        "cache_read": 141963213,
+        "cache_write": 2828776,
+        "output": 2114846,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 2828776,
+        "cost": 102.67437279999993,
+        "unpriced": 21613805,
+        "total": 147242945
+      },
+      "all": {
+        "calls": 9464,
+        "input": 1890065,
+        "cache_read": 822413504,
+        "cache_write": 15702606,
+        "output": 12048341,
+        "reasoning": 0,
+        "unsplit": 342368532,
+        "cache_write_1h": 15702606,
+        "cost": 576.6346984,
+        "unpriced": 472144546,
+        "total": 1194423048
+      },
+      "quotas": [
+        {
+          "window": "5h",
+          "used_percent": 38,
+          "rolled": false,
+          "resets_at": "2026-09-10T15:40:00+02:00",
+          "observed_at": "2026-09-10T13:59:30+02:00",
+          "source": "demo"
+        },
+        {
+          "window": "week",
+          "used_percent": 49,
+          "rolled": false,
+          "resets_at": "2026-09-13T18:00:00+02:00",
+          "observed_at": "2026-09-10T13:59:30+02:00",
+          "source": "demo"
+        }
+      ]
+    },
+    {
+      "id": "codex:~/.codex",
+      "label": "codex",
+      "tool": "codex",
+      "identity": "you@example.com",
+      "plan": "plus",
+      "running": 1,
+      "archived": false,
+      "last_request": "2026-09-10T13:57:47+02:00",
+      "today": {
+        "calls": 69,
+        "input": 585851,
+        "cache_read": 5152498,
+        "cache_write": 0,
+        "output": 126730,
+        "reasoning": 33882,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 6.939003200000001,
+        "unpriced": 0,
+        "total": 5865079
+      },
+      "week": {
+        "calls": 482,
+        "input": 4114644,
+        "cache_read": 34292381,
+        "cache_write": 0,
+        "output": 865338,
+        "reasoning": 220052,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 47.48228839999998,
+        "unpriced": 0,
+        "total": 39272363
+      },
+      "month": {
+        "calls": 1078,
+        "input": 9199535,
+        "cache_read": 79012502,
+        "cache_write": 0,
+        "output": 1940208,
+        "reasoning": 481231,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 107.20730080000017,
+        "unpriced": 0,
+        "total": 90152245
+      },
+      "all": {
+        "calls": 6438,
+        "input": 53375467,
+        "cache_read": 477411535,
+        "cache_write": 0,
+        "output": 11390980,
+        "reasoning": 2872955,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 632.2860820000001,
+        "unpriced": 0,
+        "total": 542177982
+      },
+      "quotas": [
+        {
+          "window": "5h",
+          "used_percent": 81,
+          "rolled": false,
+          "resets_at": "2026-09-10T15:08:20+02:00",
+          "observed_at": "2026-09-10T13:59:30+02:00",
+          "source": "demo"
+        },
+        {
+          "window": "week",
+          "used_percent": 13,
+          "rolled": false,
+          "resets_at": "2026-09-15T14:00:00+02:00",
+          "observed_at": "2026-09-10T13:59:30+02:00",
+          "source": "demo"
+        }
+      ]
+    },
+    {
+      "id": "codex:~/.codex-work",
+      "label": "codex-work",
+      "tool": "codex",
+      "identity": "you@work.example",
+      "plan": "team",
+      "running": 0,
+      "archived": false,
+      "last_request": "2026-09-10T13:49:57+02:00",
+      "today": {
+        "calls": 36,
+        "input": 302438,
+        "cache_read": 3061183,
+        "cache_write": 0,
+        "output": 68947,
+        "reasoning": 16918,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 9.532913,
+        "unpriced": 0,
+        "total": 3432568
+      },
+      "week": {
+        "calls": 282,
+        "input": 2302066,
+        "cache_read": 20130363,
+        "cache_write": 0,
+        "output": 497757,
+        "reasoning": 128250,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 68.03887300000005,
+        "unpriced": 0,
+        "total": 22930186
+      },
+      "month": {
+        "calls": 652,
+        "input": 5357128,
+        "cache_read": 47343441,
+        "cache_write": 0,
+        "output": 1138639,
+        "reasoning": 287056,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 157.84667099999973,
+        "unpriced": 0,
+        "total": 53839208
+      },
+      "all": {
+        "calls": 1769,
+        "input": 14489776,
+        "cache_read": 129394261,
+        "cache_write": 0,
+        "output": 3142114,
+        "reasoning": 796304,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 431.397721,
+        "unpriced": 0,
+        "total": 147026151
+      },
+      "quotas": [
+        {
+          "window": "5h",
+          "used_percent": 27,
+          "rolled": false,
+          "resets_at": "2026-09-10T16:30:00+02:00",
+          "observed_at": "2026-09-10T13:59:30+02:00",
+          "source": "demo"
+        },
+        {
+          "window": "week",
+          "used_percent": 4,
+          "rolled": false,
+          "resets_at": "2026-09-17T09:00:00+02:00",
+          "observed_at": "2026-09-10T13:59:30+02:00",
+          "source": "demo"
+        }
+      ]
+    },
+    {
+      "id": "opencode:~/.local/share/opencode/opencode.db",
+      "label": "opencode",
+      "tool": "opencode",
+      "identity": null,
+      "plan": null,
+      "running": 0,
+      "archived": false,
+      "last_request": "2026-09-09T20:50:47+02:00",
+      "today": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 0
+      },
+      "week": {
+        "calls": 12,
+        "input": 166969,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 7836,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 174805
+      },
+      "month": {
+        "calls": 17,
+        "input": 229874,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 11422,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 241296
+      },
+      "all": {
+        "calls": 91,
+        "input": 1398306,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 71015,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 0,
+        "total": 1469321
+      },
+      "quotas": []
+    }
+  ],
+  "buckets": [
+    {
+      "start": "2026-06-12",
+      "label": "Fri 12 Jun 2026",
+      "total": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 18866024,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 18866024,
+        "total": 18866024
+      },
+      "cache_share": 0.0,
+      "groups": {
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 18866024,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 18866024,
+          "total": 18866024
+        }
+      }
+    },
+    {
+      "start": "2026-06-13",
+      "label": "Sat 13 Jun 2026",
+      "total": {
+        "calls": 16,
+        "input": 112817,
+        "cache_read": 1130497,
+        "cache_write": 0,
+        "output": 22566,
+        "reasoning": 5007,
+        "unsplit": 21248078,
+        "cache_write_1h": 0,
+        "cost": 1.3547867999999998,
+        "unpriced": 21248078,
+        "total": 22513958
+      },
+      "cache_share": 0.9093,
+      "groups": {
+        "codex": {
+          "calls": 16,
+          "input": 112817,
+          "cache_read": 1130497,
+          "cache_write": 0,
+          "output": 22566,
+          "reasoning": 5007,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 1.3547867999999998,
+          "unpriced": 0,
+          "total": 1265880
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 21248078,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 21248078,
+          "total": 21248078
+        }
+      }
+    },
+    {
+      "start": "2026-06-14",
+      "label": "Sun 14 Jun 2026",
+      "total": {
+        "calls": 32,
+        "input": 251453,
+        "cache_read": 2561310,
+        "cache_write": 0,
+        "output": 61398,
+        "reasoning": 13109,
+        "unsplit": 28461909,
+        "cache_write_1h": 0,
+        "cost": 3.258296,
+        "unpriced": 28461909,
+        "total": 31336070
+      },
+      "cache_share": 0.9106,
+      "groups": {
+        "codex": {
+          "calls": 32,
+          "input": 251453,
+          "cache_read": 2561310,
+          "cache_write": 0,
+          "output": 61398,
+          "reasoning": 13109,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 3.258296,
+          "unpriced": 0,
+          "total": 2874161
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 28461909,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 28461909,
+          "total": 28461909
+        }
+      }
+    },
+    {
+      "start": "2026-06-15",
+      "label": "Mon 15 Jun 2026",
+      "total": {
+        "calls": 84,
+        "input": 629958,
+        "cache_read": 6417778,
+        "cache_write": 0,
+        "output": 141259,
+        "reasoning": 32540,
+        "unsplit": 17124136,
+        "cache_write_1h": 0,
+        "cost": 7.912123199999999,
+        "unpriced": 17124136,
+        "total": 24313131
+      },
+      "cache_share": 0.9106,
+      "groups": {
+        "codex": {
+          "calls": 84,
+          "input": 629958,
+          "cache_read": 6417778,
+          "cache_write": 0,
+          "output": 141259,
+          "reasoning": 32540,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 7.912123199999999,
+          "unpriced": 0,
+          "total": 7188995
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 17124136,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 17124136,
+          "total": 17124136
+        }
+      }
+    },
+    {
+      "start": "2026-06-16",
+      "label": "Tue 16 Jun 2026",
+      "total": {
+        "calls": 78,
+        "input": 644304,
+        "cache_read": 5688592,
+        "cache_write": 0,
+        "output": 132948,
+        "reasoning": 32784,
+        "unsplit": 11402008,
+        "cache_write_1h": 0,
+        "cost": 7.511612799999999,
+        "unpriced": 11402008,
+        "total": 17867852
+      },
+      "cache_share": 0.8983,
+      "groups": {
+        "codex": {
+          "calls": 78,
+          "input": 644304,
+          "cache_read": 5688592,
+          "cache_write": 0,
+          "output": 132948,
+          "reasoning": 32784,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 7.511612799999999,
+          "unpriced": 0,
+          "total": 6465844
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 11402008,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 11402008,
+          "total": 11402008
+        }
+      }
+    },
+    {
+      "start": "2026-06-17",
+      "label": "Wed 17 Jun 2026",
+      "total": {
+        "calls": 86,
+        "input": 687077,
+        "cache_read": 6266873,
+        "cache_write": 0,
+        "output": 171193,
+        "reasoning": 43189,
+        "unsplit": 14237424,
+        "cache_write_1h": 0,
+        "cost": 8.678917199999999,
+        "unpriced": 14237424,
+        "total": 21362567
+      },
+      "cache_share": 0.9012,
+      "groups": {
+        "codex": {
+          "calls": 86,
+          "input": 687077,
+          "cache_read": 6266873,
+          "cache_write": 0,
+          "output": 171193,
+          "reasoning": 43189,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 8.678917199999999,
+          "unpriced": 0,
+          "total": 7125143
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 14237424,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 14237424,
+          "total": 14237424
+        }
+      }
+    },
+    {
+      "start": "2026-06-18",
+      "label": "Thu 18 Jun 2026",
+      "total": {
+        "calls": 76,
+        "input": 606493,
+        "cache_read": 5543090,
+        "cache_write": 0,
+        "output": 129937,
+        "reasoning": 27650,
+        "unsplit": 13602860,
+        "cache_write_1h": 0,
+        "cost": 7.241948000000001,
+        "unpriced": 13602860,
+        "total": 19882380
+      },
+      "cache_share": 0.9014,
+      "groups": {
+        "codex": {
+          "calls": 76,
+          "input": 606493,
+          "cache_read": 5543090,
+          "cache_write": 0,
+          "output": 129937,
+          "reasoning": 27650,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 7.241948000000001,
+          "unpriced": 0,
+          "total": 6279520
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 13602860,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 13602860,
+          "total": 13602860
+        }
+      }
+    },
+    {
+      "start": "2026-06-19",
+      "label": "Fri 19 Jun 2026",
+      "total": {
+        "calls": 54,
+        "input": 472704,
+        "cache_read": 3673394,
+        "cache_write": 0,
+        "output": 94195,
+        "reasoning": 23794,
+        "unsplit": 13915039,
+        "cache_write_1h": 0,
+        "cost": 5.244073600000002,
+        "unpriced": 13915039,
+        "total": 18155332
+      },
+      "cache_share": 0.886,
+      "groups": {
+        "codex": {
+          "calls": 54,
+          "input": 472704,
+          "cache_read": 3673394,
+          "cache_write": 0,
+          "output": 94195,
+          "reasoning": 23794,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 5.244073600000002,
+          "unpriced": 0,
+          "total": 4240293
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 13915039,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 13915039,
+          "total": 13915039
+        }
+      }
+    },
+    {
+      "start": "2026-06-20",
+      "label": "Sat 20 Jun 2026",
+      "total": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 16968300,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 16968300,
+        "total": 16968300
+      },
+      "cache_share": 0.0,
+      "groups": {
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 16968300,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 16968300,
+          "total": 16968300
+        }
+      }
+    },
+    {
+      "start": "2026-06-21",
+      "label": "Sun 21 Jun 2026",
+      "total": {
+        "calls": 21,
+        "input": 148059,
+        "cache_read": 1785164,
+        "cache_write": 0,
+        "output": 39868,
+        "reasoning": 12166,
+        "unsplit": 12581008,
+        "cache_write_1h": 0,
+        "cost": 2.1036615999999997,
+        "unpriced": 12581008,
+        "total": 14554099
+      },
+      "cache_share": 0.9234,
+      "groups": {
+        "codex": {
+          "calls": 21,
+          "input": 148059,
+          "cache_read": 1785164,
+          "cache_write": 0,
+          "output": 39868,
+          "reasoning": 12166,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 2.1036615999999997,
+          "unpriced": 0,
+          "total": 1973091
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 12581008,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 12581008,
+          "total": 12581008
+        }
+      }
+    },
+    {
+      "start": "2026-06-22",
+      "label": "Mon 22 Jun 2026",
+      "total": {
+        "calls": 66,
+        "input": 469568,
+        "cache_read": 4715987,
+        "cache_write": 0,
+        "output": 118822,
+        "reasoning": 28416,
+        "unsplit": 25699098,
+        "cache_write_1h": 0,
+        "cost": 6.1411068,
+        "unpriced": 25699098,
+        "total": 31003475
+      },
+      "cache_share": 0.9094,
+      "groups": {
+        "codex": {
+          "calls": 66,
+          "input": 469568,
+          "cache_read": 4715987,
+          "cache_write": 0,
+          "output": 118822,
+          "reasoning": 28416,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 6.1411068,
+          "unpriced": 0,
+          "total": 5304377
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 25699098,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 25699098,
+          "total": 25699098
+        }
+      }
+    },
+    {
+      "start": "2026-06-23",
+      "label": "Tue 23 Jun 2026",
+      "total": {
+        "calls": 92,
+        "input": 852584,
+        "cache_read": 6586330,
+        "cache_write": 0,
+        "output": 185197,
+        "reasoning": 45185,
+        "unsplit": 15522915,
+        "cache_write_1h": 0,
+        "cost": 9.748808000000002,
+        "unpriced": 15522915,
+        "total": 23147026
+      },
+      "cache_share": 0.8854,
+      "groups": {
+        "codex": {
+          "calls": 92,
+          "input": 852584,
+          "cache_read": 6586330,
+          "cache_write": 0,
+          "output": 185197,
+          "reasoning": 45185,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 9.748808000000002,
+          "unpriced": 0,
+          "total": 7624111
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 15522915,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 15522915,
+          "total": 15522915
+        }
+      }
+    },
+    {
+      "start": "2026-06-24",
+      "label": "Wed 24 Jun 2026",
+      "total": {
+        "calls": 73,
+        "input": 518045,
+        "cache_read": 5420345,
+        "cache_write": 0,
+        "output": 128836,
+        "reasoning": 31933,
+        "unsplit": 10787700,
+        "cache_write_1h": 0,
+        "cost": 6.817038,
+        "unpriced": 10787700,
+        "total": 16854926
+      },
+      "cache_share": 0.9128,
+      "groups": {
+        "codex": {
+          "calls": 73,
+          "input": 518045,
+          "cache_read": 5420345,
+          "cache_write": 0,
+          "output": 128836,
+          "reasoning": 31933,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 6.817038,
+          "unpriced": 0,
+          "total": 6067226
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 10787700,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 10787700,
+          "total": 10787700
+        }
+      }
+    },
+    {
+      "start": "2026-06-25",
+      "label": "Thu 25 Jun 2026",
+      "total": {
+        "calls": 96,
+        "input": 759123,
+        "cache_read": 6759722,
+        "cache_write": 0,
+        "output": 163367,
+        "reasoning": 42942,
+        "unsplit": 24787559,
+        "cache_write_1h": 0,
+        "cost": 9.007720800000001,
+        "unpriced": 24787559,
+        "total": 32469771
+      },
+      "cache_share": 0.899,
+      "groups": {
+        "codex": {
+          "calls": 96,
+          "input": 759123,
+          "cache_read": 6759722,
+          "cache_write": 0,
+          "output": 163367,
+          "reasoning": 42942,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 9.007720800000001,
+          "unpriced": 0,
+          "total": 7682212
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 24787559,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 24787559,
+          "total": 24787559
+        }
+      }
+    },
+    {
+      "start": "2026-06-26",
+      "label": "Fri 26 Jun 2026",
+      "total": {
+        "calls": 75,
+        "input": 556626,
+        "cache_read": 5392985,
+        "cache_write": 0,
+        "output": 128185,
+        "reasoning": 27312,
+        "unsplit": 14611484,
+        "cache_write_1h": 0,
+        "cost": 6.9473980000000015,
+        "unpriced": 14611484,
+        "total": 20689280
+      },
+      "cache_share": 0.9064,
+      "groups": {
+        "codex": {
+          "calls": 75,
+          "input": 556626,
+          "cache_read": 5392985,
+          "cache_write": 0,
+          "output": 128185,
+          "reasoning": 27312,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 6.9473980000000015,
+          "unpriced": 0,
+          "total": 6077796
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 14611484,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 14611484,
+          "total": 14611484
+        }
+      }
+    },
+    {
+      "start": "2026-06-27",
+      "label": "Sat 27 Jun 2026",
+      "total": {
+        "calls": 19,
+        "input": 155730,
+        "cache_read": 1329507,
+        "cache_write": 0,
+        "output": 29702,
+        "reasoning": 9127,
+        "unsplit": 28532328,
+        "cache_write_1h": 0,
+        "cost": 1.7487628000000002,
+        "unpriced": 28532328,
+        "total": 30047267
+      },
+      "cache_share": 0.8951,
+      "groups": {
+        "codex": {
+          "calls": 19,
+          "input": 155730,
+          "cache_read": 1329507,
+          "cache_write": 0,
+          "output": 29702,
+          "reasoning": 9127,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 1.7487628000000002,
+          "unpriced": 0,
+          "total": 1514939
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 28532328,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 28532328,
+          "total": 28532328
+        }
+      }
+    },
+    {
+      "start": "2026-06-28",
+      "label": "Sun 28 Jun 2026",
+      "total": {
+        "calls": 30,
+        "input": 233982,
+        "cache_read": 2451264,
+        "cache_write": 0,
+        "output": 46475,
+        "reasoning": 12548,
+        "unsplit": 16329143,
+        "cache_write_1h": 0,
+        "cost": 2.845933600000001,
+        "unpriced": 16329143,
+        "total": 19060864
+      },
+      "cache_share": 0.9129,
+      "groups": {
+        "codex": {
+          "calls": 30,
+          "input": 233982,
+          "cache_read": 2451264,
+          "cache_write": 0,
+          "output": 46475,
+          "reasoning": 12548,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 2.845933600000001,
+          "unpriced": 0,
+          "total": 2731721
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 16329143,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 16329143,
+          "total": 16329143
+        }
+      }
+    },
+    {
+      "start": "2026-06-29",
+      "label": "Mon 29 Jun 2026",
+      "total": {
+        "calls": 53,
+        "input": 440545,
+        "cache_read": 4039679,
+        "cache_write": 0,
+        "output": 101935,
+        "reasoning": 22771,
+        "unsplit": 12268796,
+        "cache_write_1h": 0,
+        "cost": 5.4167516,
+        "unpriced": 12268796,
+        "total": 16850955
+      },
+      "cache_share": 0.9017,
+      "groups": {
+        "codex": {
+          "calls": 53,
+          "input": 440545,
+          "cache_read": 4039679,
+          "cache_write": 0,
+          "output": 101935,
+          "reasoning": 22771,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 5.4167516,
+          "unpriced": 0,
+          "total": 4582159
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 12268796,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 12268796,
+          "total": 12268796
+        }
+      }
+    },
+    {
+      "start": "2026-06-30",
+      "label": "Tue 30 Jun 2026",
+      "total": {
+        "calls": 79,
+        "input": 700652,
+        "cache_read": 6231408,
+        "cache_write": 0,
+        "output": 143941,
+        "reasoning": 38867,
+        "unsplit": 13870344,
+        "cache_write_1h": 0,
+        "cost": 8.173991200000001,
+        "unpriced": 13870344,
+        "total": 20946345
+      },
+      "cache_share": 0.8989,
+      "groups": {
+        "codex": {
+          "calls": 79,
+          "input": 700652,
+          "cache_read": 6231408,
+          "cache_write": 0,
+          "output": 143941,
+          "reasoning": 38867,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 8.173991200000001,
+          "unpriced": 0,
+          "total": 7076001
+        },
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 13870344,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 13870344,
+          "total": 13870344
+        }
+      }
+    },
+    {
+      "start": "2026-07-01",
+      "label": "Wed 01 Jul 2026",
+      "total": {
+        "calls": 0,
+        "input": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 0,
+        "reasoning": 0,
+        "unsplit": 11552379,
+        "cache_write_1h": 0,
+        "cost": 0.0,
+        "unpriced": 11552379,
+        "total": 11552379
+      },
+      "cache_share": 0.0,
+      "groups": {
+        "claude": {
+          "calls": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "unsplit": 11552379,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 11552379,
+          "total": 11552379
+        }
+      }
+    },
+    {
+      "start": "2026-07-02",
+      "label": "Thu 02 Jul 2026",
+      "total": {
+        "calls": 156,
+        "input": 383799,
+        "cache_read": 12432063,
+        "cache_write": 169601,
+        "output": 227882,
+        "reasoning": 22953,
+        "unsplit": 0,
+        "cache_write_1h": 169601,
+        "cost": 11.3905709,
+        "unpriced": 1444028,
+        "total": 13213345
+      },
+      "cache_share": 0.9574,
+      "groups": {
+        "claude": {
+          "calls": 101,
+          "input": 21004,
+          "cache_read": 8263048,
+          "cache_write": 169601,
+          "output": 131626,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 169601,
+          "cost": 6.3466648999999995,
+          "unpriced": 1444028,
+          "total": 8585279
+        },
+        "codex": {
+          "calls": 55,
+          "input": 362795,
+          "cache_read": 4169015,
+          "cache_write": 0,
+          "output": 96256,
+          "reasoning": 22953,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 5.043906,
+          "unpriced": 0,
+          "total": 4628066
+        }
+      }
+    },
+    {
+      "start": "2026-07-03",
+      "label": "Fri 03 Jul 2026",
+      "total": {
+        "calls": 122,
+        "input": 23829,
+        "cache_read": 10597077,
+        "cache_write": 192227,
+        "output": 147457,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 192227,
+        "cost": 7.015658,
+        "unpriced": 1060530,
+        "total": 10960590
+      },
+      "cache_share": 0.98,
+      "groups": {
+        "claude": {
+          "calls": 122,
+          "input": 23829,
+          "cache_read": 10597077,
+          "cache_write": 192227,
+          "output": 147457,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 192227,
+          "cost": 7.015658,
+          "unpriced": 1060530,
+          "total": 10960590
+        }
+      }
+    },
+    {
+      "start": "2026-07-04",
+      "label": "Sat 04 Jul 2026",
+      "total": {
+        "calls": 66,
+        "input": 13593,
+        "cache_read": 5952469,
+        "cache_write": 85435,
+        "output": 97932,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 85435,
+        "cost": 4.200482300000001,
+        "unpriced": 909096,
+        "total": 6149429
+      },
+      "cache_share": 0.9836,
+      "groups": {
+        "claude": {
+          "calls": 66,
+          "input": 13593,
+          "cache_read": 5952469,
+          "cache_write": 85435,
+          "output": 97932,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 85435,
+          "cost": 4.200482300000001,
+          "unpriced": 909096,
+          "total": 6149429
+        }
+      }
+    },
+    {
+      "start": "2026-07-05",
+      "label": "Sun 05 Jul 2026",
+      "total": {
+        "calls": 66,
+        "input": 303762,
+        "cache_read": 5315164,
+        "cache_write": 57491,
+        "output": 103853,
+        "reasoning": 17382,
+        "unsplit": 0,
+        "cache_write_1h": 57491,
+        "cost": 5.4336159,
+        "unpriced": 509347,
+        "total": 5780270
+      },
+      "cache_share": 0.9364,
+      "groups": {
+        "codex": {
+          "calls": 33,
+          "input": 296490,
+          "cache_read": 2438038,
+          "cache_write": 0,
+          "output": 58095,
+          "reasoning": 17382,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 3.3230752000000003,
+          "unpriced": 0,
+          "total": 2792623
+        },
+        "claude": {
+          "calls": 33,
+          "input": 7272,
+          "cache_read": 2877126,
+          "cache_write": 57491,
+          "output": 45758,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 57491,
+          "cost": 2.1105407,
+          "unpriced": 509347,
+          "total": 2987647
+        }
+      }
+    },
+    {
+      "start": "2026-07-06",
+      "label": "Mon 06 Jul 2026",
+      "total": {
+        "calls": 99,
+        "input": 19523,
+        "cache_read": 8289185,
+        "cache_write": 172617,
+        "output": 139049,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 172617,
+        "cost": 6.512687100000003,
+        "unpriced": 873537,
+        "total": 8620374
+      },
+      "cache_share": 0.9773,
+      "groups": {
+        "claude": {
+          "calls": 99,
+          "input": 19523,
+          "cache_read": 8289185,
+          "cache_write": 172617,
+          "output": 139049,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 172617,
+          "cost": 6.512687100000003,
+          "unpriced": 873537,
+          "total": 8620374
+        }
+      }
+    },
+    {
+      "start": "2026-07-07",
+      "label": "Tue 07 Jul 2026",
+      "total": {
+        "calls": 202,
+        "input": 768288,
+        "cache_read": 17140123,
+        "cache_write": 151990,
+        "output": 287585,
+        "reasoning": 39845,
+        "unsplit": 0,
+        "cache_write_1h": 151990,
+        "cost": 15.792328399999999,
+        "unpriced": 1530745,
+        "total": 18347986
+      },
+      "cache_share": 0.949,
+      "groups": {
+        "claude": {
+          "calls": 115,
+          "input": 20627,
+          "cache_read": 10426826,
+          "cache_write": 151990,
+          "output": 134878,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 151990,
+          "cost": 7.062225600000001,
+          "unpriced": 1530745,
+          "total": 10734321
+        },
+        "codex": {
+          "calls": 87,
+          "input": 747661,
+          "cache_read": 6713297,
+          "cache_write": 0,
+          "output": 152707,
+          "reasoning": 39845,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 8.730102799999997,
+          "unpriced": 0,
+          "total": 7613665
+        }
+      }
+    },
+    {
+      "start": "2026-07-08",
+      "label": "Wed 08 Jul 2026",
+      "total": {
+        "calls": 195,
+        "input": 510393,
+        "cache_read": 16641873,
+        "cache_write": 176161,
+        "output": 280976,
+        "reasoning": 30705,
+        "unsplit": 0,
+        "cache_write_1h": 176161,
+        "cost": 13.594484599999996,
+        "unpriced": 2096246,
+        "total": 17609403
+      },
+      "cache_share": 0.9604,
+      "groups": {
+        "codex": {
+          "calls": 61,
+          "input": 482903,
+          "cache_read": 4814255,
+          "cache_write": 0,
+          "output": 116345,
+          "reasoning": 30705,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 6.184213999999999,
+          "unpriced": 0,
+          "total": 5413503
+        },
+        "claude": {
+          "calls": 134,
+          "input": 27490,
+          "cache_read": 11827618,
+          "cache_write": 176161,
+          "output": 164631,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 176161,
+          "cost": 7.410270599999997,
+          "unpriced": 2096246,
+          "total": 12195900
+        }
+      }
+    },
+    {
+      "start": "2026-07-09",
+      "label": "Thu 09 Jul 2026",
+      "total": {
+        "calls": 318,
+        "input": 975529,
+        "cache_read": 28279588,
+        "cache_write": 388639,
+        "output": 454302,
+        "reasoning": 49275,
+        "unsplit": 0,
+        "cache_write_1h": 388639,
+        "cost": 24.9488158,
+        "unpriced": 3149022,
+        "total": 30098058
+      },
+      "cache_share": 0.954,
+      "groups": {
+        "claude": {
+          "calls": 210,
+          "input": 41398,
+          "cache_read": 19623150,
+          "cache_write": 388639,
+          "output": 278371,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 388639,
+          "cost": 14.231096599999995,
+          "unpriced": 3149022,
+          "total": 20331558
+        },
+        "codex": {
+          "calls": 108,
+          "input": 934131,
+          "cache_read": 8656438,
+          "cache_write": 0,
+          "output": 175931,
+          "reasoning": 49275,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 10.717719200000001,
+          "unpriced": 0,
+          "total": 9766500
+        }
+      }
+    },
+    {
+      "start": "2026-07-10",
+      "label": "Fri 10 Jul 2026",
+      "total": {
+        "calls": 191,
+        "input": 796590,
+        "cache_read": 15910346,
+        "cache_write": 215555,
+        "output": 292549,
+        "reasoning": 36544,
+        "unsplit": 0,
+        "cache_write_1h": 215555,
+        "cost": 15.633530899999998,
+        "unpriced": 1953545,
+        "total": 17215040
+      },
+      "cache_share": 0.9402,
+      "groups": {
+        "claude": {
+          "calls": 108,
+          "input": 21996,
+          "cache_read": 9417555,
+          "cache_write": 215555,
+          "output": 132755,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 215555,
+          "cost": 6.7421585,
+          "unpriced": 1953545,
+          "total": 9787861
+        },
+        "codex": {
+          "calls": 83,
+          "input": 774594,
+          "cache_read": 6492791,
+          "cache_write": 0,
+          "output": 159794,
+          "reasoning": 36544,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 8.891372399999998,
+          "unpriced": 0,
+          "total": 7427179
+        }
+      }
+    },
+    {
+      "start": "2026-07-11",
+      "label": "Sat 11 Jul 2026",
+      "total": {
+        "calls": 37,
+        "input": 7195,
+        "cache_read": 3370275,
+        "cache_write": 79253,
+        "output": 42063,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 79253,
+        "cost": 1.9620032000000003,
+        "unpriced": 424824,
+        "total": 3498786
+      },
+      "cache_share": 0.975,
+      "groups": {
+        "claude": {
+          "calls": 37,
+          "input": 7195,
+          "cache_read": 3370275,
+          "cache_write": 79253,
+          "output": 42063,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 79253,
+          "cost": 1.9620032000000003,
+          "unpriced": 424824,
+          "total": 3498786
+        }
+      }
+    },
+    {
+      "start": "2026-07-12",
+      "label": "Sun 12 Jul 2026",
+      "total": {
+        "calls": 33,
+        "input": 266060,
+        "cache_read": 2073458,
+        "cache_write": 0,
+        "output": 59237,
+        "reasoning": 14671,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 3.0783631999999996,
+        "unpriced": 0,
+        "total": 2398755
+      },
+      "cache_share": 0.8863,
+      "groups": {
+        "codex": {
+          "calls": 33,
+          "input": 266060,
+          "cache_read": 2073458,
+          "cache_write": 0,
+          "output": 59237,
+          "reasoning": 14671,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 3.0783631999999996,
+          "unpriced": 0,
+          "total": 2398755
+        }
+      }
+    },
+    {
+      "start": "2026-07-13",
+      "label": "Mon 13 Jul 2026",
+      "total": {
+        "calls": 275,
+        "input": 988527,
+        "cache_read": 21802914,
+        "cache_write": 289255,
+        "output": 402677,
+        "reasoning": 46328,
+        "unsplit": 0,
+        "cache_write_1h": 289255,
+        "cost": 20.4330959,
+        "unpriced": 2171864,
+        "total": 23483373
+      },
+      "cache_share": 0.9446,
+      "groups": {
+        "codex": {
+          "calls": 106,
+          "input": 863343,
+          "cache_read": 7539163,
+          "cache_write": 0,
+          "output": 190946,
+          "reasoning": 46328,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 10.287957200000003,
+          "unpriced": 0,
+          "total": 8593452
+        },
+        "claude": {
+          "calls": 162,
+          "input": 32262,
+          "cache_read": 14263751,
+          "cache_write": 289255,
+          "output": 205847,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 289255,
+          "cost": 10.145138699999999,
+          "unpriced": 2171864,
+          "total": 14791115
+        },
+        "opencode": {
+          "calls": 7,
+          "input": 92922,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 5884,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 98806
+        }
+      }
+    },
+    {
+      "start": "2026-07-14",
+      "label": "Tue 14 Jul 2026",
+      "total": {
+        "calls": 112,
+        "input": 891534,
+        "cache_read": 8951801,
+        "cache_write": 0,
+        "output": 207544,
+        "reasoning": 55942,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 11.297736400000002,
+        "unpriced": 0,
+        "total": 10050879
+      },
+      "cache_share": 0.9094,
+      "groups": {
+        "codex": {
+          "calls": 112,
+          "input": 891534,
+          "cache_read": 8951801,
+          "cache_write": 0,
+          "output": 207544,
+          "reasoning": 55942,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 11.297736400000002,
+          "unpriced": 0,
+          "total": 10050879
+        }
+      }
+    },
+    {
+      "start": "2026-07-15",
+      "label": "Wed 15 Jul 2026",
+      "total": {
+        "calls": 70,
+        "input": 538437,
+        "cache_read": 5236004,
+        "cache_write": 0,
+        "output": 130862,
+        "reasoning": 37055,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 6.865389600000003,
+        "unpriced": 0,
+        "total": 5905303
+      },
+      "cache_share": 0.9068,
+      "groups": {
+        "codex": {
+          "calls": 70,
+          "input": 538437,
+          "cache_read": 5236004,
+          "cache_write": 0,
+          "output": 130862,
+          "reasoning": 37055,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 6.865389600000003,
+          "unpriced": 0,
+          "total": 5905303
+        }
+      }
+    },
+    {
+      "start": "2026-07-16",
+      "label": "Thu 16 Jul 2026",
+      "total": {
+        "calls": 72,
+        "input": 616700,
+        "cache_read": 5417827,
+        "cache_write": 0,
+        "output": 124457,
+        "reasoning": 32088,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 7.1230708000000025,
+        "unpriced": 0,
+        "total": 6158984
+      },
+      "cache_share": 0.8978,
+      "groups": {
+        "codex": {
+          "calls": 72,
+          "input": 616700,
+          "cache_read": 5417827,
+          "cache_write": 0,
+          "output": 124457,
+          "reasoning": 32088,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 7.1230708000000025,
+          "unpriced": 0,
+          "total": 6158984
+        }
+      }
+    },
+    {
+      "start": "2026-07-17",
+      "label": "Fri 17 Jul 2026",
+      "total": {
+        "calls": 250,
+        "input": 925034,
+        "cache_read": 19659517,
+        "cache_write": 243783,
+        "output": 373773,
+        "reasoning": 52682,
+        "unsplit": 0,
+        "cache_write_1h": 243783,
+        "cost": 19.11063539999999,
+        "unpriced": 2219149,
+        "total": 21202107
+      },
+      "cache_share": 0.9439,
+      "groups": {
+        "codex": {
+          "calls": 108,
+          "input": 894696,
+          "cache_read": 7675693,
+          "cache_write": 0,
+          "output": 200851,
+          "reasoning": 52682,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 10.666081199999992,
+          "unpriced": 0,
+          "total": 8771240
+        },
+        "claude": {
+          "calls": 142,
+          "input": 30338,
+          "cache_read": 11983824,
+          "cache_write": 243783,
+          "output": 172922,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 243783,
+          "cost": 8.444554199999997,
+          "unpriced": 2219149,
+          "total": 12430867
+        }
+      }
+    },
+    {
+      "start": "2026-07-18",
+      "label": "Sat 18 Jul 2026",
+      "total": {
+        "calls": 90,
+        "input": 266783,
+        "cache_read": 8061431,
+        "cache_write": 67828,
+        "output": 112360,
+        "reasoning": 13191,
+        "unsplit": 0,
+        "cache_write_1h": 67828,
+        "cost": 6.262871499999999,
+        "unpriced": 1035690,
+        "total": 8508402
+      },
+      "cache_share": 0.9601,
+      "groups": {
+        "claude": {
+          "calls": 58,
+          "input": 12339,
+          "cache_read": 5728247,
+          "cache_write": 67828,
+          "output": 59605,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 67828,
+          "cost": 3.3185058999999995,
+          "unpriced": 1035690,
+          "total": 5868019
+        },
+        "codex": {
+          "calls": 31,
+          "input": 242928,
+          "cache_read": 2333184,
+          "cache_write": 0,
+          "output": 51969,
+          "reasoning": 13191,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 2.9443656,
+          "unpriced": 0,
+          "total": 2628081
+        },
+        "opencode": {
+          "calls": 1,
+          "input": 11516,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 786,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 12302
+        }
+      }
+    },
+    {
+      "start": "2026-07-19",
+      "label": "Sun 19 Jul 2026",
+      "total": {
+        "calls": 69,
+        "input": 288846,
+        "cache_read": 5399180,
+        "cache_write": 105780,
+        "output": 102034,
+        "reasoning": 12632,
+        "unsplit": 0,
+        "cache_write_1h": 105780,
+        "cost": 5.403504699999999,
+        "unpriced": 206857,
+        "total": 5895840
+      },
+      "cache_share": 0.9319,
+      "groups": {
+        "codex": {
+          "calls": 30,
+          "input": 262918,
+          "cache_read": 2298439,
+          "cache_write": 0,
+          "output": 50822,
+          "reasoning": 12632,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 2.9874876,
+          "unpriced": 0,
+          "total": 2612179
+        },
+        "claude": {
+          "calls": 38,
+          "input": 6377,
+          "cache_read": 3100741,
+          "cache_write": 105780,
+          "output": 49833,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 105780,
+          "cost": 2.4160170999999995,
+          "unpriced": 206857,
+          "total": 3262731
+        },
+        "opencode": {
+          "calls": 1,
+          "input": 19551,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 1379,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 20930
+        }
+      }
+    },
+    {
+      "start": "2026-07-20",
+      "label": "Mon 20 Jul 2026",
+      "total": {
+        "calls": 194,
+        "input": 668700,
+        "cache_read": 15280608,
+        "cache_write": 193959,
+        "output": 263149,
+        "reasoning": 34617,
+        "unsplit": 0,
+        "cache_write_1h": 193959,
+        "cost": 13.417783699999998,
+        "unpriced": 1106394,
+        "total": 16406416
+      },
+      "cache_share": 0.9466,
+      "groups": {
+        "claude": {
+          "calls": 114,
+          "input": 21137,
+          "cache_read": 9808705,
+          "cache_write": 193959,
+          "output": 133954,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 193959,
+          "cost": 6.4506345,
+          "unpriced": 1106394,
+          "total": 10157755
+        },
+        "codex": {
+          "calls": 74,
+          "input": 575072,
+          "cache_read": 5471903,
+          "cache_write": 0,
+          "output": 123905,
+          "reasoning": 34617,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 6.967149199999998,
+          "unpriced": 0,
+          "total": 6170880
+        },
+        "opencode": {
+          "calls": 6,
+          "input": 72491,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 5290,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 77781
+        }
+      }
+    },
+    {
+      "start": "2026-07-21",
+      "label": "Tue 21 Jul 2026",
+      "total": {
+        "calls": 59,
+        "input": 499839,
+        "cache_read": 3984726,
+        "cache_write": 0,
+        "output": 106513,
+        "reasoning": 23482,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 5.723506400000001,
+        "unpriced": 0,
+        "total": 4591078
+      },
+      "cache_share": 0.8885,
+      "groups": {
+        "codex": {
+          "calls": 59,
+          "input": 499839,
+          "cache_read": 3984726,
+          "cache_write": 0,
+          "output": 106513,
+          "reasoning": 23482,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 5.723506400000001,
+          "unpriced": 0,
+          "total": 4591078
+        }
+      }
+    },
+    {
+      "start": "2026-07-22",
+      "label": "Wed 22 Jul 2026",
+      "total": {
+        "calls": 284,
+        "input": 692284,
+        "cache_read": 24601127,
+        "cache_write": 250220,
+        "output": 394060,
+        "reasoning": 36345,
+        "unsplit": 0,
+        "cache_write_1h": 250220,
+        "cost": 20.984705800000008,
+        "unpriced": 2025174,
+        "total": 25937691
+      },
+      "cache_share": 0.9631,
+      "groups": {
+        "claude": {
+          "calls": 204,
+          "input": 39774,
+          "cache_read": 18670220,
+          "cache_write": 250220,
+          "output": 262005,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 250220,
+          "cost": 13.361203000000005,
+          "unpriced": 2025174,
+          "total": 19222219
+        },
+        "codex": {
+          "calls": 80,
+          "input": 652510,
+          "cache_read": 5930907,
+          "cache_write": 0,
+          "output": 132055,
+          "reasoning": 36345,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 7.6235028000000025,
+          "unpriced": 0,
+          "total": 6715472
+        }
+      }
+    },
+    {
+      "start": "2026-07-23",
+      "label": "Thu 23 Jul 2026",
+      "total": {
+        "calls": 199,
+        "input": 655738,
+        "cache_read": 16442742,
+        "cache_write": 156845,
+        "output": 299818,
+        "reasoning": 34507,
+        "unsplit": 0,
+        "cache_write_1h": 156845,
+        "cost": 14.954800099999996,
+        "unpriced": 1822996,
+        "total": 17555143
+      },
+      "cache_share": 0.9529,
+      "groups": {
+        "codex": {
+          "calls": 77,
+          "input": 630731,
+          "cache_read": 5611301,
+          "cache_write": 0,
+          "output": 141402,
+          "reasoning": 34507,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 7.595484399999996,
+          "unpriced": 0,
+          "total": 6383434
+        },
+        "claude": {
+          "calls": 122,
+          "input": 25007,
+          "cache_read": 10831441,
+          "cache_write": 156845,
+          "output": 158416,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 156845,
+          "cost": 7.3593157,
+          "unpriced": 1822996,
+          "total": 11171709
+        }
+      }
+    },
+    {
+      "start": "2026-07-24",
+      "label": "Fri 24 Jul 2026",
+      "total": {
+        "calls": 268,
+        "input": 868442,
+        "cache_read": 22514633,
+        "cache_write": 294840,
+        "output": 376082,
+        "reasoning": 44556,
+        "unsplit": 0,
+        "cache_write_1h": 294840,
+        "cost": 19.07201280000001,
+        "unpriced": 3158689,
+        "total": 24053997
+      },
+      "cache_share": 0.9509,
+      "groups": {
+        "claude": {
+          "calls": 163,
+          "input": 30603,
+          "cache_read": 14419008,
+          "cache_write": 294840,
+          "output": 200803,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 294840,
+          "cost": 8.976826800000003,
+          "unpriced": 3158689,
+          "total": 14945254
+        },
+        "codex": {
+          "calls": 105,
+          "input": 837839,
+          "cache_read": 8095625,
+          "cache_write": 0,
+          "output": 175279,
+          "reasoning": 44556,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 10.095186000000005,
+          "unpriced": 0,
+          "total": 9108743
+        }
+      }
+    },
+    {
+      "start": "2026-07-25",
+      "label": "Sat 25 Jul 2026",
+      "total": {
+        "calls": 90,
+        "input": 254172,
+        "cache_read": 7427061,
+        "cache_write": 103343,
+        "output": 125249,
+        "reasoning": 13072,
+        "unsplit": 0,
+        "cache_write_1h": 103343,
+        "cost": 6.5936535,
+        "unpriced": 675920,
+        "total": 7909825
+      },
+      "cache_share": 0.9541,
+      "groups": {
+        "claude": {
+          "calls": 61,
+          "input": 10333,
+          "cache_read": 5388067,
+          "cache_write": 103343,
+          "output": 75967,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 103343,
+          "cost": 3.9142639,
+          "unpriced": 675920,
+          "total": 5577710
+        },
+        "codex": {
+          "calls": 28,
+          "input": 223423,
+          "cache_read": 2038994,
+          "cache_write": 0,
+          "output": 48505,
+          "reasoning": 13072,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 2.6793896,
+          "unpriced": 0,
+          "total": 2310922
+        },
+        "opencode": {
+          "calls": 1,
+          "input": 20416,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 777,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 21193
+        }
+      }
+    },
+    {
+      "start": "2026-07-26",
+      "label": "Sun 26 Jul 2026",
+      "total": {
+        "calls": 85,
+        "input": 264806,
+        "cache_read": 8150084,
+        "cache_write": 101459,
+        "output": 121673,
+        "reasoning": 14291,
+        "unsplit": 0,
+        "cache_write_1h": 101459,
+        "cost": 7.089818099999999,
+        "unpriced": 397441,
+        "total": 8638022
+      },
+      "cache_share": 0.957,
+      "groups": {
+        "claude": {
+          "calls": 56,
+          "input": 11161,
+          "cache_read": 5528402,
+          "cache_write": 101459,
+          "output": 70647,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 101459,
+          "cost": 4.0060452999999985,
+          "unpriced": 397441,
+          "total": 5711669
+        },
+        "codex": {
+          "calls": 29,
+          "input": 253645,
+          "cache_read": 2621682,
+          "cache_write": 0,
+          "output": 51026,
+          "reasoning": 14291,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 3.0837728,
+          "unpriced": 0,
+          "total": 2926353
+        }
+      }
+    },
+    {
+      "start": "2026-07-27",
+      "label": "Mon 27 Jul 2026",
+      "total": {
+        "calls": 206,
+        "input": 128572,
+        "cache_read": 18593387,
+        "cache_write": 331817,
+        "output": 269471,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 331817,
+        "cost": 12.079825400000004,
+        "unpriced": 3686459,
+        "total": 19323247
+      },
+      "cache_share": 0.9758,
+      "groups": {
+        "claude": {
+          "calls": 201,
+          "input": 42880,
+          "cache_read": 18593387,
+          "cache_write": 331817,
+          "output": 264111,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 331817,
+          "cost": 12.079825400000004,
+          "unpriced": 3686459,
+          "total": 19232195
+        },
+        "opencode": {
+          "calls": 5,
+          "input": 85692,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 5360,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 91052
+        }
+      }
+    },
+    {
+      "start": "2026-07-28",
+      "label": "Tue 28 Jul 2026",
+      "total": {
+        "calls": 241,
+        "input": 1008221,
+        "cache_read": 20217401,
+        "cache_write": 248855,
+        "output": 347871,
+        "reasoning": 48903,
+        "unsplit": 0,
+        "cache_write_1h": 248855,
+        "cost": 18.9548697,
+        "unpriced": 2168698,
+        "total": 21822348
+      },
+      "cache_share": 0.9415,
+      "groups": {
+        "claude": {
+          "calls": 136,
+          "input": 27416,
+          "cache_read": 12287499,
+          "cache_write": 248855,
+          "output": 163173,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 248855,
+          "cost": 8.514580900000004,
+          "unpriced": 2168698,
+          "total": 12726943
+        },
+        "codex": {
+          "calls": 99,
+          "input": 912062,
+          "cache_read": 7929902,
+          "cache_write": 0,
+          "output": 181004,
+          "reasoning": 48903,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 10.440288799999996,
+          "unpriced": 0,
+          "total": 9022968
+        },
+        "opencode": {
+          "calls": 6,
+          "input": 68743,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 3694,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 72437
+        }
+      }
+    },
+    {
+      "start": "2026-07-29",
+      "label": "Wed 29 Jul 2026",
+      "total": {
+        "calls": 154,
+        "input": 109332,
+        "cache_read": 13280431,
+        "cache_write": 249570,
+        "output": 201436,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 249570,
+        "cost": 10.103611500000003,
+        "unpriced": 1914883,
+        "total": 13840769
+      },
+      "cache_share": 0.9737,
+      "groups": {
+        "claude": {
+          "calls": 150,
+          "input": 28125,
+          "cache_read": 13280431,
+          "cache_write": 249570,
+          "output": 197310,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 249570,
+          "cost": 10.103611500000003,
+          "unpriced": 1914883,
+          "total": 13755436
+        },
+        "opencode": {
+          "calls": 4,
+          "input": 81207,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 4126,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 85333
+        }
+      }
+    },
+    {
+      "start": "2026-07-30",
+      "label": "Thu 30 Jul 2026",
+      "total": {
+        "calls": 345,
+        "input": 899352,
+        "cache_read": 28851087,
+        "cache_write": 361278,
+        "output": 504090,
+        "reasoning": 43334,
+        "unsplit": 0,
+        "cache_write_1h": 361278,
+        "cost": 23.93765110000001,
+        "unpriced": 4101540,
+        "total": 30615807
+      },
+      "cache_share": 0.9581,
+      "groups": {
+        "claude": {
+          "calls": 243,
+          "input": 48790,
+          "cache_read": 21181756,
+          "cache_write": 361278,
+          "output": 327481,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 361278,
+          "cost": 13.935490700000008,
+          "unpriced": 4101540,
+          "total": 21919305
+        },
+        "codex": {
+          "calls": 102,
+          "input": 850562,
+          "cache_read": 7669331,
+          "cache_write": 0,
+          "output": 176609,
+          "reasoning": 43334,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 10.002160400000001,
+          "unpriced": 0,
+          "total": 8696502
+        }
+      }
+    },
+    {
+      "start": "2026-07-31",
+      "label": "Fri 31 Jul 2026",
+      "total": {
+        "calls": 260,
+        "input": 717487,
+        "cache_read": 21825937,
+        "cache_write": 271242,
+        "output": 371188,
+        "reasoning": 36366,
+        "unsplit": 0,
+        "cache_write_1h": 271242,
+        "cost": 19.574308000000002,
+        "unpriced": 1884806,
+        "total": 23185854
+      },
+      "cache_share": 0.9567,
+      "groups": {
+        "claude": {
+          "calls": 178,
+          "input": 34801,
+          "cache_read": 16133099,
+          "cache_write": 271242,
+          "output": 229339,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 271242,
+          "cost": 11.7294488,
+          "unpriced": 1884806,
+          "total": 16668481
+        },
+        "codex": {
+          "calls": 82,
+          "input": 682686,
+          "cache_read": 5692838,
+          "cache_write": 0,
+          "output": 141849,
+          "reasoning": 36366,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 7.8448592,
+          "unpriced": 0,
+          "total": 6517373
+        }
+      }
+    },
+    {
+      "start": "2026-08-01",
+      "label": "Sat 01 Aug 2026",
+      "total": {
+        "calls": 84,
+        "input": 412421,
+        "cache_read": 6185782,
+        "cache_write": 70312,
+        "output": 122061,
+        "reasoning": 18176,
+        "unsplit": 0,
+        "cache_write_1h": 70312,
+        "cost": 6.038442700000001,
+        "unpriced": 967123,
+        "total": 6790576
+      },
+      "cache_share": 0.9276,
+      "groups": {
+        "claude": {
+          "calls": 43,
+          "input": 9387,
+          "cache_read": 3746697,
+          "cache_write": 70312,
+          "output": 54422,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 70312,
+          "cost": 2.2090807,
+          "unpriced": 967123,
+          "total": 3880818
+        },
+        "codex": {
+          "calls": 39,
+          "input": 380787,
+          "cache_read": 2439085,
+          "cache_write": 0,
+          "output": 66529,
+          "reasoning": 18176,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 3.8293620000000006,
+          "unpriced": 0,
+          "total": 2886401
+        },
+        "opencode": {
+          "calls": 2,
+          "input": 22247,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 1110,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 23357
+        }
+      }
+    },
+    {
+      "start": "2026-08-02",
+      "label": "Sun 02 Aug 2026",
+      "total": {
+        "calls": 105,
+        "input": 217366,
+        "cache_read": 8215225,
+        "cache_write": 142047,
+        "output": 155422,
+        "reasoning": 12668,
+        "unsplit": 0,
+        "cache_write_1h": 142047,
+        "cost": 7.5738490999999994,
+        "unpriced": 1277798,
+        "total": 8730060
+      },
+      "cache_share": 0.9581,
+      "groups": {
+        "claude": {
+          "calls": 80,
+          "input": 15913,
+          "cache_read": 6522094,
+          "cache_write": 142047,
+          "output": 112164,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 142047,
+          "cost": 5.2256247,
+          "unpriced": 1277798,
+          "total": 6792218
+        },
+        "codex": {
+          "calls": 25,
+          "input": 201453,
+          "cache_read": 1693131,
+          "cache_write": 0,
+          "output": 43258,
+          "reasoning": 12668,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 2.3482243999999994,
+          "unpriced": 0,
+          "total": 1937842
+        }
+      }
+    },
+    {
+      "start": "2026-08-03",
+      "label": "Mon 03 Aug 2026",
+      "total": {
+        "calls": 254,
+        "input": 1082932,
+        "cache_read": 19901062,
+        "cache_write": 229888,
+        "output": 405188,
+        "reasoning": 52540,
+        "unsplit": 0,
+        "cache_write_1h": 229888,
+        "cost": 20.83050409999999,
+        "unpriced": 1163432,
+        "total": 21619070
+      },
+      "cache_share": 0.9381,
+      "groups": {
+        "codex": {
+          "calls": 127,
+          "input": 1058134,
+          "cache_read": 9108737,
+          "cache_write": 0,
+          "output": 229075,
+          "reasoning": 52540,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 12.457530799999995,
+          "unpriced": 0,
+          "total": 10395946
+        },
+        "claude": {
+          "calls": 127,
+          "input": 24798,
+          "cache_read": 10792325,
+          "cache_write": 229888,
+          "output": 176113,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 229888,
+          "cost": 8.372973299999998,
+          "unpriced": 1163432,
+          "total": 11223124
+        }
+      }
+    },
+    {
+      "start": "2026-08-04",
+      "label": "Tue 04 Aug 2026",
+      "total": {
+        "calls": 250,
+        "input": 1116473,
+        "cache_read": 19963604,
+        "cache_write": 255562,
+        "output": 374845,
+        "reasoning": 51761,
+        "unsplit": 0,
+        "cache_write_1h": 255562,
+        "cost": 20.072303499999997,
+        "unpriced": 1564129,
+        "total": 21710484
+      },
+      "cache_share": 0.9357,
+      "groups": {
+        "claude": {
+          "calls": 123,
+          "input": 23923,
+          "cache_read": 10473693,
+          "cache_write": 255562,
+          "output": 161976,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 255562,
+          "cost": 7.648759100000001,
+          "unpriced": 1564129,
+          "total": 10915154
+        },
+        "codex": {
+          "calls": 127,
+          "input": 1092550,
+          "cache_read": 9489911,
+          "cache_write": 0,
+          "output": 212869,
+          "reasoning": 51761,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 12.423544399999997,
+          "unpriced": 0,
+          "total": 10795330
+        }
+      }
+    },
+    {
+      "start": "2026-08-05",
+      "label": "Wed 05 Aug 2026",
+      "total": {
+        "calls": 357,
+        "input": 911152,
+        "cache_read": 28780338,
+        "cache_write": 399998,
+        "output": 509947,
+        "reasoning": 57186,
+        "unsplit": 0,
+        "cache_write_1h": 399998,
+        "cost": 25.371555600000008,
+        "unpriced": 2775893,
+        "total": 30601435
+      },
+      "cache_share": 0.9564,
+      "groups": {
+        "codex": {
+          "calls": 115,
+          "input": 866442,
+          "cache_read": 8354372,
+          "cache_write": 0,
+          "output": 216348,
+          "reasoning": 57186,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 11.134476800000005,
+          "unpriced": 0,
+          "total": 9437162
+        },
+        "claude": {
+          "calls": 242,
+          "input": 44710,
+          "cache_read": 20425966,
+          "cache_write": 399998,
+          "output": 293599,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 399998,
+          "cost": 14.237078800000003,
+          "unpriced": 2775893,
+          "total": 21164273
+        }
+      }
+    },
+    {
+      "start": "2026-08-06",
+      "label": "Thu 06 Aug 2026",
+      "total": {
+        "calls": 282,
+        "input": 969951,
+        "cache_read": 22976218,
+        "cache_write": 296516,
+        "output": 390893,
+        "reasoning": 42614,
+        "unsplit": 0,
+        "cache_write_1h": 296516,
+        "cost": 21.023934499999996,
+        "unpriced": 2454826,
+        "total": 24633578
+      },
+      "cache_share": 0.9478,
+      "groups": {
+        "claude": {
+          "calls": 173,
+          "input": 34473,
+          "cache_read": 15266768,
+          "cache_write": 296516,
+          "output": 199007,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 296516,
+          "cost": 10.360522499999998,
+          "unpriced": 2454826,
+          "total": 15796764
+        },
+        "codex": {
+          "calls": 109,
+          "input": 935478,
+          "cache_read": 7709450,
+          "cache_write": 0,
+          "output": 191886,
+          "reasoning": 42614,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 10.663412,
+          "unpriced": 0,
+          "total": 8836814
+        }
+      }
+    },
+    {
+      "start": "2026-08-07",
+      "label": "Fri 07 Aug 2026",
+      "total": {
+        "calls": 354,
+        "input": 1203535,
+        "cache_read": 27670603,
+        "cache_write": 383422,
+        "output": 532525,
+        "reasoning": 63877,
+        "unsplit": 0,
+        "cache_write_1h": 383422,
+        "cost": 26.32174640000001,
+        "unpriced": 3257446,
+        "total": 29790085
+      },
+      "cache_share": 0.9458,
+      "groups": {
+        "codex": {
+          "calls": 139,
+          "input": 1163124,
+          "cache_read": 10099159,
+          "cache_write": 0,
+          "output": 244911,
+          "reasoning": 63877,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 13.590379600000004,
+          "unpriced": 0,
+          "total": 11507194
+        },
+        "claude": {
+          "calls": 215,
+          "input": 40411,
+          "cache_read": 17571444,
+          "cache_write": 383422,
+          "output": 287614,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 383422,
+          "cost": 12.731366800000005,
+          "unpriced": 3257446,
+          "total": 18282891
+        }
+      }
+    },
+    {
+      "start": "2026-08-08",
+      "label": "Sat 08 Aug 2026",
+      "total": {
+        "calls": 97,
+        "input": 321663,
+        "cache_read": 8203268,
+        "cache_write": 68797,
+        "output": 137603,
+        "reasoning": 19365,
+        "unsplit": 0,
+        "cache_write_1h": 68797,
+        "cost": 7.3964346999999995,
+        "unpriced": 681170,
+        "total": 8731331
+      },
+      "cache_share": 0.9546,
+      "groups": {
+        "codex": {
+          "calls": 40,
+          "input": 310629,
+          "cache_read": 3485942,
+          "cache_write": 0,
+          "output": 69514,
+          "reasoning": 19365,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 4.0271728,
+          "unpriced": 0,
+          "total": 3866085
+        },
+        "claude": {
+          "calls": 57,
+          "input": 11034,
+          "cache_read": 4717326,
+          "cache_write": 68797,
+          "output": 68089,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 68797,
+          "cost": 3.3692618999999997,
+          "unpriced": 681170,
+          "total": 4865246
+        }
+      }
+    },
+    {
+      "start": "2026-08-09",
+      "label": "Sun 09 Aug 2026",
+      "total": {
+        "calls": 114,
+        "input": 250629,
+        "cache_read": 9804849,
+        "cache_write": 144141,
+        "output": 174978,
+        "reasoning": 19662,
+        "unsplit": 0,
+        "cache_write_1h": 144141,
+        "cost": 8.112623400000002,
+        "unpriced": 1513949,
+        "total": 10374597
+      },
+      "cache_share": 0.9613,
+      "groups": {
+        "claude": {
+          "calls": 81,
+          "input": 14572,
+          "cache_read": 7074897,
+          "cache_write": 144141,
+          "output": 106680,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 144141,
+          "cost": 4.710454600000001,
+          "unpriced": 1513949,
+          "total": 7340290
+        },
+        "codex": {
+          "calls": 33,
+          "input": 236057,
+          "cache_read": 2729952,
+          "cache_write": 0,
+          "output": 68298,
+          "reasoning": 19662,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 3.4021688000000014,
+          "unpriced": 0,
+          "total": 3034307
+        }
+      }
+    },
+    {
+      "start": "2026-08-10",
+      "label": "Mon 10 Aug 2026",
+      "total": {
+        "calls": 344,
+        "input": 1254338,
+        "cache_read": 28587846,
+        "cache_write": 290413,
+        "output": 515764,
+        "reasoning": 58909,
+        "unsplit": 0,
+        "cache_write_1h": 290413,
+        "cost": 27.2315294,
+        "unpriced": 2578657,
+        "total": 30648361
+      },
+      "cache_share": 0.9487,
+      "groups": {
+        "claude": {
+          "calls": 207,
+          "input": 42287,
+          "cache_read": 18753672,
+          "cache_write": 290413,
+          "output": 275404,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 290413,
+          "cost": 13.642455799999999,
+          "unpriced": 2578657,
+          "total": 19361776
+        },
+        "codex": {
+          "calls": 137,
+          "input": 1212051,
+          "cache_read": 9834174,
+          "cache_write": 0,
+          "output": 240360,
+          "reasoning": 58909,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 13.589073599999999,
+          "unpriced": 0,
+          "total": 11286585
+        }
+      }
+    },
+    {
+      "start": "2026-08-11",
+      "label": "Tue 11 Aug 2026",
+      "total": {
+        "calls": 350,
+        "input": 905120,
+        "cache_read": 28577896,
+        "cache_write": 361064,
+        "output": 525893,
+        "reasoning": 60404,
+        "unsplit": 0,
+        "cache_write_1h": 361064,
+        "cost": 25.124042600000003,
+        "unpriced": 3063281,
+        "total": 30369973
+      },
+      "cache_share": 0.9576,
+      "groups": {
+        "codex": {
+          "calls": 120,
+          "input": 858241,
+          "cache_read": 9444179,
+          "cache_write": 0,
+          "output": 236157,
+          "reasoning": 60404,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 11.933775600000002,
+          "unpriced": 0,
+          "total": 10538577
+        },
+        "claude": {
+          "calls": 230,
+          "input": 46879,
+          "cache_read": 19133717,
+          "cache_write": 361064,
+          "output": 289736,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 361064,
+          "cost": 13.190267,
+          "unpriced": 3063281,
+          "total": 19831396
+        }
+      }
+    },
+    {
+      "start": "2026-08-12",
+      "label": "Wed 12 Aug 2026",
+      "total": {
+        "calls": 328,
+        "input": 1164973,
+        "cache_read": 27352355,
+        "cache_write": 419694,
+        "output": 482150,
+        "reasoning": 63212,
+        "unsplit": 0,
+        "cache_write_1h": 419694,
+        "cost": 26.157543299999993,
+        "unpriced": 2631352,
+        "total": 29419172
+      },
+      "cache_share": 0.9452,
+      "groups": {
+        "claude": {
+          "calls": 196,
+          "input": 38975,
+          "cache_read": 17590932,
+          "cache_write": 419694,
+          "output": 253090,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 419694,
+          "cost": 13.167782099999995,
+          "unpriced": 2631352,
+          "total": 18302691
+        },
+        "codex": {
+          "calls": 132,
+          "input": 1125998,
+          "cache_read": 9761423,
+          "cache_write": 0,
+          "output": 229060,
+          "reasoning": 63212,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 12.9897612,
+          "unpriced": 0,
+          "total": 11116481
+        }
+      }
+    },
+    {
+      "start": "2026-08-13",
+      "label": "Thu 13 Aug 2026",
+      "total": {
+        "calls": 406,
+        "input": 1818088,
+        "cache_read": 32349236,
+        "cache_write": 274615,
+        "output": 639165,
+        "reasoning": 97072,
+        "unsplit": 0,
+        "cache_write_1h": 274615,
+        "cost": 43.2348932,
+        "unpriced": 3096803,
+        "total": 35081104
+      },
+      "cache_share": 0.9392,
+      "groups": {
+        "claude": {
+          "calls": 198,
+          "input": 39856,
+          "cache_read": 16904258,
+          "cache_write": 274615,
+          "output": 251709,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 274615,
+          "cost": 10.984588999999993,
+          "unpriced": 3096803,
+          "total": 17470438
+        },
+        "codex-work": {
+          "calls": 73,
+          "input": 642368,
+          "cache_read": 5264395,
+          "cache_write": 0,
+          "output": 139914,
+          "reasoning": 33169,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 18.68377500000001,
+          "unpriced": 0,
+          "total": 6046677
+        },
+        "codex": {
+          "calls": 135,
+          "input": 1135864,
+          "cache_read": 10180583,
+          "cache_write": 0,
+          "output": 247542,
+          "reasoning": 63903,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 13.5665292,
+          "unpriced": 0,
+          "total": 11563989
+        }
+      }
+    },
+    {
+      "start": "2026-08-14",
+      "label": "Fri 14 Aug 2026",
+      "total": {
+        "calls": 405,
+        "input": 1488858,
+        "cache_read": 32358779,
+        "cache_write": 327312,
+        "output": 587081,
+        "reasoning": 68896,
+        "unsplit": 0,
+        "cache_write_1h": 327312,
+        "cost": 38.39539760000001,
+        "unpriced": 2717092,
+        "total": 34762030
+      },
+      "cache_share": 0.9469,
+      "groups": {
+        "codex": {
+          "calls": 114,
+          "input": 894214,
+          "cache_read": 8288271,
+          "cache_write": 0,
+          "output": 189495,
+          "reasoning": 44568,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 10.6820644,
+          "unpriced": 0,
+          "total": 9371980
+        },
+        "claude": {
+          "calls": 234,
+          "input": 46664,
+          "cache_read": 20120321,
+          "cache_write": 327312,
+          "output": 301559,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 327312,
+          "cost": 14.345926200000013,
+          "unpriced": 2717092,
+          "total": 20795856
+        },
+        "codex-work": {
+          "calls": 53,
+          "input": 478317,
+          "cache_read": 3950187,
+          "cache_write": 0,
+          "output": 92681,
+          "reasoning": 24328,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 13.367406999999998,
+          "unpriced": 0,
+          "total": 4521185
+        },
+        "opencode": {
+          "calls": 4,
+          "input": 69663,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 3346,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 73009
+        }
+      }
+    },
+    {
+      "start": "2026-08-15",
+      "label": "Sat 15 Aug 2026",
+      "total": {
+        "calls": 175,
+        "input": 690349,
+        "cache_read": 13526405,
+        "cache_write": 169641,
+        "output": 270880,
+        "reasoning": 47938,
+        "unsplit": 0,
+        "cache_write_1h": 169641,
+        "cost": 18.9226349,
+        "unpriced": 1269739,
+        "total": 14657275
+      },
+      "cache_share": 0.9402,
+      "groups": {
+        "claude": {
+          "calls": 94,
+          "input": 20874,
+          "cache_read": 7959524,
+          "cache_write": 169641,
+          "output": 120247,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 169641,
+          "cost": 5.669791499999999,
+          "unpriced": 1269739,
+          "total": 8270286
+        },
+        "codex": {
+          "calls": 46,
+          "input": 397433,
+          "cache_read": 2767616,
+          "cache_write": 0,
+          "output": 77332,
+          "reasoning": 22152,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 4.2434183999999995,
+          "unpriced": 0,
+          "total": 3242381
+        },
+        "codex-work": {
+          "calls": 34,
+          "input": 259941,
+          "cache_read": 2799265,
+          "cache_write": 0,
+          "output": 72215,
+          "reasoning": 25786,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 9.009425000000002,
+          "unpriced": 0,
+          "total": 3131421
+        },
+        "opencode": {
+          "calls": 1,
+          "input": 12101,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 1086,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 13187
+        }
+      }
+    },
+    {
+      "start": "2026-08-16",
+      "label": "Sun 16 Aug 2026",
+      "total": {
+        "calls": 121,
+        "input": 422870,
+        "cache_read": 10660796,
+        "cache_write": 121275,
+        "output": 182065,
+        "reasoning": 20635,
+        "unsplit": 0,
+        "cache_write_1h": 121275,
+        "cost": 9.501435899999997,
+        "unpriced": 631345,
+        "total": 11387006
+      },
+      "cache_share": 0.9514,
+      "groups": {
+        "codex": {
+          "calls": 46,
+          "input": 408119,
+          "cache_read": 4129768,
+          "cache_write": 0,
+          "output": 80887,
+          "reasoning": 20635,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 4.902123199999999,
+          "unpriced": 0,
+          "total": 4618774
+        },
+        "claude": {
+          "calls": 75,
+          "input": 14751,
+          "cache_read": 6531028,
+          "cache_write": 121275,
+          "output": 101178,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 121275,
+          "cost": 4.599312699999999,
+          "unpriced": 631345,
+          "total": 6768232
+        }
+      }
+    },
+    {
+      "start": "2026-08-17",
+      "label": "Mon 17 Aug 2026",
+      "total": {
+        "calls": 339,
+        "input": 789598,
+        "cache_read": 27961246,
+        "cache_write": 433699,
+        "output": 461662,
+        "reasoning": 31409,
+        "unsplit": 0,
+        "cache_write_1h": 433699,
+        "cost": 31.900204599999995,
+        "unpriced": 4294790,
+        "total": 29646205
+      },
+      "cache_share": 0.9581,
+      "groups": {
+        "opencode": {
+          "calls": 8,
+          "input": 137192,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 5766,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 142958
+        },
+        "claude": {
+          "calls": 268,
+          "input": 56211,
+          "cache_read": 23596642,
+          "cache_write": 433699,
+          "output": 343909,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 433699,
+          "cost": 15.974300599999994,
+          "unpriced": 4294790,
+          "total": 24430461
+        },
+        "codex-work": {
+          "calls": 63,
+          "input": 596195,
+          "cache_read": 4364604,
+          "cache_write": 0,
+          "output": 111987,
+          "reasoning": 31409,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 15.925904000000001,
+          "unpriced": 0,
+          "total": 5072786
+        }
+      }
+    },
+    {
+      "start": "2026-08-18",
+      "label": "Tue 18 Aug 2026",
+      "total": {
+        "calls": 421,
+        "input": 1488964,
+        "cache_read": 34584369,
+        "cache_write": 429296,
+        "output": 629888,
+        "reasoning": 85481,
+        "unsplit": 0,
+        "cache_write_1h": 429296,
+        "cost": 45.55958639999998,
+        "unpriced": 3420047,
+        "total": 37132517
+      },
+      "cache_share": 0.9474,
+      "groups": {
+        "codex": {
+          "calls": 91,
+          "input": 723157,
+          "cache_read": 6865820,
+          "cache_write": 0,
+          "output": 153032,
+          "reasoning": 41131,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 8.699595999999994,
+          "unpriced": 0,
+          "total": 7742009
+        },
+        "claude": {
+          "calls": 236,
+          "input": 48112,
+          "cache_read": 20404955,
+          "cache_write": 429296,
+          "output": 303976,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 429296,
+          "cost": 13.725446399999981,
+          "unpriced": 3420047,
+          "total": 21186339
+        },
+        "codex-work": {
+          "calls": 94,
+          "input": 717695,
+          "cache_read": 7313594,
+          "cache_write": 0,
+          "output": 172880,
+          "reasoning": 44350,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 23.134544000000005,
+          "unpriced": 0,
+          "total": 8204169
+        }
+      }
+    },
+    {
+      "start": "2026-08-19",
+      "label": "Wed 19 Aug 2026",
+      "total": {
+        "calls": 452,
+        "input": 1849438,
+        "cache_read": 35574592,
+        "cache_write": 346898,
+        "output": 675132,
+        "reasoning": 85657,
+        "unsplit": 0,
+        "cache_write_1h": 346898,
+        "cost": 46.703223599999994,
+        "unpriced": 3841821,
+        "total": 38446060
+      },
+      "cache_share": 0.9419,
+      "groups": {
+        "codex": {
+          "calls": 125,
+          "input": 1076498,
+          "cache_read": 8586318,
+          "cache_write": 0,
+          "output": 211432,
+          "reasoning": 50037,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 11.969159200000002,
+          "unpriced": 0,
+          "total": 9874248
+        },
+        "codex-work": {
+          "calls": 90,
+          "input": 724957,
+          "cache_read": 6538326,
+          "cache_write": 0,
+          "output": 150515,
+          "reasoning": 35620,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 21.313646,
+          "unpriced": 0,
+          "total": 7413798
+        },
+        "claude": {
+          "calls": 237,
+          "input": 47983,
+          "cache_read": 20449948,
+          "cache_write": 346898,
+          "output": 313185,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 346898,
+          "cost": 13.420418399999996,
+          "unpriced": 3841821,
+          "total": 21158014
+        }
+      }
+    },
+    {
+      "start": "2026-08-20",
+      "label": "Thu 20 Aug 2026",
+      "total": {
+        "calls": 224,
+        "input": 1910747,
+        "cache_read": 16823954,
+        "cache_write": 0,
+        "output": 422549,
+        "reasoning": 103755,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 34.620846799999995,
+        "unpriced": 0,
+        "total": 19157250
+      },
+      "cache_share": 0.898,
+      "groups": {
+        "codex": {
+          "calls": 148,
+          "input": 1275390,
+          "cache_read": 11114612,
+          "cache_write": 0,
+          "output": 270564,
+          "reasoning": 67035,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 14.958684799999999,
+          "unpriced": 0,
+          "total": 12660566
+        },
+        "codex-work": {
+          "calls": 76,
+          "input": 635357,
+          "cache_read": 5709342,
+          "cache_write": 0,
+          "output": 151985,
+          "reasoning": 36720,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 19.662162,
+          "unpriced": 0,
+          "total": 6496684
+        }
+      }
+    },
+    {
+      "start": "2026-08-21",
+      "label": "Fri 21 Aug 2026",
+      "total": {
+        "calls": 332,
+        "input": 1417850,
+        "cache_read": 26180631,
+        "cache_write": 297491,
+        "output": 484663,
+        "reasoning": 70899,
+        "unsplit": 0,
+        "cache_write_1h": 297491,
+        "cost": 33.7640256,
+        "unpriced": 2180170,
+        "total": 28380635
+      },
+      "cache_share": 0.9385,
+      "groups": {
+        "codex": {
+          "calls": 105,
+          "input": 859540,
+          "cache_read": 7863026,
+          "cache_write": 0,
+          "output": 182533,
+          "reasoning": 43563,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 10.234030400000002,
+          "unpriced": 0,
+          "total": 8905099
+        },
+        "codex-work": {
+          "calls": 66,
+          "input": 525198,
+          "cache_read": 4280650,
+          "cache_write": 0,
+          "output": 104561,
+          "reasoning": 27336,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 14.76068,
+          "unpriced": 0,
+          "total": 4910409
+        },
+        "claude": {
+          "calls": 161,
+          "input": 33112,
+          "cache_read": 14036955,
+          "cache_write": 297491,
+          "output": 197569,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 297491,
+          "cost": 8.769315199999994,
+          "unpriced": 2180170,
+          "total": 14565127
+        }
+      }
+    },
+    {
+      "start": "2026-08-22",
+      "label": "Sat 22 Aug 2026",
+      "total": {
+        "calls": 90,
+        "input": 170229,
+        "cache_read": 7596260,
+        "cache_write": 138441,
+        "output": 128571,
+        "reasoning": 9204,
+        "unsplit": 0,
+        "cache_write_1h": 138441,
+        "cost": 9.5266846,
+        "unpriced": 1422430,
+        "total": 8033501
+      },
+      "cache_share": 0.961,
+      "groups": {
+        "claude": {
+          "calls": 68,
+          "input": 13066,
+          "cache_read": 6034184,
+          "cache_write": 138441,
+          "output": 86002,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 138441,
+          "cost": 4.470938599999999,
+          "unpriced": 1422430,
+          "total": 6271693
+        },
+        "codex-work": {
+          "calls": 20,
+          "input": 145607,
+          "cache_read": 1562076,
+          "cache_write": 0,
+          "output": 40752,
+          "reasoning": 9204,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 5.055745999999999,
+          "unpriced": 0,
+          "total": 1748435
+        },
+        "opencode": {
+          "calls": 2,
+          "input": 11556,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 1817,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 13373
+        }
+      }
+    },
+    {
+      "start": "2026-08-23",
+      "label": "Sun 23 Aug 2026",
+      "total": {
+        "calls": 136,
+        "input": 428635,
+        "cache_read": 11098416,
+        "cache_write": 165989,
+        "output": 198417,
+        "reasoning": 24666,
+        "unsplit": 0,
+        "cache_write_1h": 165989,
+        "cost": 13.109441699999998,
+        "unpriced": 1136581,
+        "total": 11891457
+      },
+      "cache_share": 0.9491,
+      "groups": {
+        "codex": {
+          "calls": 34,
+          "input": 280849,
+          "cache_read": 2589389,
+          "cache_write": 0,
+          "output": 62584,
+          "reasoning": 16781,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 3.4108316000000007,
+          "unpriced": 0,
+          "total": 2932822
+        },
+        "claude": {
+          "calls": 84,
+          "input": 18208,
+          "cache_read": 7103618,
+          "cache_write": 165989,
+          "output": 108333,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 165989,
+          "cost": 5.622421099999999,
+          "unpriced": 1136581,
+          "total": 7396148
+        },
+        "codex-work": {
+          "calls": 18,
+          "input": 129578,
+          "cache_read": 1405409,
+          "cache_write": 0,
+          "output": 27500,
+          "reasoning": 7885,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 4.076189,
+          "unpriced": 0,
+          "total": 1562487
+        }
+      }
+    },
+    {
+      "start": "2026-08-24",
+      "label": "Mon 24 Aug 2026",
+      "total": {
+        "calls": 318,
+        "input": 729975,
+        "cache_read": 25400996,
+        "cache_write": 382590,
+        "output": 407682,
+        "reasoning": 28795,
+        "unsplit": 0,
+        "cache_write_1h": 382590,
+        "cost": 30.5242477,
+        "unpriced": 3425221,
+        "total": 26921243
+      },
+      "cache_share": 0.958,
+      "groups": {
+        "claude": {
+          "calls": 240,
+          "input": 46933,
+          "cache_read": 20053840,
+          "cache_write": 382590,
+          "output": 282560,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 382590,
+          "cost": 13.231501700000003,
+          "unpriced": 3425221,
+          "total": 20765923
+        },
+        "codex-work": {
+          "calls": 72,
+          "input": 587189,
+          "cache_read": 5347156,
+          "cache_write": 0,
+          "output": 121474,
+          "reasoning": 28795,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 17.292745999999998,
+          "unpriced": 0,
+          "total": 6055819
+        },
+        "opencode": {
+          "calls": 6,
+          "input": 95853,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 3648,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 99501
+        }
+      }
+    },
+    {
+      "start": "2026-08-25",
+      "label": "Tue 25 Aug 2026",
+      "total": {
+        "calls": 376,
+        "input": 1768282,
+        "cache_read": 29531378,
+        "cache_write": 250410,
+        "output": 574052,
+        "reasoning": 93938,
+        "unsplit": 0,
+        "cache_write_1h": 250410,
+        "cost": 43.33838980000001,
+        "unpriced": 1412366,
+        "total": 32124122
+      },
+      "cache_share": 0.936,
+      "groups": {
+        "claude": {
+          "calls": 164,
+          "input": 33514,
+          "cache_read": 14423313,
+          "cache_write": 250410,
+          "output": 205500,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 250410,
+          "cost": 10.781035,
+          "unpriced": 1412366,
+          "total": 14912737
+        },
+        "codex": {
+          "calls": 117,
+          "input": 936840,
+          "cache_read": 8910117,
+          "cache_write": 0,
+          "output": 202183,
+          "reasoning": 54195,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 11.355066800000005,
+          "unpriced": 0,
+          "total": 10049140
+        },
+        "codex-work": {
+          "calls": 89,
+          "input": 692749,
+          "cache_read": 6197948,
+          "cache_write": 0,
+          "output": 161537,
+          "reasoning": 39743,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 21.202288000000003,
+          "unpriced": 0,
+          "total": 7052234
+        },
+        "opencode": {
+          "calls": 6,
+          "input": 105179,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 4832,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 110011
+        }
+      }
+    },
+    {
+      "start": "2026-08-26",
+      "label": "Wed 26 Aug 2026",
+      "total": {
+        "calls": 297,
+        "input": 1307000,
+        "cache_read": 24761227,
+        "cache_write": 296163,
+        "output": 454160,
+        "reasoning": 61911,
+        "unsplit": 0,
+        "cache_write_1h": 296163,
+        "cost": 32.38743949999999,
+        "unpriced": 2856200,
+        "total": 26818550
+      },
+      "cache_share": 0.9392,
+      "groups": {
+        "claude": {
+          "calls": 154,
+          "input": 30860,
+          "cache_read": 14160111,
+          "cache_write": 296163,
+          "output": 203116,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 296163,
+          "cost": 9.305104099999994,
+          "unpriced": 2856200,
+          "total": 14690250
+        },
+        "codex-work": {
+          "calls": 58,
+          "input": 509319,
+          "cache_read": 4096975,
+          "cache_write": 0,
+          "output": 106745,
+          "reasoning": 29639,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 14.527415,
+          "unpriced": 0,
+          "total": 4713039
+        },
+        "codex": {
+          "calls": 85,
+          "input": 766821,
+          "cache_read": 6504141,
+          "cache_write": 0,
+          "output": 144299,
+          "reasoning": 32272,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 8.554920400000002,
+          "unpriced": 0,
+          "total": 7415261
+        }
+      }
+    },
+    {
+      "start": "2026-08-27",
+      "label": "Thu 27 Aug 2026",
+      "total": {
+        "calls": 410,
+        "input": 2304125,
+        "cache_read": 31057890,
+        "cache_write": 266370,
+        "output": 627001,
+        "reasoning": 104995,
+        "unsplit": 0,
+        "cache_write_1h": 266370,
+        "cost": 47.04321209999999,
+        "unpriced": 2172217,
+        "total": 34255386
+      },
+      "cache_share": 0.9236,
+      "groups": {
+        "claude": {
+          "calls": 155,
+          "input": 30545,
+          "cache_read": 13011204,
+          "cache_write": 266370,
+          "output": 203935,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 266370,
+          "cost": 9.248797099999997,
+          "unpriced": 2172217,
+          "total": 13512054
+        },
+        "codex": {
+          "calls": 156,
+          "input": 1357774,
+          "cache_read": 11358195,
+          "cache_write": 0,
+          "output": 243653,
+          "reasoning": 61941,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 14.847433999999996,
+          "unpriced": 0,
+          "total": 12959622
+        },
+        "codex-work": {
+          "calls": 91,
+          "input": 766204,
+          "cache_read": 6688491,
+          "cache_write": 0,
+          "output": 171929,
+          "reasoning": 43054,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 22.946981,
+          "unpriced": 0,
+          "total": 7626624
+        },
+        "opencode": {
+          "calls": 8,
+          "input": 149602,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 7484,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 157086
+        }
+      }
+    },
+    {
+      "start": "2026-08-28",
+      "label": "Fri 28 Aug 2026",
+      "total": {
+        "calls": 480,
+        "input": 1903688,
+        "cache_read": 38536704,
+        "cache_write": 342772,
+        "output": 714790,
+        "reasoning": 103905,
+        "unsplit": 0,
+        "cache_write_1h": 342772,
+        "cost": 49.506315400000005,
+        "unpriced": 3348885,
+        "total": 41497954
+      },
+      "cache_share": 0.9449,
+      "groups": {
+        "claude": {
+          "calls": 240,
+          "input": 45596,
+          "cache_read": 20958286,
+          "cache_write": 342772,
+          "output": 308879,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 342772,
+          "cost": 14.667846400000007,
+          "unpriced": 3348885,
+          "total": 21655533
+        },
+        "codex-work": {
+          "calls": 90,
+          "input": 649950,
+          "cache_read": 7016263,
+          "cache_write": 0,
+          "output": 155374,
+          "reasoning": 39130,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 21.284462999999995,
+          "unpriced": 0,
+          "total": 7821587
+        },
+        "codex": {
+          "calls": 144,
+          "input": 1095641,
+          "cache_read": 10562155,
+          "cache_write": 0,
+          "output": 247329,
+          "reasoning": 64775,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 13.554006,
+          "unpriced": 0,
+          "total": 11905125
+        },
+        "opencode": {
+          "calls": 6,
+          "input": 112501,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 3208,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 115709
+        }
+      }
+    },
+    {
+      "start": "2026-08-29",
+      "label": "Sat 29 Aug 2026",
+      "total": {
+        "calls": 119,
+        "input": 190084,
+        "cache_read": 10006193,
+        "cache_write": 152383,
+        "output": 159646,
+        "reasoning": 6855,
+        "unsplit": 0,
+        "cache_write_1h": 152383,
+        "cost": 10.8153599,
+        "unpriced": 1248601,
+        "total": 10508306
+      },
+      "cache_share": 0.9669,
+      "groups": {
+        "claude": {
+          "calls": 98,
+          "input": 18830,
+          "cache_read": 8509613,
+          "cache_write": 152383,
+          "output": 124324,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 152383,
+          "cost": 5.840139900000002,
+          "unpriced": 1248601,
+          "total": 8805150
+        },
+        "codex-work": {
+          "calls": 21,
+          "input": 171254,
+          "cache_read": 1496580,
+          "cache_write": 0,
+          "output": 35322,
+          "reasoning": 6855,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 4.975219999999999,
+          "unpriced": 0,
+          "total": 1703156
+        }
+      }
+    },
+    {
+      "start": "2026-08-30",
+      "label": "Sun 30 Aug 2026",
+      "total": {
+        "calls": 121,
+        "input": 553466,
+        "cache_read": 10057534,
+        "cache_write": 103493,
+        "output": 173012,
+        "reasoning": 24897,
+        "unsplit": 0,
+        "cache_write_1h": 103493,
+        "cost": 14.158563599999999,
+        "unpriced": 438586,
+        "total": 10887505
+      },
+      "cache_share": 0.9387,
+      "groups": {
+        "claude": {
+          "calls": 55,
+          "input": 11918,
+          "cache_read": 4632290,
+          "cache_write": 103493,
+          "output": 66073,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 103493,
+          "cost": 3.0527102000000004,
+          "unpriced": 438586,
+          "total": 4813774
+        },
+        "codex-work": {
+          "calls": 32,
+          "input": 260878,
+          "cache_read": 2521443,
+          "cache_write": 0,
+          "output": 51755,
+          "reasoning": 12030,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 7.717972999999999,
+          "unpriced": 0,
+          "total": 2834076
+        },
+        "codex": {
+          "calls": 34,
+          "input": 280670,
+          "cache_read": 2903801,
+          "cache_write": 0,
+          "output": 55184,
+          "reasoning": 12867,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 3.3878804,
+          "unpriced": 0,
+          "total": 3239655
+        }
+      }
+    },
+    {
+      "start": "2026-08-31",
+      "label": "Mon 31 Aug 2026",
+      "total": {
+        "calls": 370,
+        "input": 1397081,
+        "cache_read": 28921048,
+        "cache_write": 354095,
+        "output": 522634,
+        "reasoning": 69584,
+        "unsplit": 0,
+        "cache_write_1h": 354095,
+        "cost": 39.625423900000015,
+        "unpriced": 2792779,
+        "total": 31194858
+      },
+      "cache_share": 0.9429,
+      "groups": {
+        "codex": {
+          "calls": 83,
+          "input": 712899,
+          "cache_read": 5775169,
+          "cache_write": 0,
+          "output": 140671,
+          "reasoning": 35389,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 7.975083600000001,
+          "unpriced": 0,
+          "total": 6628739
+        },
+        "claude": {
+          "calls": 210,
+          "input": 44290,
+          "cache_read": 17647763,
+          "cache_write": 354095,
+          "output": 247614,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 354095,
+          "cost": 13.035854300000006,
+          "unpriced": 2792779,
+          "total": 18293762
+        },
+        "codex-work": {
+          "calls": 77,
+          "input": 639892,
+          "cache_read": 5498116,
+          "cache_write": 0,
+          "output": 134349,
+          "reasoning": 34195,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 18.614486000000003,
+          "unpriced": 0,
+          "total": 6272357
+        }
+      }
+    },
+    {
+      "start": "2026-09-01",
+      "label": "Tue 01 Sep 2026",
+      "total": {
+        "calls": 473,
+        "input": 2047556,
+        "cache_read": 38412541,
+        "cache_write": 401545,
+        "output": 714730,
+        "reasoning": 103726,
+        "unsplit": 0,
+        "cache_write_1h": 401545,
+        "cost": 50.316843899999995,
+        "unpriced": 3256476,
+        "total": 41576372
+      },
+      "cache_share": 0.9401,
+      "groups": {
+        "codex": {
+          "calls": 159,
+          "input": 1260873,
+          "cache_read": 11607740,
+          "cache_write": 0,
+          "output": 273381,
+          "reasoning": 67754,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 15.154207999999997,
+          "unpriced": 0,
+          "total": 13141994
+        },
+        "claude": {
+          "calls": 227,
+          "input": 46221,
+          "cache_read": 21242837,
+          "cache_write": 401545,
+          "output": 290527,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 401545,
+          "cost": 15.463301899999996,
+          "unpriced": 3256476,
+          "total": 21981130
+        },
+        "codex-work": {
+          "calls": 82,
+          "input": 677557,
+          "cache_read": 5561964,
+          "cache_write": 0,
+          "output": 147236,
+          "reasoning": 35972,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 19.699333999999997,
+          "unpriced": 0,
+          "total": 6386757
+        },
+        "opencode": {
+          "calls": 5,
+          "input": 62905,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 3586,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 66491
+        }
+      }
+    },
+    {
+      "start": "2026-09-02",
+      "label": "Wed 02 Sep 2026",
+      "total": {
+        "calls": 340,
+        "input": 1356444,
+        "cache_read": 26971020,
+        "cache_write": 346567,
+        "output": 472320,
+        "reasoning": 61796,
+        "unsplit": 0,
+        "cache_write_1h": 346567,
+        "cost": 33.7657978,
+        "unpriced": 2784179,
+        "total": 29146351
+      },
+      "cache_share": 0.9406,
+      "groups": {
+        "codex-work": {
+          "calls": 64,
+          "input": 582740,
+          "cache_read": 4512419,
+          "cache_write": 0,
+          "output": 99188,
+          "reasoning": 25659,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 15.299219000000004,
+          "unpriced": 0,
+          "total": 5194347
+        },
+        "claude": {
+          "calls": 192,
+          "input": 36197,
+          "cache_read": 15747404,
+          "cache_write": 346567,
+          "output": 232254,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 346567,
+          "cost": 10.014512,
+          "unpriced": 2784179,
+          "total": 16362422
+        },
+        "codex": {
+          "calls": 84,
+          "input": 737507,
+          "cache_read": 6711197,
+          "cache_write": 0,
+          "output": 140878,
+          "reasoning": 36137,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 8.452066799999999,
+          "unpriced": 0,
+          "total": 7589582
+        }
+      }
+    },
+    {
+      "start": "2026-09-03",
+      "label": "Thu 03 Sep 2026",
+      "total": {
+        "calls": 383,
+        "input": 1878634,
+        "cache_read": 30391284,
+        "cache_write": 243810,
+        "output": 621895,
+        "reasoning": 97868,
+        "unsplit": 0,
+        "cache_write_1h": 243810,
+        "cost": 48.67569550000001,
+        "unpriced": 2090975,
+        "total": 33135623
+      },
+      "cache_share": 0.9347,
+      "groups": {
+        "codex": {
+          "calls": 110,
+          "input": 969888,
+          "cache_read": 7587019,
+          "cache_write": 0,
+          "output": 202948,
+          "reasoning": 46370,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 10.973319599999996,
+          "unpriced": 0,
+          "total": 8759855
+        },
+        "codex-work": {
+          "calls": 107,
+          "input": 876144,
+          "cache_read": 8519897,
+          "cache_write": 0,
+          "output": 200665,
+          "reasoning": 51498,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 27.31458700000001,
+          "unpriced": 0,
+          "total": 9596706
+        },
+        "claude": {
+          "calls": 166,
+          "input": 32602,
+          "cache_read": 14284368,
+          "cache_write": 243810,
+          "output": 218282,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 243810,
+          "cost": 10.387788900000002,
+          "unpriced": 2090975,
+          "total": 14779062
+        }
+      }
+    },
+    {
+      "start": "2026-09-04",
+      "label": "Fri 04 Sep 2026",
+      "total": {
+        "calls": 367,
+        "input": 1978470,
+        "cache_read": 28911270,
+        "cache_write": 297887,
+        "output": 602806,
+        "reasoning": 104762,
+        "unsplit": 0,
+        "cache_write_1h": 297887,
+        "cost": 41.679910099999994,
+        "unpriced": 1716752,
+        "total": 31790433
+      },
+      "cache_share": 0.927,
+      "groups": {
+        "codex": {
+          "calls": 160,
+          "input": 1421034,
+          "cache_read": 12253025,
+          "cache_write": 0,
+          "output": 310986,
+          "reasoning": 75569,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 16.805065999999997,
+          "unpriced": 0,
+          "total": 13985045
+        },
+        "codex-work": {
+          "calls": 66,
+          "input": 530187,
+          "cache_read": 4846820,
+          "cache_write": 0,
+          "output": 117659,
+          "reasoning": 29193,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 16.031640000000003,
+          "unpriced": 0,
+          "total": 5494666
+        },
+        "claude": {
+          "calls": 141,
+          "input": 27249,
+          "cache_read": 11811425,
+          "cache_write": 297887,
+          "output": 174161,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 297887,
+          "cost": 8.843204099999996,
+          "unpriced": 1716752,
+          "total": 12310722
+        }
+      }
+    },
+    {
+      "start": "2026-09-05",
+      "label": "Sat 05 Sep 2026",
+      "total": {
+        "calls": 119,
+        "input": 461726,
+        "cache_read": 9638238,
+        "cache_write": 100791,
+        "output": 183879,
+        "reasoning": 21690,
+        "unsplit": 0,
+        "cache_write_1h": 100791,
+        "cost": 13.321902099999999,
+        "unpriced": 1076506,
+        "total": 10384634
+      },
+      "cache_share": 0.9449,
+      "groups": {
+        "codex": {
+          "calls": 26,
+          "input": 221992,
+          "cache_read": 2059082,
+          "cache_write": 0,
+          "output": 47498,
+          "reasoning": 11259,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 2.6615607999999997,
+          "unpriced": 0,
+          "total": 2328572
+        },
+        "codex-work": {
+          "calls": 31,
+          "input": 226502,
+          "cache_read": 2227234,
+          "cache_write": 0,
+          "output": 46451,
+          "reasoning": 10431,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 6.8148040000000005,
+          "unpriced": 0,
+          "total": 2500187
+        },
+        "claude": {
+          "calls": 62,
+          "input": 13232,
+          "cache_read": 5351922,
+          "cache_write": 100791,
+          "output": 89930,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 100791,
+          "cost": 3.845537299999999,
+          "unpriced": 1076506,
+          "total": 5555875
+        }
+      }
+    },
+    {
+      "start": "2026-09-06",
+      "label": "Sun 06 Sep 2026",
+      "total": {
+        "calls": 135,
+        "input": 648581,
+        "cache_read": 10487727,
+        "cache_write": 63131,
+        "output": 197428,
+        "reasoning": 30143,
+        "unsplit": 0,
+        "cache_write_1h": 63131,
+        "cost": 13.526175399999998,
+        "unpriced": 475942,
+        "total": 11396867
+      },
+      "cache_share": 0.9365,
+      "groups": {
+        "codex": {
+          "calls": 57,
+          "input": 473597,
+          "cache_read": 4502058,
+          "cache_write": 0,
+          "output": 99179,
+          "reasoning": 24090,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 5.678791199999998,
+          "unpriced": 0,
+          "total": 5074834
+        },
+        "codex-work": {
+          "calls": 20,
+          "input": 161932,
+          "cache_read": 1544744,
+          "cache_write": 0,
+          "output": 29683,
+          "reasoning": 6053,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 4.648213999999999,
+          "unpriced": 0,
+          "total": 1736359
+        },
+        "claude": {
+          "calls": 58,
+          "input": 13052,
+          "cache_read": 4440925,
+          "cache_write": 63131,
+          "output": 68566,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 63131,
+          "cost": 3.1991701999999997,
+          "unpriced": 475942,
+          "total": 4585674
+        }
+      }
+    },
+    {
+      "start": "2026-09-07",
+      "label": "Mon 07 Sep 2026",
+      "total": {
+        "calls": 531,
+        "input": 2015257,
+        "cache_read": 40691753,
+        "cache_write": 455771,
+        "output": 789848,
+        "reasoning": 106260,
+        "unsplit": 0,
+        "cache_write_1h": 455771,
+        "cost": 51.01538169999999,
+        "unpriced": 3818713,
+        "total": 43952629
+      },
+      "cache_share": 0.9428,
+      "groups": {
+        "claude": {
+          "calls": 301,
+          "input": 60982,
+          "cache_read": 24938481,
+          "cache_write": 455771,
+          "output": 383287,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 455771,
+          "cost": 18.48385949999999,
+          "unpriced": 3818713,
+          "total": 25838521
+        },
+        "codex": {
+          "calls": 154,
+          "input": 1277654,
+          "cache_read": 10918693,
+          "cache_write": 0,
+          "output": 274989,
+          "reasoning": 72891,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 14.977873200000001,
+          "unpriced": 0,
+          "total": 12471336
+        },
+        "codex-work": {
+          "calls": 72,
+          "input": 627157,
+          "cache_read": 4834579,
+          "cache_write": 0,
+          "output": 128950,
+          "reasoning": 33369,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 17.553649,
+          "unpriced": 0,
+          "total": 5590686
+        },
+        "opencode": {
+          "calls": 4,
+          "input": 49464,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 2622,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 52086
+        }
+      }
+    },
+    {
+      "start": "2026-09-08",
+      "label": "Tue 08 Sep 2026",
+      "total": {
+        "calls": 412,
+        "input": 2222484,
+        "cache_read": 31231327,
+        "cache_write": 297999,
+        "output": 641782,
+        "reasoning": 114107,
+        "unsplit": 0,
+        "cache_write_1h": 297999,
+        "cost": 48.62716119999999,
+        "unpriced": 1773391,
+        "total": 34393592
+      },
+      "cache_share": 0.9253,
+      "groups": {
+        "claude": {
+          "calls": 157,
+          "input": 33543,
+          "cache_read": 13256891,
+          "cache_write": 297999,
+          "output": 193245,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 297999,
+          "cost": 10.031896199999997,
+          "unpriced": 1773391,
+          "total": 13781678
+        },
+        "codex": {
+          "calls": 160,
+          "input": 1405364,
+          "cache_read": 11146145,
+          "cache_write": 0,
+          "output": 285852,
+          "reasoning": 72324,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 15.796954000000003,
+          "unpriced": 0,
+          "total": 12837361
+        },
+        "codex-work": {
+          "calls": 95,
+          "input": 783577,
+          "cache_read": 6828291,
+          "cache_write": 0,
+          "output": 162685,
+          "reasoning": 41783,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 22.798310999999988,
+          "unpriced": 0,
+          "total": 7774553
+        }
+      }
+    },
+    {
+      "start": "2026-09-09",
+      "label": "Wed 09 Sep 2026",
+      "total": {
+        "calls": 454,
+        "input": 1607620,
+        "cache_read": 35103263,
+        "cache_write": 435661,
+        "output": 655483,
+        "reasoning": 77135,
+        "unsplit": 0,
+        "cache_write_1h": 435661,
+        "cost": 43.9936471,
+        "unpriced": 3649518,
+        "total": 37802027
+      },
+      "cache_share": 0.945,
+      "groups": {
+        "claude": {
+          "calls": 268,
+          "input": 55446,
+          "cache_read": 22621908,
+          "cache_write": 435661,
+          "output": 335327,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 435661,
+          "cost": 16.071189099999994,
+          "unpriced": 3649518,
+          "total": 23448342
+        },
+        "codex-work": {
+          "calls": 79,
+          "input": 588894,
+          "cache_read": 5406310,
+          "cache_write": 0,
+          "output": 137175,
+          "reasoning": 36180,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 18.154,
+          "unpriced": 0,
+          "total": 6132379
+        },
+        "codex": {
+          "calls": 99,
+          "input": 845775,
+          "cache_read": 7075045,
+          "cache_write": 0,
+          "output": 177767,
+          "reasoning": 40955,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 9.768458,
+          "unpriced": 0,
+          "total": 8098587
+        },
+        "opencode": {
+          "calls": 8,
+          "input": 117505,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 5214,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 0.0,
+          "unpriced": 0,
+          "total": 122719
+        }
+      }
+    },
+    {
+      "start": "2026-09-10",
+      "label": "Thu 10 Sep 2026",
+      "total": {
+        "calls": 199,
+        "input": 905875,
+        "cache_read": 16480733,
+        "cache_write": 185614,
+        "output": 324944,
+        "reasoning": 50800,
+        "unsplit": 0,
+        "cache_write_1h": 185614,
+        "cost": 22.8058298,
+        "unpriced": 971353,
+        "total": 17897166
+      },
+      "cache_share": 0.9379,
+      "groups": {
+        "claude": {
+          "calls": 94,
+          "input": 17586,
+          "cache_read": 8267052,
+          "cache_write": 185614,
+          "output": 129267,
+          "reasoning": 0,
+          "unsplit": 0,
+          "cache_write_1h": 185614,
+          "cost": 6.333913599999999,
+          "unpriced": 971353,
+          "total": 8599519
+        },
+        "codex": {
+          "calls": 69,
+          "input": 585851,
+          "cache_read": 5152498,
+          "cache_write": 0,
+          "output": 126730,
+          "reasoning": 33882,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 6.939003200000001,
+          "unpriced": 0,
+          "total": 5865079
+        },
+        "codex-work": {
+          "calls": 36,
+          "input": 302438,
+          "cache_read": 3061183,
+          "cache_write": 0,
+          "output": 68947,
+          "reasoning": 16918,
+          "unsplit": 0,
+          "cache_write_1h": 0,
+          "cost": 9.532913,
+          "unpriced": 0,
+          "total": 3432568
+        }
+      }
+    }
+  ],
+  "breakdown": {
+    "bucket": "Thu 10 Sep 2026",
+    "by": "model",
+    "rows": [
+      {
+        "name": "claude-opus-5",
+        "extra": "anthropic",
+        "calls": 53,
+        "input": 10028,
+        "cache_read": 4469777,
+        "cache_write": 100124,
+        "output": 79150,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 100124,
+        "cost": 5.265018499999998,
+        "unpriced": 0,
+        "total": 4659079
+      },
+      {
+        "name": "gpt-5.6-sol",
+        "extra": "openai",
+        "calls": 54,
+        "input": 477858,
+        "cache_read": 4002681,
+        "cache_write": 0,
+        "output": 102062,
+        "reasoning": 27840,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 5.5537443999999985,
+        "unpriced": 0,
+        "total": 4582601
+      },
+      {
+        "name": "gpt-6-astra",
+        "extra": "openai",
+        "calls": 36,
+        "input": 302438,
+        "cache_read": 3061183,
+        "cache_write": 0,
+        "output": 68947,
+        "reasoning": 16918,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 9.532913,
+        "unpriced": 0,
+        "total": 3432568
+      },
+      {
+        "name": "claude-sonnet-5",
+        "extra": "anthropic",
+        "calls": 25,
+        "input": 4567,
+        "cache_read": 2287510,
+        "cache_write": 42070,
+        "output": 32467,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 42070,
+        "cost": 0.9595860000000002,
+        "unpriced": 0,
+        "total": 2366614
+      },
+      {
+        "name": "gpt-5.6-sol-mini",
+        "extra": "openai",
+        "calls": 15,
+        "input": 107993,
+        "cache_read": 1149817,
+        "cache_write": 0,
+        "output": 24668,
+        "reasoning": 6042,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 1.3852588000000001,
+        "unpriced": 0,
+        "total": 1282478
+      },
+      {
+        "name": "north-mini-code-1.0:q4_K_M",
+        "extra": "ollama@gpu-box",
+        "calls": 11,
+        "input": 2097,
+        "cache_read": 921384,
+        "cache_write": 37949,
+        "output": 9923,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 37949,
+        "cost": 0.0,
+        "unpriced": 971353,
+        "total": 971353
+      },
+      {
+        "name": "claude-haiku-4-5",
+        "extra": "anthropic",
+        "calls": 5,
+        "input": 894,
+        "cache_read": 588381,
+        "cache_write": 5471,
+        "output": 7727,
+        "reasoning": 0,
+        "unsplit": 0,
+        "cache_write_1h": 5471,
+        "cost": 0.1093091,
+        "unpriced": 0,
+        "total": 602473
+      }
+    ]
+  },
+  "alerts": []
+}
