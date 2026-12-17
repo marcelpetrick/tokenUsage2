@@ -20,6 +20,16 @@ refuses a newer archive.
   home's frame, `--doctor` report, JSON and CSV exports. Substring checks could
   not notice a changed label, number or column; mutation testing showed it.
 
+## 0.15.6
+
+### Fixed
+
+- Restore cost estimates for OpenAI-routed GPT-6.2 Sol requests, including
+  archived usage. Add GPT-6.2 Astra and GPT-6.3 Astra and refresh GPT-5.6 Sol's
+  standard rates, including its `gpt-5.6` alias.
+- Apply the published Claude Fable 5.2 and Mythos 5.2 input, output and cache
+  rates to Anthropic-routed usage.
+
 ## 0.15.5
 
 ### Performance

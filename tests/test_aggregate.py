@@ -293,6 +293,33 @@ def test_lifetime_cost_uses_haiku_long_context_threshold() -> None:
     assert snapshot.accounts[0].all.cost == pytest.approx(0.085)
 
 
+def test_codex_sol_62_cost_includes_cached_input_in_the_long_context_threshold() -> None:
+    short = ev(
+        at(0),
+        account="b",
+        model="gpt-6.2-sol",
+        backend="openai",
+        usage=Usage(input=2_000, cache_read=270_000, output=1_000),
+    )
+    long = ev(
+        at(0),
+        account="b",
+        model="gpt-6.2-sol",
+        backend="openai",
+        usage=Usage(input=2_001, cache_read=270_000, output=1_000),
+    )
+    events = [short, long]
+    snapshot = snap(
+        events, metric=Metric.COST, pricing=Pricer().rates, lifetimes=lifetimes_of(events)
+    )
+
+    # At 272K: $0.004 input + $0.027 cached + $0.01 output.
+    # Above 272K: $0.008004 input + $0.054 cached + $0.015 output.
+    for tally in (snapshot.today, snapshot.all, snapshot.breakdown[0].tally):
+        assert tally.cost == pytest.approx(0.118004)
+        assert tally.unpriced == 0
+
+
 def test_account_filter() -> None:
     snapshot = snap([ev(at(0)), ev(at(0), "b")], account_filter="b")
     assert [row.id for row in snapshot.accounts] == ["b"]

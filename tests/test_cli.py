@@ -307,8 +307,8 @@ def test_json_is_always_priced(
     code, out, _ = call(["--json", "--no-archive", "--tz", "UTC"], home.env, tmp_path, capsys)
     data = json.loads(out)
     assert code == 0
-    # Anthropic costs 2,425 millionths; Sol 10,440; Astra 63,000.
-    assert data["totals"]["all"]["cost"] == pytest.approx(75_865 / 1_000_000)
+    # Anthropic costs 2,425 millionths, Sol 14,550 and Astra 63,000.
+    assert data["totals"]["all"]["cost"] == pytest.approx(79_975 / 1_000_000)
     # Retained Claude tokens and qwen with an unknown route cannot be priced.
     assert data["totals"]["all"]["unpriced"] == 5700
 

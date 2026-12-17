@@ -13,7 +13,7 @@
       "reasoning": 50800,
       "unsplit": 0,
       "cache_write_1h": 185614,
-      "cost": 22.8058298,
+      "cost": 23.39351364,
       "unpriced": 971353,
       "total": 17897166
     },
@@ -26,7 +26,7 @@
       "reasoning": 348302,
       "unsplit": 0,
       "cache_write_1h": 1375045,
-      "cost": 166.44201980000005,
+      "cost": 171.37797886000004,
       "unpriced": 10212975,
       "total": 134045414
     },
@@ -39,7 +39,7 @@
       "reasoning": 768287,
       "unsplit": 0,
       "cache_write_1h": 2828776,
-      "cost": 367.72834459999984,
+      "cost": 377.93727587999985,
       "unpriced": 21613805,
       "total": 291475694
     },
@@ -52,7 +52,7 @@
       "reasoning": 3669259,
       "unsplit": 342368532,
       "cache_write_1h": 15702606,
-      "cost": 1640.3185014000003,
+      "cost": 1693.55590878,
       "unpriced": 472144546,
       "total": 1885096502
     }
@@ -181,7 +181,7 @@
         "reasoning": 33882,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 6.939003200000001,
+        "cost": 7.526687039999998,
         "unpriced": 0,
         "total": 5865079
       },
@@ -194,7 +194,7 @@
         "reasoning": 220052,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 47.48228839999998,
+        "cost": 52.41824745999996,
         "unpriced": 0,
         "total": 39272363
       },
@@ -207,7 +207,7 @@
         "reasoning": 481231,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 107.20730080000017,
+        "cost": 117.41623208000019,
         "unpriced": 0,
         "total": 90152245
       },
@@ -220,7 +220,7 @@
         "reasoning": 2872955,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 632.2860820000001,
+        "cost": 685.52348938,
         "unpriced": 0,
         "total": 542177982
       },
@@ -433,7 +433,7 @@
         "reasoning": 5007,
         "unsplit": 21248078,
         "cache_write_1h": 0,
-        "cost": 1.3547867999999998,
+        "cost": 1.50814182,
         "unpriced": 21248078,
         "total": 22513958
       },
@@ -448,7 +448,7 @@
           "reasoning": 5007,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 1.3547867999999998,
+          "cost": 1.50814182,
           "unpriced": 0,
           "total": 1265880
         },
@@ -479,7 +479,7 @@
         "reasoning": 13109,
         "unsplit": 28461909,
         "cache_write_1h": 0,
-        "cost": 3.258296,
+        "cost": 3.54398224,
         "unpriced": 28461909,
         "total": 31336070
       },
@@ -494,7 +494,7 @@
           "reasoning": 13109,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 3.258296,
+          "cost": 3.54398224,
           "unpriced": 0,
           "total": 2874161
         },
@@ -525,7 +525,7 @@
         "reasoning": 32540,
         "unsplit": 17124136,
         "cache_write_1h": 0,
-        "cost": 7.912123199999999,
+        "cost": 8.843595559999995,
         "unpriced": 17124136,
         "total": 24313131
       },
@@ -540,7 +540,7 @@
           "reasoning": 32540,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 7.912123199999999,
+          "cost": 8.843595559999995,
           "unpriced": 0,
           "total": 7188995
         },
@@ -571,7 +571,7 @@
         "reasoning": 32784,
         "unsplit": 11402008,
         "cache_write_1h": 0,
-        "cost": 7.511612799999999,
+        "cost": 8.235412160000001,
         "unpriced": 11402008,
         "total": 17867852
       },
@@ -586,7 +586,7 @@
           "reasoning": 32784,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 7.511612799999999,
+          "cost": 8.235412160000001,
           "unpriced": 0,
           "total": 6465844
         },
@@ -617,7 +617,7 @@
         "reasoning": 43189,
         "unsplit": 14237424,
         "cache_write_1h": 0,
-        "cost": 8.678917199999999,
+        "cost": 9.02922542,
         "unpriced": 14237424,
         "total": 21362567
       },
@@ -632,7 +632,7 @@
           "reasoning": 43189,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 8.678917199999999,
+          "cost": 9.02922542,
           "unpriced": 0,
           "total": 7125143
         },
@@ -663,7 +663,7 @@
         "reasoning": 27650,
         "unsplit": 13602860,
         "cache_write_1h": 0,
-        "cost": 7.241948000000001,
+        "cost": 8.649123840000001,
         "unpriced": 13602860,
         "total": 19882380
       },
@@ -678,7 +678,7 @@
           "reasoning": 27650,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 7.241948000000001,
+          "cost": 8.649123840000001,
           "unpriced": 0,
           "total": 6279520
         },
@@ -709,7 +709,7 @@
         "reasoning": 23794,
         "unsplit": 13915039,
         "cache_write_1h": 0,
-        "cost": 5.244073600000002,
+        "cost": 5.245133559999998,
         "unpriced": 13915039,
         "total": 18155332
       },
@@ -724,7 +724,7 @@
           "reasoning": 23794,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 5.244073600000002,
+          "cost": 5.245133559999998,
           "unpriced": 0,
           "total": 4240293
         },
@@ -788,7 +788,7 @@
         "reasoning": 12166,
         "unsplit": 12581008,
         "cache_write_1h": 0,
-        "cost": 2.1036615999999997,
+        "cost": 1.9265381199999998,
         "unpriced": 12581008,
         "total": 14554099
       },
@@ -803,7 +803,7 @@
           "reasoning": 12166,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 2.1036615999999997,
+          "cost": 1.9265381199999998,
           "unpriced": 0,
           "total": 1973091
         },
@@ -834,7 +834,7 @@
         "reasoning": 28416,
         "unsplit": 25699098,
         "cache_write_1h": 0,
-        "cost": 6.1411068,
+        "cost": 6.57743366,
         "unpriced": 25699098,
         "total": 31003475
       },
@@ -849,7 +849,7 @@
           "reasoning": 28416,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 6.1411068,
+          "cost": 6.57743366,
           "unpriced": 0,
           "total": 5304377
         },
@@ -880,7 +880,7 @@
         "reasoning": 45185,
         "unsplit": 15522915,
         "cache_write_1h": 0,
-        "cost": 9.748808000000002,
+        "cost": 10.343269079999999,
         "unpriced": 15522915,
         "total": 23147026
       },
@@ -895,7 +895,7 @@
           "reasoning": 45185,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 9.748808000000002,
+          "cost": 10.343269079999999,
           "unpriced": 0,
           "total": 7624111
         },
@@ -926,7 +926,7 @@
         "reasoning": 31933,
         "unsplit": 10787700,
         "cache_write_1h": 0,
-        "cost": 6.817038,
+        "cost": 7.219668859999999,
         "unpriced": 10787700,
         "total": 16854926
       },
@@ -941,7 +941,7 @@
           "reasoning": 31933,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 6.817038,
+          "cost": 7.219668859999999,
           "unpriced": 0,
           "total": 6067226
         },
@@ -972,7 +972,7 @@
         "reasoning": 42942,
         "unsplit": 24787559,
         "cache_write_1h": 0,
-        "cost": 9.007720800000001,
+        "cost": 9.96347128,
         "unpriced": 24787559,
         "total": 32469771
       },
@@ -987,7 +987,7 @@
           "reasoning": 42942,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 9.007720800000001,
+          "cost": 9.96347128,
           "unpriced": 0,
           "total": 7682212
         },
@@ -1018,7 +1018,7 @@
         "reasoning": 27312,
         "unsplit": 14611484,
         "cache_write_1h": 0,
-        "cost": 6.9473980000000015,
+        "cost": 7.565145939999997,
         "unpriced": 14611484,
         "total": 20689280
       },
@@ -1033,7 +1033,7 @@
           "reasoning": 27312,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 6.9473980000000015,
+          "cost": 7.565145939999997,
           "unpriced": 0,
           "total": 6077796
         },
@@ -1064,7 +1064,7 @@
         "reasoning": 9127,
         "unsplit": 28532328,
         "cache_write_1h": 0,
-        "cost": 1.7487628000000002,
+        "cost": 2.0457017400000006,
         "unpriced": 28532328,
         "total": 30047267
       },
@@ -1079,7 +1079,7 @@
           "reasoning": 9127,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 1.7487628000000002,
+          "cost": 2.0457017400000006,
           "unpriced": 0,
           "total": 1514939
         },
@@ -1110,7 +1110,7 @@
         "reasoning": 12548,
         "unsplit": 16329143,
         "cache_write_1h": 0,
-        "cost": 2.845933600000001,
+        "cost": 2.3235283200000003,
         "unpriced": 16329143,
         "total": 19060864
       },
@@ -1125,7 +1125,7 @@
           "reasoning": 12548,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 2.845933600000001,
+          "cost": 2.3235283200000003,
           "unpriced": 0,
           "total": 2731721
         },
@@ -1156,7 +1156,7 @@
         "reasoning": 22771,
         "unsplit": 12268796,
         "cache_write_1h": 0,
-        "cost": 5.4167516,
+        "cost": 6.518084580000001,
         "unpriced": 12268796,
         "total": 16850955
       },
@@ -1171,7 +1171,7 @@
           "reasoning": 22771,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 5.4167516,
+          "cost": 6.518084580000001,
           "unpriced": 0,
           "total": 4582159
         },
@@ -1202,7 +1202,7 @@
         "reasoning": 38867,
         "unsplit": 13870344,
         "cache_write_1h": 0,
-        "cost": 8.173991200000001,
+        "cost": 7.81316584,
         "unpriced": 13870344,
         "total": 20946345
       },
@@ -1217,7 +1217,7 @@
           "reasoning": 38867,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 8.173991200000001,
+          "cost": 7.81316584,
           "unpriced": 0,
           "total": 7076001
         },
@@ -1281,7 +1281,7 @@
         "reasoning": 22953,
         "unsplit": 0,
         "cache_write_1h": 169601,
-        "cost": 11.3905709,
+        "cost": 11.767323880000001,
         "unpriced": 1444028,
         "total": 13213345
       },
@@ -1309,7 +1309,7 @@
           "reasoning": 22953,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 5.043906,
+          "cost": 5.420658980000002,
           "unpriced": 0,
           "total": 4628066
         }
@@ -1393,7 +1393,7 @@
         "reasoning": 17382,
         "unsplit": 0,
         "cache_write_1h": 57491,
-        "cost": 5.4336159,
+        "cost": 6.159991059999999,
         "unpriced": 509347,
         "total": 5780270
       },
@@ -1408,7 +1408,7 @@
           "reasoning": 17382,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 3.3230752000000003,
+          "cost": 4.04945036,
           "unpriced": 0,
           "total": 2792623
         },
@@ -1472,7 +1472,7 @@
         "reasoning": 39845,
         "unsplit": 0,
         "cache_write_1h": 151990,
-        "cost": 15.792328399999999,
+        "cost": 16.774795499999996,
         "unpriced": 1530745,
         "total": 18347986
       },
@@ -1500,7 +1500,7 @@
           "reasoning": 39845,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 8.730102799999997,
+          "cost": 9.712569899999997,
           "unpriced": 0,
           "total": 7613665
         }
@@ -1518,7 +1518,7 @@
         "reasoning": 30705,
         "unsplit": 0,
         "cache_write_1h": 176161,
-        "cost": 13.594484599999996,
+        "cost": 14.233889659999999,
         "unpriced": 2096246,
         "total": 17609403
       },
@@ -1533,7 +1533,7 @@
           "reasoning": 30705,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 6.184213999999999,
+          "cost": 6.823619060000001,
           "unpriced": 0,
           "total": 5413503
         },
@@ -1564,7 +1564,7 @@
         "reasoning": 49275,
         "unsplit": 0,
         "cache_write_1h": 388639,
-        "cost": 24.9488158,
+        "cost": 25.210887160000002,
         "unpriced": 3149022,
         "total": 30098058
       },
@@ -1592,7 +1592,7 @@
           "reasoning": 49275,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 10.717719200000001,
+          "cost": 10.979790560000007,
           "unpriced": 0,
           "total": 9766500
         }
@@ -1610,7 +1610,7 @@
         "reasoning": 36544,
         "unsplit": 0,
         "cache_write_1h": 215555,
-        "cost": 15.633530899999998,
+        "cost": 17.540329919999998,
         "unpriced": 1953545,
         "total": 17215040
       },
@@ -1638,7 +1638,7 @@
           "reasoning": 36544,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 8.891372399999998,
+          "cost": 10.798171419999997,
           "unpriced": 0,
           "total": 7427179
         }
@@ -1689,7 +1689,7 @@
         "reasoning": 14671,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 3.0783631999999996,
+        "cost": 3.3684383600000003,
         "unpriced": 0,
         "total": 2398755
       },
@@ -1704,7 +1704,7 @@
           "reasoning": 14671,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 3.0783631999999996,
+          "cost": 3.3684383600000003,
           "unpriced": 0,
           "total": 2398755
         }
@@ -1722,7 +1722,7 @@
         "reasoning": 46328,
         "unsplit": 0,
         "cache_write_1h": 289255,
-        "cost": 20.4330959,
+        "cost": 21.644835199999996,
         "unpriced": 2171864,
         "total": 23483373
       },
@@ -1737,7 +1737,7 @@
           "reasoning": 46328,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 10.287957200000003,
+          "cost": 11.499696499999997,
           "unpriced": 0,
           "total": 8593452
         },
@@ -1781,7 +1781,7 @@
         "reasoning": 55942,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 11.297736400000002,
+        "cost": 12.695152420000001,
         "unpriced": 0,
         "total": 10050879
       },
@@ -1796,7 +1796,7 @@
           "reasoning": 55942,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 11.297736400000002,
+          "cost": 12.695152420000001,
           "unpriced": 0,
           "total": 10050879
         }
@@ -1814,7 +1814,7 @@
         "reasoning": 37055,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 6.865389600000003,
+        "cost": 7.20297532,
         "unpriced": 0,
         "total": 5905303
       },
@@ -1829,7 +1829,7 @@
           "reasoning": 37055,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 6.865389600000003,
+          "cost": 7.20297532,
           "unpriced": 0,
           "total": 5905303
         }
@@ -1847,7 +1847,7 @@
         "reasoning": 32088,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 7.1230708000000025,
+        "cost": 8.031158219999998,
         "unpriced": 0,
         "total": 6158984
       },
@@ -1862,7 +1862,7 @@
           "reasoning": 32088,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 7.1230708000000025,
+          "cost": 8.031158219999998,
           "unpriced": 0,
           "total": 6158984
         }
@@ -1880,7 +1880,7 @@
         "reasoning": 52682,
         "unsplit": 0,
         "cache_write_1h": 243783,
-        "cost": 19.11063539999999,
+        "cost": 20.247805579999998,
         "unpriced": 2219149,
         "total": 21202107
       },
@@ -1895,7 +1895,7 @@
           "reasoning": 52682,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 10.666081199999992,
+          "cost": 11.80325138,
           "unpriced": 0,
           "total": 8771240
         },
@@ -1926,7 +1926,7 @@
         "reasoning": 13191,
         "unsplit": 0,
         "cache_write_1h": 67828,
-        "cost": 6.262871499999999,
+        "cost": 6.31074214,
         "unpriced": 1035690,
         "total": 8508402
       },
@@ -1954,7 +1954,7 @@
           "reasoning": 13191,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 2.9443656,
+          "cost": 2.992236240000001,
           "unpriced": 0,
           "total": 2628081
         },
@@ -1985,7 +1985,7 @@
         "reasoning": 12632,
         "unsplit": 0,
         "cache_write_1h": 105780,
-        "cost": 5.403504699999999,
+        "cost": 5.5577065999999995,
         "unpriced": 206857,
         "total": 5895840
       },
@@ -2000,7 +2000,7 @@
           "reasoning": 12632,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 2.9874876,
+          "cost": 3.1416895,
           "unpriced": 0,
           "total": 2612179
         },
@@ -2044,7 +2044,7 @@
         "reasoning": 34617,
         "unsplit": 0,
         "cache_write_1h": 193959,
-        "cost": 13.417783699999998,
+        "cost": 14.23339088,
         "unpriced": 1106394,
         "total": 16406416
       },
@@ -2072,7 +2072,7 @@
           "reasoning": 34617,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 6.967149199999998,
+          "cost": 7.78275638,
           "unpriced": 0,
           "total": 6170880
         },
@@ -2103,7 +2103,7 @@
         "reasoning": 23482,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 5.723506400000001,
+        "cost": 6.32280528,
         "unpriced": 0,
         "total": 4591078
       },
@@ -2118,7 +2118,7 @@
           "reasoning": 23482,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 5.723506400000001,
+          "cost": 6.32280528,
           "unpriced": 0,
           "total": 4591078
         }
@@ -2136,7 +2136,7 @@
         "reasoning": 36345,
         "unsplit": 0,
         "cache_write_1h": 250220,
-        "cost": 20.984705800000008,
+        "cost": 21.115914900000003,
         "unpriced": 2025174,
         "total": 25937691
       },
@@ -2164,7 +2164,7 @@
           "reasoning": 36345,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 7.6235028000000025,
+          "cost": 7.754711899999998,
           "unpriced": 0,
           "total": 6715472
         }
@@ -2182,7 +2182,7 @@
         "reasoning": 34507,
         "unsplit": 0,
         "cache_write_1h": 156845,
-        "cost": 14.954800099999996,
+        "cost": 15.774179279999998,
         "unpriced": 1822996,
         "total": 17555143
       },
@@ -2197,7 +2197,7 @@
           "reasoning": 34507,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 7.595484399999996,
+          "cost": 8.414863579999999,
           "unpriced": 0,
           "total": 6383434
         },
@@ -2228,7 +2228,7 @@
         "reasoning": 44556,
         "unsplit": 0,
         "cache_write_1h": 294840,
-        "cost": 19.07201280000001,
+        "cost": 19.144469899999997,
         "unpriced": 3158689,
         "total": 24053997
       },
@@ -2256,7 +2256,7 @@
           "reasoning": 44556,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 10.095186000000005,
+          "cost": 10.167643099999996,
           "unpriced": 0,
           "total": 9108743
         }
@@ -2274,7 +2274,7 @@
         "reasoning": 13072,
         "unsplit": 0,
         "cache_write_1h": 103343,
-        "cost": 6.5936535,
+        "cost": 7.40779006,
         "unpriced": 675920,
         "total": 7909825
       },
@@ -2302,7 +2302,7 @@
           "reasoning": 13072,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 2.6793896,
+          "cost": 3.4935261599999996,
           "unpriced": 0,
           "total": 2310922
         },
@@ -2333,7 +2333,7 @@
         "reasoning": 14291,
         "unsplit": 0,
         "cache_write_1h": 101459,
-        "cost": 7.089818099999999,
+        "cost": 7.659861059999999,
         "unpriced": 397441,
         "total": 8638022
       },
@@ -2361,7 +2361,7 @@
           "reasoning": 14291,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 3.0837728,
+          "cost": 3.6538157600000005,
           "unpriced": 0,
           "total": 2926353
         }
@@ -2425,7 +2425,7 @@
         "reasoning": 48903,
         "unsplit": 0,
         "cache_write_1h": 248855,
-        "cost": 18.9548697,
+        "cost": 19.704786060000004,
         "unpriced": 2168698,
         "total": 21822348
       },
@@ -2453,7 +2453,7 @@
           "reasoning": 48903,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 10.440288799999996,
+          "cost": 11.190205160000001,
           "unpriced": 0,
           "total": 9022968
         },
@@ -2530,7 +2530,7 @@
         "reasoning": 43334,
         "unsplit": 0,
         "cache_write_1h": 361278,
-        "cost": 23.93765110000001,
+        "cost": 24.80256196000001,
         "unpriced": 4101540,
         "total": 30615807
       },
@@ -2558,7 +2558,7 @@
           "reasoning": 43334,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 10.002160400000001,
+          "cost": 10.867071260000001,
           "unpriced": 0,
           "total": 8696502
         }
@@ -2576,7 +2576,7 @@
         "reasoning": 36366,
         "unsplit": 0,
         "cache_write_1h": 271242,
-        "cost": 19.574308000000002,
+        "cost": 20.467710359999998,
         "unpriced": 1884806,
         "total": 23185854
       },
@@ -2604,7 +2604,7 @@
           "reasoning": 36366,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 7.8448592,
+          "cost": 8.738261559999998,
           "unpriced": 0,
           "total": 6517373
         }
@@ -2622,7 +2622,7 @@
         "reasoning": 18176,
         "unsplit": 0,
         "cache_write_1h": 70312,
-        "cost": 6.038442700000001,
+        "cost": 6.104588039999999,
         "unpriced": 967123,
         "total": 6790576
       },
@@ -2650,7 +2650,7 @@
           "reasoning": 18176,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 3.8293620000000006,
+          "cost": 3.8955073399999995,
           "unpriced": 0,
           "total": 2886401
         },
@@ -2681,7 +2681,7 @@
         "reasoning": 12668,
         "unsplit": 0,
         "cache_write_1h": 142047,
-        "cost": 7.5738490999999994,
+        "cost": 7.71356688,
         "unpriced": 1277798,
         "total": 8730060
       },
@@ -2709,7 +2709,7 @@
           "reasoning": 12668,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 2.3482243999999994,
+          "cost": 2.48794218,
           "unpriced": 0,
           "total": 1937842
         }
@@ -2727,7 +2727,7 @@
         "reasoning": 52540,
         "unsplit": 0,
         "cache_write_1h": 229888,
-        "cost": 20.83050409999999,
+        "cost": 21.603739079999997,
         "unpriced": 1163432,
         "total": 21619070
       },
@@ -2742,7 +2742,7 @@
           "reasoning": 52540,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 12.457530799999995,
+          "cost": 13.23076578,
           "unpriced": 0,
           "total": 10395946
         },
@@ -2773,7 +2773,7 @@
         "reasoning": 51761,
         "unsplit": 0,
         "cache_write_1h": 255562,
-        "cost": 20.072303499999997,
+        "cost": 20.748651560000006,
         "unpriced": 1564129,
         "total": 21710484
       },
@@ -2801,7 +2801,7 @@
           "reasoning": 51761,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 12.423544399999997,
+          "cost": 13.099892460000007,
           "unpriced": 0,
           "total": 10795330
         }
@@ -2819,7 +2819,7 @@
         "reasoning": 57186,
         "unsplit": 0,
         "cache_write_1h": 399998,
-        "cost": 25.371555600000008,
+        "cost": 26.753939600000002,
         "unpriced": 2775893,
         "total": 30601435
       },
@@ -2834,7 +2834,7 @@
           "reasoning": 57186,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 11.134476800000005,
+          "cost": 12.5168608,
           "unpriced": 0,
           "total": 9437162
         },
@@ -2865,7 +2865,7 @@
         "reasoning": 42614,
         "unsplit": 0,
         "cache_write_1h": 296516,
-        "cost": 21.023934499999996,
+        "cost": 21.673892379999998,
         "unpriced": 2454826,
         "total": 24633578
       },
@@ -2893,7 +2893,7 @@
           "reasoning": 42614,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 10.663412,
+          "cost": 11.313369880000002,
           "unpriced": 0,
           "total": 8836814
         }
@@ -2911,7 +2911,7 @@
         "reasoning": 63877,
         "unsplit": 0,
         "cache_write_1h": 383422,
-        "cost": 26.32174640000001,
+        "cost": 27.31314174,
         "unpriced": 3257446,
         "total": 29790085
       },
@@ -2926,7 +2926,7 @@
           "reasoning": 63877,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 13.590379600000004,
+          "cost": 14.581774939999992,
           "unpriced": 0,
           "total": 11507194
         },
@@ -2957,7 +2957,7 @@
         "reasoning": 19365,
         "unsplit": 0,
         "cache_write_1h": 68797,
-        "cost": 7.3964346999999995,
+        "cost": 7.94051086,
         "unpriced": 681170,
         "total": 8731331
       },
@@ -2972,7 +2972,7 @@
           "reasoning": 19365,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 4.0271728,
+          "cost": 4.57124896,
           "unpriced": 0,
           "total": 3866085
         },
@@ -3003,7 +3003,7 @@
         "reasoning": 19662,
         "unsplit": 0,
         "cache_write_1h": 144141,
-        "cost": 8.112623400000002,
+        "cost": 8.38385144,
         "unpriced": 1513949,
         "total": 10374597
       },
@@ -3031,7 +3031,7 @@
           "reasoning": 19662,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 3.4021688000000014,
+          "cost": 3.6733968400000006,
           "unpriced": 0,
           "total": 3034307
         }
@@ -3049,7 +3049,7 @@
         "reasoning": 58909,
         "unsplit": 0,
         "cache_write_1h": 290413,
-        "cost": 27.2315294,
+        "cost": 27.645687079999995,
         "unpriced": 2578657,
         "total": 30648361
       },
@@ -3077,7 +3077,7 @@
           "reasoning": 58909,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 13.589073599999999,
+          "cost": 14.003231279999994,
           "unpriced": 0,
           "total": 11286585
         }
@@ -3095,7 +3095,7 @@
         "reasoning": 60404,
         "unsplit": 0,
         "cache_write_1h": 361064,
-        "cost": 25.124042600000003,
+        "cost": 25.845398540000005,
         "unpriced": 3063281,
         "total": 30369973
       },
@@ -3110,7 +3110,7 @@
           "reasoning": 60404,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 11.933775600000002,
+          "cost": 12.655131540000006,
           "unpriced": 0,
           "total": 10538577
         },
@@ -3141,7 +3141,7 @@
         "reasoning": 63212,
         "unsplit": 0,
         "cache_write_1h": 419694,
-        "cost": 26.157543299999993,
+        "cost": 28.63981448,
         "unpriced": 2631352,
         "total": 29419172
       },
@@ -3169,7 +3169,7 @@
           "reasoning": 63212,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 12.9897612,
+          "cost": 15.472032380000002,
           "unpriced": 0,
           "total": 11116481
         }
@@ -3187,7 +3187,7 @@
         "reasoning": 97072,
         "unsplit": 0,
         "cache_write_1h": 274615,
-        "cost": 43.2348932,
+        "cost": 44.47250462,
         "unpriced": 3096803,
         "total": 35081104
       },
@@ -3228,7 +3228,7 @@
           "reasoning": 63903,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 13.5665292,
+          "cost": 14.804140619999998,
           "unpriced": 0,
           "total": 11563989
         }
@@ -3246,7 +3246,7 @@
         "reasoning": 68896,
         "unsplit": 0,
         "cache_write_1h": 327312,
-        "cost": 38.39539760000001,
+        "cost": 39.91903446000001,
         "unpriced": 2717092,
         "total": 34762030
       },
@@ -3261,7 +3261,7 @@
           "reasoning": 44568,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 10.6820644,
+          "cost": 12.20570126,
           "unpriced": 0,
           "total": 9371980
         },
@@ -3318,7 +3318,7 @@
         "reasoning": 47938,
         "unsplit": 0,
         "cache_write_1h": 169641,
-        "cost": 18.9226349,
+        "cost": 18.76757878,
         "unpriced": 1269739,
         "total": 14657275
       },
@@ -3346,7 +3346,7 @@
           "reasoning": 22152,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 4.2434183999999995,
+          "cost": 4.08836228,
           "unpriced": 0,
           "total": 3242381
         },
@@ -3390,7 +3390,7 @@
         "reasoning": 20635,
         "unsplit": 0,
         "cache_write_1h": 121275,
-        "cost": 9.501435899999997,
+        "cost": 9.89885242,
         "unpriced": 631345,
         "total": 11387006
       },
@@ -3405,7 +3405,7 @@
           "reasoning": 20635,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 4.902123199999999,
+          "cost": 5.299539720000002,
           "unpriced": 0,
           "total": 4618774
         },
@@ -3495,7 +3495,7 @@
         "reasoning": 85481,
         "unsplit": 0,
         "cache_write_1h": 429296,
-        "cost": 45.55958639999998,
+        "cost": 45.94187179999999,
         "unpriced": 3420047,
         "total": 37132517
       },
@@ -3510,7 +3510,7 @@
           "reasoning": 41131,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 8.699595999999994,
+          "cost": 9.0818814,
           "unpriced": 0,
           "total": 7742009
         },
@@ -3554,7 +3554,7 @@
         "reasoning": 85657,
         "unsplit": 0,
         "cache_write_1h": 346898,
-        "cost": 46.703223599999994,
+        "cost": 47.764497719999994,
         "unpriced": 3841821,
         "total": 38446060
       },
@@ -3569,7 +3569,7 @@
           "reasoning": 50037,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 11.969159200000002,
+          "cost": 13.03043332,
           "unpriced": 0,
           "total": 9874248
         },
@@ -3613,7 +3613,7 @@
         "reasoning": 103755,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 34.620846799999995,
+        "cost": 34.558173520000004,
         "unpriced": 0,
         "total": 19157250
       },
@@ -3628,7 +3628,7 @@
           "reasoning": 67035,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 14.958684799999999,
+          "cost": 14.896011520000004,
           "unpriced": 0,
           "total": 12660566
         },
@@ -3659,7 +3659,7 @@
         "reasoning": 70899,
         "unsplit": 0,
         "cache_write_1h": 297491,
-        "cost": 33.7640256,
+        "cost": 34.01674204,
         "unpriced": 2180170,
         "total": 28380635
       },
@@ -3674,7 +3674,7 @@
           "reasoning": 43563,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 10.234030400000002,
+          "cost": 10.48674684,
           "unpriced": 0,
           "total": 8905099
         },
@@ -3777,7 +3777,7 @@
         "reasoning": 24666,
         "unsplit": 0,
         "cache_write_1h": 165989,
-        "cost": 13.109441699999998,
+        "cost": 13.276668639999997,
         "unpriced": 1136581,
         "total": 11891457
       },
@@ -3792,7 +3792,7 @@
           "reasoning": 16781,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 3.4108316000000007,
+          "cost": 3.57805854,
           "unpriced": 0,
           "total": 2932822
         },
@@ -3895,7 +3895,7 @@
         "reasoning": 93938,
         "unsplit": 0,
         "cache_write_1h": 250410,
-        "cost": 43.33838980000001,
+        "cost": 45.19591022000001,
         "unpriced": 1412366,
         "total": 32124122
       },
@@ -3923,7 +3923,7 @@
           "reasoning": 54195,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 11.355066800000005,
+          "cost": 13.212587220000005,
           "unpriced": 0,
           "total": 10049140
         },
@@ -3967,7 +3967,7 @@
         "reasoning": 61911,
         "unsplit": 0,
         "cache_write_1h": 296163,
-        "cost": 32.38743949999999,
+        "cost": 33.29094171999999,
         "unpriced": 2856200,
         "total": 26818550
       },
@@ -4008,7 +4008,7 @@
           "reasoning": 32272,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 8.554920400000002,
+          "cost": 9.458422620000002,
           "unpriced": 0,
           "total": 7415261
         }
@@ -4026,7 +4026,7 @@
         "reasoning": 104995,
         "unsplit": 0,
         "cache_write_1h": 266370,
-        "cost": 47.04321209999999,
+        "cost": 48.21040151999999,
         "unpriced": 2172217,
         "total": 34255386
       },
@@ -4054,7 +4054,7 @@
           "reasoning": 61941,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 14.847433999999996,
+          "cost": 16.014623419999996,
           "unpriced": 0,
           "total": 12959622
         },
@@ -4098,7 +4098,7 @@
         "reasoning": 103905,
         "unsplit": 0,
         "cache_write_1h": 342772,
-        "cost": 49.506315400000005,
+        "cost": 50.27173006,
         "unpriced": 3348885,
         "total": 41497954
       },
@@ -4139,7 +4139,7 @@
           "reasoning": 64775,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 13.554006,
+          "cost": 14.319420659999997,
           "unpriced": 0,
           "total": 11905125
         },
@@ -4216,7 +4216,7 @@
         "reasoning": 24897,
         "unsplit": 0,
         "cache_write_1h": 103493,
-        "cost": 14.158563599999999,
+        "cost": 14.594964419999998,
         "unpriced": 438586,
         "total": 10887505
       },
@@ -4257,7 +4257,7 @@
           "reasoning": 12867,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 3.3878804,
+          "cost": 3.8242812199999996,
           "unpriced": 0,
           "total": 3239655
         }
@@ -4275,7 +4275,7 @@
         "reasoning": 69584,
         "unsplit": 0,
         "cache_write_1h": 354095,
-        "cost": 39.625423900000015,
+        "cost": 39.701092200000005,
         "unpriced": 2792779,
         "total": 31194858
       },
@@ -4290,7 +4290,7 @@
           "reasoning": 35389,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 7.975083600000001,
+          "cost": 8.050751900000002,
           "unpriced": 0,
           "total": 6628739
         },
@@ -4334,7 +4334,7 @@
         "reasoning": 103726,
         "unsplit": 0,
         "cache_write_1h": 401545,
-        "cost": 50.316843899999995,
+        "cost": 51.957945859999995,
         "unpriced": 3256476,
         "total": 41576372
       },
@@ -4349,7 +4349,7 @@
           "reasoning": 67754,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 15.154207999999997,
+          "cost": 16.795309960000004,
           "unpriced": 0,
           "total": 13141994
         },
@@ -4406,7 +4406,7 @@
         "reasoning": 61796,
         "unsplit": 0,
         "cache_write_1h": 346567,
-        "cost": 33.7657978,
+        "cost": 34.439589780000006,
         "unpriced": 2784179,
         "total": 29146351
       },
@@ -4447,7 +4447,7 @@
           "reasoning": 36137,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 8.452066799999999,
+          "cost": 9.12585878,
           "unpriced": 0,
           "total": 7589582
         }
@@ -4465,7 +4465,7 @@
         "reasoning": 97868,
         "unsplit": 0,
         "cache_write_1h": 243810,
-        "cost": 48.67569550000001,
+        "cost": 49.78790604000001,
         "unpriced": 2090975,
         "total": 33135623
       },
@@ -4480,7 +4480,7 @@
           "reasoning": 46370,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 10.973319599999996,
+          "cost": 12.085530139999998,
           "unpriced": 0,
           "total": 8759855
         },
@@ -4524,7 +4524,7 @@
         "reasoning": 104762,
         "unsplit": 0,
         "cache_write_1h": 297887,
-        "cost": 41.679910099999994,
+        "cost": 43.07460772,
         "unpriced": 1716752,
         "total": 31790433
       },
@@ -4539,7 +4539,7 @@
           "reasoning": 75569,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 16.805065999999997,
+          "cost": 18.199763620000006,
           "unpriced": 0,
           "total": 13985045
         },
@@ -4583,7 +4583,7 @@
         "reasoning": 21690,
         "unsplit": 0,
         "cache_write_1h": 100791,
-        "cost": 13.321902099999999,
+        "cost": 13.554347579999998,
         "unpriced": 1076506,
         "total": 10384634
       },
@@ -4598,7 +4598,7 @@
           "reasoning": 11259,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 2.6615607999999997,
+          "cost": 2.8940062799999997,
           "unpriced": 0,
           "total": 2328572
         },
@@ -4642,7 +4642,7 @@
         "reasoning": 30143,
         "unsplit": 0,
         "cache_write_1h": 63131,
-        "cost": 13.526175399999998,
+        "cost": 13.74490004,
         "unpriced": 475942,
         "total": 11396867
       },
@@ -4657,7 +4657,7 @@
           "reasoning": 24090,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 5.678791199999998,
+          "cost": 5.897515840000001,
           "unpriced": 0,
           "total": 5074834
         },
@@ -4701,7 +4701,7 @@
         "reasoning": 106260,
         "unsplit": 0,
         "cache_write_1h": 455771,
-        "cost": 51.01538169999999,
+        "cost": 52.11073755999999,
         "unpriced": 3818713,
         "total": 43952629
       },
@@ -4729,7 +4729,7 @@
           "reasoning": 72891,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 14.977873200000001,
+          "cost": 16.07322906,
           "unpriced": 0,
           "total": 12471336
         },
@@ -4773,7 +4773,7 @@
         "reasoning": 114107,
         "unsplit": 0,
         "cache_write_1h": 297999,
-        "cost": 48.62716119999999,
+        "cost": 50.44575026,
         "unpriced": 1773391,
         "total": 34393592
       },
@@ -4801,7 +4801,7 @@
           "reasoning": 72324,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 15.796954000000003,
+          "cost": 17.615543060000007,
           "unpriced": 0,
           "total": 12837361
         },
@@ -4832,7 +4832,7 @@
         "reasoning": 77135,
         "unsplit": 0,
         "cache_write_1h": 435661,
-        "cost": 43.9936471,
+        "cost": 45.4279774,
         "unpriced": 3649518,
         "total": 37802027
       },
@@ -4873,7 +4873,7 @@
           "reasoning": 40955,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 9.768458,
+          "cost": 11.202788300000005,
           "unpriced": 0,
           "total": 8098587
         },
@@ -4904,7 +4904,7 @@
         "reasoning": 50800,
         "unsplit": 0,
         "cache_write_1h": 185614,
-        "cost": 22.8058298,
+        "cost": 23.39351364,
         "unpriced": 971353,
         "total": 17897166
       },
@@ -4932,7 +4932,7 @@
           "reasoning": 33882,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 6.939003200000001,
+          "cost": 7.526687039999998,
           "unpriced": 0,
           "total": 5865079
         },
@@ -4982,7 +4982,7 @@
         "reasoning": 27840,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 5.5537443999999985,
+        "cost": 7.452490499999998,
         "unpriced": 0,
         "total": 4582601
       },
@@ -5017,7 +5017,7 @@
         "total": 2366614
       },
       {
-        "name": "gpt-5.6-sol-mini",
+        "name": "gpt-5.6-luna",
         "extra": "openai",
         "calls": 15,
         "input": 107993,
@@ -5027,7 +5027,7 @@
         "reasoning": 6042,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 1.3852588000000001,
+        "cost": 0.07419653999999999,
         "unpriced": 0,
         "total": 1282478
       },

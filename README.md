@@ -272,20 +272,21 @@ that distinguishes them (for example `work/api` and `personal/api`).
 
 ### Cost
 
-The `cost` metric (`v`) and the breakdown's cost column estimate what the tokens
-would cost at standard token rates — a list-price figure, not an invoice. Requests
-that Anthropic's API answered use Anthropic's published per-model input, output
-and cache rates; cache writes distinguish the 5-minute and 1-hour TTL. Requests
-an explicitly recognized local route answered cost nothing. Claude records
-without a known route remain unpriced unless a price override is configured.
-OpenAI-routed Codex and OpenCode records
-use the [published OpenAI token rates](https://developers.openai.com/api/docs/pricing),
-including cache writes and the higher full-request tier above 272K prompt tokens;
-models without a final published rate show as `—`.
+The `cost` metric (`v`) and the breakdown's cost column estimate usage at
+standard token rates. Anthropic-routed requests use the published per-model
+input, output and cache rates, with separate prices for 5-minute and 1-hour
+cache writes. Recognized local routes have zero token cost. Claude records
+without a known route require a price override. [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+
+OpenAI-routed Codex and OpenCode records use the published standard rates,
+including default 30-minute cache writes and the higher full-request tier above
+272K prompt tokens where offered. Models without a bundled or configured rate
+show as `—`. [OpenAI pricing](https://developers.openai.com/api/docs/pricing.md)
+
 The cost timeline uses dollar-scaled bars and a `Cost per …` title; token views
-retain token-scaled axes. Current built-ins cover the provider model IDs used by
-Claude Code and Codex/OpenCode, including GPT-6.1 Terra and per-request
-long-prompt tiers where the provider publishes them.
+retain token-scaled axes. Built-in rates include Claude Fable and Mythos 5.2,
+GPT-6.2 Sol and Astra, and GPT-6.3 Astra. Rates apply to archived requests at
+display time.
 Model recognition itself is not allow-list based: the parsers retain every
 model ID reported by the tools. An unfamiliar model stays visible, but its cost
 is marked unpriced until a built-in or `[prices]` entry supplies a rate.

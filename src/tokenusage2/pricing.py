@@ -106,11 +106,14 @@ def openai(
     )
 
 
-#: Anthropic list prices per model glob, USD per 1M tokens (as of 2026-10-09).
+#: Anthropic list prices per model glob, USD per 1M tokens.
+#: Source: https://platform.claude.com/docs/en/about-claude/pricing
 #: The first matching glob wins, so more specific names come first.
 ANTHROPIC_PRICES: tuple[tuple[str, Rates], ...] = (
+    ("claude-fable-5-2*", anthropic(8, 40, cache_read=0.2)),
     ("claude-fable-5-1*", anthropic(10, 50, cache_read=0.25)),
     ("claude-fable-5*", anthropic(10, 50)),
+    ("claude-mythos-5-2*", anthropic(8, 40, cache_read=0.2)),
     ("claude-mythos-5-1*", anthropic(10, 50, cache_read=0.25)),
     ("claude-mythos-5*", anthropic(10, 50)),
     ("claude-opus-5-5*", anthropic(4, 20, cache_read=0.2)),
@@ -134,17 +137,22 @@ ANTHROPIC_PRICES: tuple[tuple[str, Rates], ...] = (
     ("claude-haiku-4-5*", anthropic(1, 5)),
 )
 
-#: OpenAI standard rates per model glob, USD per 1M tokens (as of 2026-11-06).
-#: Source: https://developers.openai.com/api/docs/pricing
-#: More specific names precede their families. Models without a final price,
-#: such as GPT-5.3-Codex-Spark, are deliberately absent and blocked below.
+#: OpenAI standard rates per model glob, USD per 1M tokens.
+#: Source: https://developers.openai.com/api/docs/pricing.md (Standard pricing data).
+#: Cache writes use the default 30-minute rate.
+#: More specific names precede their families. Explicit exclusions below
+#: prevent an unsupported variant from picking up its family's rate.
 OPENAI_PRICES: tuple[tuple[str, Rates], ...] = (
+    ("gpt-6.3-astra", openai(8, 0.4, 40, cache_write=10, long_context=True)),
+    ("gpt-6.2-astra", openai(8, 0.4, 40, cache_write=10, long_context=True)),
+    ("gpt-6.2-sol", openai(2, 0.1, 10, cache_write=2.5, long_context=True)),
     ("gpt-6-astra*", openai(10, 1, 50, cache_write=12.5, long_context=True)),
     ("gpt-6.1-sol*", openai(2, 0.1, 10, cache_write=2.5, long_context=True)),
     ("gpt-6.1-terra*", openai(1, 0.05, 5, cache_write=1.25, long_context=True)),
     ("gpt-6-sol*", openai(2, 0.2, 10, cache_write=2.5, long_context=True)),
     ("gpt-6-luna*", openai(0.1, 0.01, 0.5, cache_write=0.125, long_context=True)),
-    ("gpt-5.6-sol*", openai(4, 0.4, 20, cache_write=5, long_context=True)),
+    ("gpt-5.6-sol", openai(5, 0.5, 30, cache_write=6.25, long_context=True)),
+    ("gpt-5.6", openai(5, 0.5, 30, cache_write=6.25, long_context=True)),
     ("gpt-5.6-cyber*", openai(12.5, 1.25, 75, cache_write=15.625)),
     ("gpt-5.6-terra*", openai(2, 0.2, 12, cache_write=2.5, long_context=True)),
     ("gpt-5.6-luna*", openai(0.2, 0.02, 1.2, cache_write=0.25, long_context=True)),

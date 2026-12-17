@@ -81,7 +81,7 @@ PROFILES = (
         ),
     ),
     Profile(
-        ACCOUNTS[1], 130, 90, (("gpt-5.6-sol", "openai", 0.8), ("gpt-5.6-sol-mini", "openai", 0.2))
+        ACCOUNTS[1], 130, 90, (("gpt-5.6-sol", "openai", 0.8), ("gpt-5.6-luna", "openai", 0.2))
     ),
     Profile(ACCOUNTS[2], 90, 28, (("gpt-6-astra", "openai", 1.0),)),
     Profile(ACCOUNTS[3], 8, 60, (("qwen3.6:35b-a3b", "ollama-local", 1.0),), 0.3),

@@ -34,7 +34,7 @@
 ╭─ Thu 10 Sep 2026 · by account · cache read 94% of prompt ─────────────────────────── b: switch ─╮╭─ Live feed · newest first ─────────────────────────────────────── h: heatmap ─╮
 │ account                     calls   fresh cache r cache w  output   total    cost share         ││ time     account     model               project         cache    out   total │
 │ claude                         94   17.6k    8.3M    186k    129k    8.6M  ≥$6.33 ████░░░░  48% ││ 13:59:37 claude      claude-opus-5       tokenUsage2     39.8k   1.0k   41.0k │
-│ codex                          69    586k    5.2M    0tok    127k    5.9M   $6.94 ███░░░░░  33% ││ 13:59:35 claude      claude-sonnet-5     Cullendula       157k 283tok    157k │
+│ codex                          69    586k    5.2M    0tok    127k    5.9M   $7.53 ███░░░░░  33% ││ 13:59:35 claude      claude-sonnet-5     Cullendula       157k 283tok    157k │
 │ codex-work                     36    302k    3.1M    0tok   68.9k    3.4M   $9.53 ██░░░░░░  19% ││ 13:57:47 codex       gpt-5.6-sol         Cullendula      41.0k 715tok   56.3k │
 │                                                                                                 ││ 13:54:13 codex       gpt-5.6-sol         dotfiles        82.2k   3.1k   92.5k │
 │                                                                                                 ││ 13:53:09 claude      claude-opus-5       dotfiles        48.7k   2.2k   50.9k │
@@ -51,6 +51,6 @@
 │                                                                                                 ││ 13:24:43 claude      north-mini-code-1.… abtop           43.9k   1.9k   45.9k │
 │                                                                                                 ││ 13:22:33 codex       gpt-5.6-sol         grocery-list    51.5k   1.8k   54.2k │
 │                                                                                                 ││ 13:20:36 claude      claude-opus-5       AgentWhileTrue  39.7k   2.2k   42.2k │
-│ Σ 3 rows                      199    906k   16.5M    186k    325k   17.9M ≥$22.81               ││ 13:19:05 claude      claude-opus-5       abtop           15.5k 776tok   16.5k │
+│ Σ 3 rows                      199    906k   16.5M    186k    325k   17.9M ≥$23.39               ││ 13:19:05 claude      claude-opus-5       abtop           15.5k 776tok   16.5k │
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────────────────────────────────────╯
  q quit  d/w/m period  ←→ select  g group  b breakdown  v metric  a account  h heatmap  s sources  p palette  t theme  x redact        17,782 events · scan <n> ms · refresh every 2s 

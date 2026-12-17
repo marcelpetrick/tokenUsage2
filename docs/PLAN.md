@@ -470,3 +470,29 @@ Status legend: ☐ pending · ◐ in progress · ☑ verified and committed.
 Handoff: surviving mutants are the next quality lever. List them with
 `.venv/bin/mutmut results` and strengthen tests module by module before raising
 the 60% bar. Keep the rule that a passed reset time never implies free quota.
+
+## 18. Restore current hosted model pricing (December 2026)
+
+Verdict (2026-12-17): A read-only archive audit found over 15,400 OpenAI-routed
+GPT-6.2 Sol requests without a built-in rate. It also found 150 Claude Fable 5.2
+requests priced by the older Fable 5 wildcard. The published Opus, Sonnet and
+Haiku 5.5 rates already match the built-ins.
+
+| Decision | Basis |
+|----------|-------|
+| Price GPT-6.2 Sol, GPT-6.2 Astra and GPT-6.3 Astra, and refresh GPT-5.6 Sol and its official alias. | The [OpenAI Standard pricing data](https://developers.openai.com/api/docs/pricing.md) and individual model cards agree on these rates, including the 1.5× long-context output multiplier. The HTML pricing summary gives a different output multiplier. Match the documented IDs so unknown variants stay unpriced. |
+| Add specific Fable 5.2 and Mythos 5.2 entries before the family globs. | [Anthropic's standard rates](https://platform.claude.com/docs/en/about-claude/pricing) include updated input, output and cache prices for these models. |
+| Reprice at display time using recorded provider routes. | Existing history carries the model, route and token split. OpenAI writes use the published default 30-minute rate, since the archive has no OpenAI retention split. Unknown routes require an explicit override. |
+
+1. Reproduce the missing or stale rates and the Codex cost snapshot across the
+   272K threshold with focused regressions.
+2. Update the rate tables, expected cost output, documentation and patch version
+   together. Review the diff for unexpected rendering changes.
+3. Rerun the read-only archive audit and the mandatory local pipeline. Regenerate
+   the Git history chart in its own commit. Rollback is a revert of the rate
+   change and requires no archive work.
+
+Verification (2026-12-17): The read-only replay priced 15,489 GPT-6.2 Sol
+requests and all 150 Claude Fable 5.2 requests at the independently calculated
+rates, with zero unpriced tokens for those requests. Reviewed JSON and CSV
+fixture changes preserve the token counts.

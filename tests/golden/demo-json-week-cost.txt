@@ -13,7 +13,7 @@
       "reasoning": 26673,
       "unsplit": 0,
       "cache_write_1h": 115950,
-      "cost": 15.437446700000002,
+      "cost": 15.700342560000003,
       "unpriced": 767807,
       "total": 11367436
     },
@@ -26,7 +26,7 @@
       "reasoning": 324175,
       "unsplit": 0,
       "cache_write_1h": 1305381,
-      "cost": 159.07363669999995,
+      "cost": 163.68480777999997,
       "unpriced": 10009429,
       "total": 127515684
     },
@@ -39,7 +39,7 @@
       "reasoning": 744160,
       "unsplit": 0,
       "cache_write_1h": 2759112,
-      "cost": 360.35996149999994,
+      "cost": 370.24410479999995,
       "unpriced": 21410259,
       "total": 284945964
     },
@@ -52,7 +52,7 @@
       "reasoning": 3645132,
       "unsplit": 342368532,
       "cache_write_1h": 15632942,
-      "cost": 1632.9501183000002,
+      "cost": 1685.8627377,
       "unpriced": 471941000,
       "total": 1878566772
     }
@@ -181,7 +181,7 @@
         "reasoning": 12697,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 2.7703260000000007,
+        "cost": 3.0332218600000003,
         "unpriced": 0,
         "total": 2263747
       },
@@ -194,7 +194,7 @@
         "reasoning": 198867,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 43.313611199999954,
+        "cost": 47.92478227999993,
         "unpriced": 0,
         "total": 35671031
       },
@@ -207,7 +207,7 @@
         "reasoning": 460046,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 103.03862360000018,
+        "cost": 112.92276690000023,
         "unpriced": 0,
         "total": 86550913
       },
@@ -220,7 +220,7 @@
         "reasoning": 2851770,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 628.1174048,
+        "cost": 681.0300242,
         "unpriced": 0,
         "total": 538576650
       },
@@ -400,7 +400,7 @@
         "reasoning": 18116,
         "unsplit": 68576011,
         "cache_write_1h": 0,
-        "cost": 4.613082800000001,
+        "cost": 5.05212406,
         "unpriced": 68576011,
         "total": 72716052
       },
@@ -428,7 +428,7 @@
           "reasoning": 18116,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 4.613082800000001,
+          "cost": 5.05212406,
           "unpriced": 0,
           "total": 4140041
         }
@@ -446,7 +446,7 @@
         "reasoning": 172123,
         "unsplit": 99830775,
         "cache_write_1h": 0,
-        "cost": 38.69233640000001,
+        "cost": 41.929028660000036,
         "unpriced": 99830775,
         "total": 133103661
       },
@@ -461,7 +461,7 @@
           "reasoning": 172123,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 38.69233640000001,
+          "cost": 41.929028660000036,
           "unpriced": 0,
           "total": 33272886
         },
@@ -492,7 +492,7 @@
         "reasoning": 197463,
         "unsplit": 136270227,
         "cache_write_1h": 0,
-        "cost": 43.256768,
+        "cost": 46.03821887999995,
         "unpriced": 136270227,
         "total": 173272609
       },
@@ -507,7 +507,7 @@
           "reasoning": 197463,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 43.256768,
+          "cost": 46.03821887999995,
           "unpriced": 0,
           "total": 37002382
         },
@@ -538,7 +538,7 @@
         "reasoning": 101973,
         "unsplit": 37691519,
         "cache_write_1h": 504754,
-        "cost": 41.63106990000001,
+        "cost": 43.47470566000001,
         "unpriced": 41614520,
         "total": 85453313
       },
@@ -553,7 +553,7 @@
           "reasoning": 101973,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 21.957724000000006,
+          "cost": 23.80135976000001,
           "unpriced": 0,
           "total": 19078849
         },
@@ -584,7 +584,7 @@
         "reasoning": 171040,
         "unsplit": 0,
         "cache_write_1h": 1184215,
-        "cost": 81.52221320000004,
+        "cost": 85.60303089999996,
         "unpriced": 10027919,
         "total": 97788402
       },
@@ -612,7 +612,7 @@
           "reasoning": 171040,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 37.60177160000004,
+          "cost": 41.68258929999996,
           "unpriced": 0,
           "total": 32619602
         }
@@ -630,7 +630,7 @@
         "reasoning": 249918,
         "unsplit": 0,
         "cache_write_1h": 706646,
-        "cost": 76.49630429999996,
+        "cost": 81.69037547999997,
         "unpriced": 5633560,
         "total": 81204888
       },
@@ -645,7 +645,7 @@
           "reasoning": 249918,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 52.172088399999964,
+          "cost": 57.36615957999997,
           "unpriced": 0,
           "total": 44720118
         },
@@ -689,7 +689,7 @@
         "reasoning": 200870,
         "unsplit": 0,
         "cache_write_1h": 1100666,
-        "cost": 87.8362804,
+        "cost": 91.65841136,
         "unpriced": 9186614,
         "total": 105092172
       },
@@ -717,7 +717,7 @@
           "reasoning": 200870,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 43.76799120000002,
+          "cost": 47.59012216000002,
           "unpriced": 0,
           "total": 38206882
         },
@@ -748,7 +748,7 @@
         "reasoning": 159447,
         "unsplit": 0,
         "cache_write_1h": 1675121,
-        "cost": 98.26255750000004,
+        "cost": 100.97665020000002,
         "unpriced": 16001307,
         "total": 124308661
       },
@@ -789,7 +789,7 @@
           "reasoning": 159447,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 34.46489480000002,
+          "cost": 37.1789875,
           "unpriced": 0,
           "total": 29061086
         }
@@ -807,7 +807,7 @@
         "reasoning": 307005,
         "unsplit": 0,
         "cache_write_1h": 1778324,
-        "cost": 129.12910219999998,
+        "cost": 134.41772665999997,
         "unpriced": 13410845,
         "total": 147460580
       },
@@ -822,7 +822,7 @@
           "reasoning": 307005,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 67.69868519999996,
+          "cost": 72.98730965999995,
           "unpriced": 0,
           "total": 57872838
         },
@@ -853,7 +853,7 @@
         "reasoning": 417066,
         "unsplit": 0,
         "cache_write_1h": 1964014,
-        "cost": 188.56747689999997,
+        "cost": 195.18887038000003,
         "unpriced": 15988269,
         "total": 186324921
       },
@@ -881,7 +881,7 @@
           "reasoning": 333783,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 71.9067456,
+          "cost": 78.52813908000006,
           "unpriced": 0,
           "total": 61738767
         },
@@ -925,7 +925,7 @@
         "reasoning": 411071,
         "unsplit": 0,
         "cache_write_1h": 1811814,
-        "cost": 215.1840133000001,
+        "cost": 216.98484292000018,
         "unpriced": 16295839,
         "total": 172687625
       },
@@ -979,7 +979,7 @@
           "reasoning": 218547,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 49.27230199999999,
+          "cost": 51.07313162000007,
           "unpriced": 0,
           "total": 42114744
         }
@@ -997,7 +997,7 @@
         "reasoning": 425296,
         "unsplit": 0,
         "cache_write_1h": 1794181,
-        "cost": 227.77352799999994,
+        "cost": 232.90355553999996,
         "unpriced": 14902076,
         "total": 183013066
       },
@@ -1051,7 +1051,7 @@
           "reasoning": 226050,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 51.699307599999976,
+          "cost": 56.82933513999998,
           "unpriced": 0,
           "total": 45568803
         }
@@ -1069,7 +1069,7 @@
         "reasoning": 489569,
         "unsplit": 0,
         "cache_write_1h": 1807826,
-        "cost": 240.91174869999986,
+        "cost": 246.26038921999992,
         "unpriced": 14193609,
         "total": 188625138
       },
@@ -1084,7 +1084,7 @@
           "reasoning": 296568,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 67.70009599999997,
+          "cost": 73.04873652,
           "unpriced": 0,
           "total": 57508621
         },
@@ -1141,7 +1141,7 @@
         "reasoning": 324175,
         "unsplit": 0,
         "cache_write_1h": 1305381,
-        "cost": 159.07363669999995,
+        "cost": 163.68480777999997,
         "unpriced": 10009429,
         "total": 127515684
       },
@@ -1169,7 +1169,7 @@
           "reasoning": 198867,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 43.313611199999954,
+          "cost": 47.92478227999993,
           "unpriced": 0,
           "total": 35671031
         },
@@ -1222,6 +1222,21 @@
         "total": 22415683
       },
       {
+        "name": "gpt-5.6-sol",
+        "extra": "openai",
+        "calls": 363,
+        "input": 3088106,
+        "cache_read": 25618419,
+        "cache_write": 0,
+        "output": 641694,
+        "reasoning": 165300,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 47.500559499999945,
+        "unpriced": 0,
+        "total": 29348219
+      },
+      {
         "name": "claude-opus-5",
         "extra": "anthropic",
         "calls": 460,
@@ -1235,36 +1250,6 @@
         "cost": 42.024068999999976,
         "unpriced": 0,
         "total": 39765867
-      },
-      {
-        "name": "gpt-5.6-sol",
-        "extra": "openai",
-        "calls": 363,
-        "input": 3088106,
-        "cache_read": 25618419,
-        "cache_write": 0,
-        "output": 641694,
-        "reasoning": 165300,
-        "unsplit": 0,
-        "cache_write_1h": 0,
-        "cost": 35.43367159999998,
-        "unpriced": 0,
-        "total": 29348219
-      },
-      {
-        "name": "gpt-5.6-sol-mini",
-        "extra": "openai",
-        "calls": 82,
-        "input": 663524,
-        "cache_read": 5508159,
-        "cache_write": 0,
-        "output": 151129,
-        "reasoning": 33567,
-        "unsplit": 0,
-        "cache_write_1h": 0,
-        "cost": 7.879939600000001,
-        "unpriced": 0,
-        "total": 6322812
       },
       {
         "name": "claude-sonnet-5",
@@ -1295,6 +1280,21 @@
         "cost": 0.45771570000000006,
         "unpriced": 0,
         "total": 2177673
+      },
+      {
+        "name": "gpt-5.6-luna",
+        "extra": "openai",
+        "calls": 82,
+        "input": 663524,
+        "cache_read": 5508159,
+        "cache_write": 0,
+        "output": 151129,
+        "reasoning": 33567,
+        "unsplit": 0,
+        "cache_write_1h": 0,
+        "cost": 0.4242227799999999,
+        "unpriced": 0,
+        "total": 6322812
       },
       {
         "name": "north-mini-code-1.0:q4_K_M",

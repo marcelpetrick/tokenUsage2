@@ -43,6 +43,6 @@
 │                                                                                      ││                                                                      │
 │                                                                                      ││                                                                      │
 │                                                                                      ││                                                                      │
-│ Σ 4 rows             5    1.5k    3.1k  100tok  575tok    5.3k  ≥$0.01               ││                                                                      │
+│ Σ 4 rows             5    1.5k    3.1k  100tok  575tok    5.3k  ≥$0.02               ││                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────╯
  q quit  d/w/m period  ←→ select  g group  b breakdown  v metric  a account  h heatmap  s sources  p palette  t theme   7 events · scan <n> ms · refresh every 2s 

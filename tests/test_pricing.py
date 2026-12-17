@@ -70,8 +70,10 @@ def test_openai_prices_cache_writes_and_long_context_when_the_model_does() -> No
             ),
         ),
         ("claude-fable-5-1", anthropic(10, 50, cache_read=0.25)),
+        ("claude-fable-5-2", Rates(8, 40, 0.2, 10, 16)),
         ("claude-fable-5", anthropic(10, 50)),
         ("claude-mythos-5-1", anthropic(10, 50, cache_read=0.25)),
+        ("claude-mythos-5-2", Rates(8, 40, 0.2, 10, 16)),
         ("claude-unknown-9", None),
     ],
 )
@@ -82,12 +84,18 @@ def test_anthropic_list_prices(model: str, expected: Rates | None) -> None:
 @pytest.mark.parametrize(
     ("model", "expected"),
     [
+        ("gpt-6.3-astra", Rates(8, 40, 0.4, 10, 10, 272_000, 2, 1.5)),
+        ("gpt-6.2-astra", Rates(8, 40, 0.4, 10, 10, 272_000, 2, 1.5)),
+        ("gpt-6.2-sol", Rates(2, 10, 0.1, 2.5, 2.5, 272_000, 2, 1.5)),
+        ("gpt-6.2-sol-unknown", None),
         ("gpt-6-astra", openai(10, 1, 50, cache_write=12.5, long_context=True)),
         ("gpt-6.1-sol", openai(2, 0.1, 10, cache_write=2.5, long_context=True)),
         ("gpt-6.1-terra", openai(1, 0.05, 5, cache_write=1.25, long_context=True)),
         ("gpt-6-sol", openai(2, 0.2, 10, cache_write=2.5, long_context=True)),
         ("gpt-6-luna", openai(0.1, 0.01, 0.5, cache_write=0.125, long_context=True)),
-        ("gpt-5.6-sol", openai(4, 0.4, 20, cache_write=5, long_context=True)),
+        ("gpt-5.6-sol", Rates(5, 30, 0.5, 6.25, 6.25, 272_000, 2, 1.5)),
+        ("gpt-5.6", Rates(5, 30, 0.5, 6.25, 6.25, 272_000, 2, 1.5)),
+        ("gpt-5.6-sol-mini", None),
         ("gpt-5.6-cyber", openai(12.5, 1.25, 75, cache_write=15.625)),
         ("gpt-5.6-terra", openai(2, 0.2, 12, cache_write=2.5, long_context=True)),
         ("gpt-5.6-luna", openai(0.2, 0.02, 1.2, cache_write=0.25, long_context=True)),
@@ -124,11 +132,13 @@ def test_resolution_order() -> None:
     assert pricer.rates(Tool.OPENCODE, "qwen", "ollama-local") is FREE
     assert pricer.rates(Tool.OPENCODE, "qwen", "lmstudio") is FREE
     assert pricer.rates(Tool.OPENCODE, "big-pickle", "opencode") is None
+    assert pricer.rates(Tool.CODEX, "gpt-6.2-sol", "api.vendor.example") is None
+    assert pricer.rates(Tool.CLAUDE, "claude-fable-5-2", "") is None
     assert Pricer().rates(Tool.CODEX, "gpt-5.6-sol", "ollama-local") is FREE
     assert pricer.rates(Tool.CODEX, "gpt-5.6-sol", "ollama-local") is custom
     assert pricer.rates(Tool.CODEX, "gpt-5.3-codex-spark", "openai") is custom
     assert Pricer().rates(Tool.OPENCODE, "gpt-5.6-sol", "openai") == openai(
-        4, 0.4, 20, cache_write=5, long_context=True
+        5, 0.5, 30, cache_write=6.25, long_context=True
     )
     assert pricer.rates(Tool.OPENCODE, "gpt-5.6-sol", "openai") is custom
 

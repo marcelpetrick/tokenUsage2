@@ -13,7 +13,7 @@
       "reasoning": 5,
       "unsplit": 0,
       "cache_write_1h": 0,
-      "cost": 0.012865,
+      "cost": 0.016975,
       "unpriced": 700,
       "total": 5285
     },
@@ -26,7 +26,7 @@
       "reasoning": 5,
       "unsplit": 0,
       "cache_write_1h": 0,
-      "cost": 0.075865,
+      "cost": 0.07997499999999999,
       "unpriced": 700,
       "total": 10285
     },
@@ -39,7 +39,7 @@
       "reasoning": 5,
       "unsplit": 5000,
       "cache_write_1h": 0,
-      "cost": 0.075865,
+      "cost": 0.07997499999999999,
       "unpriced": 5700,
       "total": 15285
     },
@@ -52,7 +52,7 @@
       "reasoning": 5,
       "unsplit": 5000,
       "cache_write_1h": 0,
-      "cost": 0.075865,
+      "cost": 0.07997499999999999,
       "unpriced": 5700,
       "total": 15285
     }
@@ -307,7 +307,7 @@
         "reasoning": 0,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 0.01044,
+        "cost": 0.01455,
         "unpriced": 0,
         "total": 3300
       },
@@ -320,7 +320,7 @@
         "reasoning": 0,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 0.01044,
+        "cost": 0.01455,
         "unpriced": 0,
         "total": 3300
       },
@@ -333,7 +333,7 @@
         "reasoning": 0,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 0.01044,
+        "cost": 0.01455,
         "unpriced": 0,
         "total": 3300
       },
@@ -346,7 +346,7 @@
         "reasoning": 0,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 0.01044,
+        "cost": 0.01455,
         "unpriced": 0,
         "total": 3300
       },
@@ -645,7 +645,7 @@
         "reasoning": 5,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 0.012865,
+        "cost": 0.016975,
         "unpriced": 700,
         "total": 5285
       },
@@ -673,7 +673,7 @@
           "reasoning": 0,
           "unsplit": 0,
           "cache_write_1h": 0,
-          "cost": 0.01044,
+          "cost": 0.01455,
           "unpriced": 0,
           "total": 3300
         },
@@ -708,7 +708,7 @@
         "reasoning": 0,
         "unsplit": 0,
         "cache_write_1h": 0,
-        "cost": 0.01044,
+        "cost": 0.01455,
         "unpriced": 0,
         "total": 3300
       },
