@@ -297,6 +297,9 @@ class AccountRow:
     running: int = 0
     quotas: list[QuotaView] = field(default_factory=list)
 
+    def display_label(self, redact: bool) -> str:
+        return str(self.tool) if redact else self.label
+
     @property
     def rate(self) -> float:
         return self.rate_window.total / RATE_MINUTES
@@ -338,6 +341,15 @@ class Snapshot:
     first_ts: float | None
     last_ts: float | None
     account_filter: str | None = None
+    account_group_tools: dict[str, Tool] = field(default_factory=dict)
+
+    def display_group(self, name: str, redact: bool) -> str:
+        if redact and self.group is GroupBy.ACCOUNT:
+            return str(self.account_group_tools.get(name, "account"))
+        return name
+
+    def display_detail(self, row: BreakdownRow, redact: bool) -> str:
+        return row.extra if redact and self.detail is GroupBy.ACCOUNT else row.name
 
     @property
     def rate(self) -> float:
@@ -725,4 +737,5 @@ def build_snapshot(
         first_ts=timestamps[0] if visible_stop else None,
         last_ts=timestamps[visible_stop - 1] if visible_stop else None,
         account_filter=account_filter,
+        account_group_tools={names[account.id]: account.tool for account in accounts},
     )

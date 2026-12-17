@@ -46,7 +46,9 @@ def typical_rate(events: Sequence[Event], now: float, days: int = 7) -> float:
     return float(statistics.median(minutes.values())) if minutes else 0.0
 
 
-def evaluate(snapshot: Snapshot, settings: AlertSettings, typical: float) -> list[Alert]:
+def evaluate(
+    snapshot: Snapshot, settings: AlertSettings, typical: float, *, redact: bool = False
+) -> list[Alert]:
     alerts = []
     for row in snapshot.accounts:
         for quota in row.quotas:
@@ -56,7 +58,7 @@ def evaluate(snapshot: Snapshot, settings: AlertSettings, typical: float) -> lis
             alerts.append(
                 Alert(
                     f"quota:{row.id}:{quota.window}:{window}",
-                    f"{row.label} {quota.window} quota at {quota.used:.0f}%",
+                    f"{row.display_label(redact)} {quota.window} quota at {quota.used:.0f}%",
                 )
             )
     threshold = max(settings.burn_floor, typical * settings.burn_factor)

@@ -11,7 +11,7 @@ from tokenusage2.alerts import Alert, AlertTracker, evaluate, notify, typical_ra
 from tokenusage2.config import AlertSettings
 from tokenusage2.model import Account, Event, QuotaWindow, Tool, Usage
 
-ACCOUNT = Account("a", Tool.CODEX, Path("/a"), "codex")
+ACCOUNT = Account("a", Tool.CODEX, Path("/a"), "codex-work")
 
 
 def ev(ts: float, total: int, *, unsplit: bool = False) -> Event:
@@ -43,8 +43,12 @@ def test_quota_alerts_fire_per_window_and_skip_rolled_windows() -> None:
         QuotaWindow("a", "week", 40.0, NOW + 60, NOW, "x"),
         QuotaWindow("a", "7d", 99.0, NOW - 60, NOW - 120, "x"),
     ]
-    alerts = evaluate(snapshot_with([], quotas), AlertSettings(), 0.0)
-    assert alerts == [Alert(f"quota:a:5h:{int(NOW + 60)}", "codex 5h quota at 95%")]
+    snapshot = snapshot_with([], quotas)
+    key = f"quota:a:5h:{int(NOW + 60)}"
+    assert evaluate(snapshot, AlertSettings(), 0.0) == [Alert(key, "codex-work 5h quota at 95%")]
+    assert evaluate(snapshot, AlertSettings(), 0.0, redact=True) == [
+        Alert(key, "codex 5h quota at 95%")
+    ]
     open_window = [QuotaWindow("a", "5h", 91.0, None, NOW, "x")]
     assert evaluate(snapshot_with([], open_window), AlertSettings(), 0.0)[0].key.endswith("open")
 

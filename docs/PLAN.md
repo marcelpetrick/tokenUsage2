@@ -496,3 +496,14 @@ Verification (2026-12-17): The read-only replay priced 15,489 GPT-6.2 Sol
 requests and all 150 Claude Fable 5.2 requests at the independently calculated
 rates, with zero unpriced tokens for those requests. Reviewed JSON and CSV
 fixture changes preserve the token counts.
+
+## 19. Account-name redaction and the 0.16.0 release
+
+- Show tool names in the account table, charts, breakdown, live feed, active
+  filter, alerts and source report when redaction is enabled. Keep account
+  identities and chart colours distinct internally.
+- Mask exported account labels and IDs. Combine same-tool account timeline
+  groups when exporting so the reduced labels retain every account's totals.
+- Verify the redaction toggle, ordinary output and export totals. Run the full
+  local gate, publish 0.16.0 through GitHub Actions, and install the verified
+  public wheel locally.

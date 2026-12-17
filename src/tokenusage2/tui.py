@@ -337,7 +337,7 @@ def export_view(
     snapshot = take_snapshot(source, view, now=now, tz=tz, count=count, priced=True)
     stamp = datetime.fromtimestamp(now, tz).strftime("%Y%m%d-%H%M%S")
     try:
-        timeline, breakdown = export(snapshot, directory, stamp)
+        timeline, breakdown = export(snapshot, directory, stamp, redact=view.redact)
     except OSError as error:
         return f"export failed: {error.strerror}"
     return f"exported {timeline.name} and {breakdown.name} to {directory}"
@@ -419,6 +419,7 @@ def _loop(
             view.detail,
             view.cursor,
             view.account,
+            view.redact,
             count,
             tuple(sorted(source.running().items())),
             tuple(accounts),
@@ -430,7 +431,9 @@ def _loop(
             snapshot = take_snapshot(source, view, now=now, tz=tz, count=count)
             memo = key
             dirty = True
-            alerts = evaluate(snapshot, settings, typical_rate(source.events(), now))
+            alerts = evaluate(
+                snapshot, settings, typical_rate(source.events(), now), redact=view.redact
+            )
             for alert in tracker.update(alerts):
                 notify(alert, settings)
                 if settings.bell:

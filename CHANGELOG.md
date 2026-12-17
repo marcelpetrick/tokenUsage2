@@ -20,6 +20,18 @@ refuses a newer archive.
   home's frame, `--doctor` report, JSON and CSV exports. Substring checks could
   not notice a changed label, number or column; mutation testing showed it.
 
+## 0.16.0
+
+### Added
+
+- Press `x` or use `--redact` to show account names as `claude`, `codex` or
+  `opencode` while masking e-mail addresses. Dashboard rows and account filters
+  still track each account separately. Exports also mask account names.
+
+### Fixed
+
+- Includes the Codex and Anthropic standard-rate updates documented in 0.15.6.
+
 ## 0.15.6
 
 ### Fixed

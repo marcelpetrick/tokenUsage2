@@ -156,7 +156,7 @@ window or burn episode; `--json` lists them.
 | `e` | export the timeline and the breakdown as CSV (to `$XDG_DATA_HOME/tokenusage2/exports`) |
 | `p` | shuffle category colours; keep pressing to explore palettes |
 | `t` | theme: default, midnight, amber, plain |
-| `x` | redact e-mail addresses |
+| `x` | mask e-mail addresses and show account names as `claude`, `codex` or `opencode` |
 | `r` | rescan now (re-runs discovery) · `Space` pause · `+` `-` refresh interval |
 | `Shift+R` | restore factory view settings and forget saved preferences |
 | `q` | quit |
@@ -424,8 +424,11 @@ timeout_seconds = 2          # 0.1–10 per official status endpoint
   directory, session id and token counts. Prompt and response text is never
   stored. Identity discovery decodes e-mail/plan claims locally; credential
   values are never stored or shown.
-- `--redact` / `x` masks e-mail addresses on screen, in JSON and in the
-  sources/doctor report.
+- `--redact` / `x` masks e-mail addresses and uses tool names for account labels
+  on screen, in alerts and in the sources/doctor report. Each account keeps its
+  own dashboard row and remains selectable with `a`. Redacted CSV and JSON
+  timeline exports combine accounts of the same tool when grouped by account.
+  Redacted JSON uses export-local account IDs.
 
 ## Development
 

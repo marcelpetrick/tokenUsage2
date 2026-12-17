@@ -187,10 +187,21 @@ def test_colour_themes_emit_styles(demo: DemoSource) -> None:
     assert "48;5;234" in "".join(frame(demo, View(theme="midnight")))
 
 
-def test_redaction_masks_identities(demo: DemoSource) -> None:
-    text = "\n".join(frame(demo, View(theme="plain", redact=True)))
+def test_redaction_masks_identities_and_account_labels(demo: DemoSource) -> None:
+    view = View(theme="plain", detail=GroupBy.ACCOUNT)
+    original = "\n".join(frame(demo, view))
+    view.redact = True
+    text = "\n".join(frame(demo, view))
     assert "you@example.com" not in text
+    assert "codex-work" in original
+    assert "codex-work" not in text
     assert "y…@e….com" in text
+    assert "■ codex" in text
+    assert text.count("│ · codex ") + text.count("│ ● codex ") == 2
+    view.account = next(account.id for account in demo.accounts() if account.label == "codex-work")
+    filtered = frame(demo, view, width=180)
+    assert "[codex]" in filtered[0]
+    assert "codex-work" not in "\n".join(filtered)
 
 
 def test_tiny_terminals_get_a_message(demo: DemoSource) -> None:

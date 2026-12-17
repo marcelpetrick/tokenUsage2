@@ -263,6 +263,20 @@ def test_sources_overlay_honors_interactive_redaction() -> None:
     text = "\n".join(screen.frames[-1])
     assert "y…@e….com" in text
     assert "you@example.com" not in text
+    assert "codex-work" not in text
+
+
+def test_redacted_csv_export_masks_account_groups_and_breakdown(tmp_path: Path) -> None:
+    source = DemoSource(BERLIN, clock=lambda: NOW, days=5)
+    view = View(detail=GroupBy.ACCOUNT, redact=True)
+    assert export_view(source, view, BERLIN, now=NOW, count=3, directory=tmp_path).startswith(
+        "exported "
+    )
+    timeline = next(tmp_path.glob("timeline-*.csv")).read_text()
+    breakdown = next(tmp_path.glob("breakdown-*.csv")).read_text()
+    assert ",account,codex," in timeline
+    assert ",account,codex,codex," in breakdown
+    assert "codex-work" not in timeline + breakdown
 
 
 def test_manual_rediscovery_redraws_changed_account_metadata() -> None:

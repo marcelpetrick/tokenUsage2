@@ -31,7 +31,7 @@ from tokenusage2.aggregate import (
 from tokenusage2.alerts import evaluate, typical_rate
 from tokenusage2.config import ConfigError, load_config
 from tokenusage2.demo import DemoSource
-from tokenusage2.export import TIMELINE_FIELDS, timeline_rows, to_csv
+from tokenusage2.export import TIMELINE_FIELDS, timeline_groups, timeline_rows, to_csv
 from tokenusage2.ingest import ScanReport
 from tokenusage2.live import LiveSource, Source
 from tokenusage2.preferences import Preferences, default_preferences_path, load_preferences
@@ -102,7 +102,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--redact",
         action=argparse.BooleanOptionalAction,
         default=None,
-        help="mask e-mail addresses",
+        help="mask account names and e-mail addresses",
     )
     provider_status = parser.add_mutually_exclusive_group()
     provider_status.add_argument(
@@ -213,8 +213,8 @@ def snapshot_json(
         ],
         "accounts": [
             {
-                "id": row.id,
-                "label": row.label,
+                "id": f"{row.tool}:{index}" if redact else row.id,
+                "label": row.display_label(redact),
                 "tool": str(row.tool),
                 "identity": mask(row.identity) if redact else row.identity,
                 "plan": row.plan,
@@ -229,12 +229,12 @@ def snapshot_json(
                         "rolled": q.rolled,
                         "resets_at": _iso(q.resets_at, tz),
                         "observed_at": _iso(q.observed_at, tz),
-                        "source": q.source,
+                        "source": "local file" if redact and "/" in q.source else q.source,
                     }
                     for q in row.quotas
                 ],
             }
-            for row in snapshot.accounts
+            for index, row in enumerate(snapshot.accounts, start=1)
         ],
         "buckets": [
             {
@@ -242,7 +242,10 @@ def snapshot_json(
                 "label": bucket.long,
                 "total": _tally(bucket.total),
                 "cache_share": round(bucket.total.cache_share, 4),
-                "groups": {name: _tally(tally) for name, tally in bucket.groups.items()},
+                "groups": {
+                    name: _tally(tally)
+                    for name, tally in timeline_groups(snapshot, bucket, redact).items()
+                },
             }
             for bucket in snapshot.buckets
         ],
@@ -250,7 +253,11 @@ def snapshot_json(
             "bucket": snapshot.selected_bucket.long if snapshot.selected_bucket else None,
             "by": str(snapshot.detail),
             "rows": [
-                {"name": row.name, "extra": row.extra, **_tally(row.tally)}
+                {
+                    "name": snapshot.display_detail(row, redact),
+                    "extra": row.extra,
+                    **_tally(row.tally),
+                }
                 for row in snapshot.breakdown
             ],
         },
@@ -393,10 +400,16 @@ def _run(
         if args.account is None:
             view.account = None  # a removed account must not prevent restart
         else:
-            labels = ", ".join(a.label for a in source.accounts()) or "none"
-            print(
-                f"tokenusage2: unknown account {args.account!r} (known: {labels})", file=sys.stderr
+            labels = (
+                ", ".join(
+                    dict.fromkeys(
+                        str(a.tool) if view.redact else a.label for a in source.accounts()
+                    )
+                )
+                or "none"
             )
+            requested = "" if view.redact else f" {args.account!r}"
+            print(f"tokenusage2: unknown account{requested} (known: {labels})", file=sys.stderr)
             return 2
 
     if args.doctor:
@@ -426,9 +439,14 @@ def _run(
             count=count,
             priced=True if args.json or args.csv else None,
         )
-        alerts = evaluate(snapshot, source.alert_settings(), typical_rate(source.events(), now))
+        alerts = evaluate(
+            snapshot,
+            source.alert_settings(),
+            typical_rate(source.events(), now),
+            redact=view.redact,
+        )
         if args.csv:
-            print(to_csv(timeline_rows(snapshot), TIMELINE_FIELDS), end="")
+            print(to_csv(timeline_rows(snapshot, redact=view.redact), TIMELINE_FIELDS), end="")
             return 0
         if args.json:
             data = snapshot_json(snapshot, tz, view.redact, source.provider_statuses())

@@ -256,7 +256,8 @@ class DemoSource:
         return [
             "demo mode — synthetic data, no files are read",
             *(
-                f"  {a.tool:<8} {a.label:<12} {mask(a.identity) if redact else a.identity or '—'}"
+                f"  {a.tool:<8} {str(a.tool) if redact else a.label:<12} "
+                f"{mask(a.identity) if redact else a.identity or '—'}"
                 for a in ACCOUNTS
             ),
         ]

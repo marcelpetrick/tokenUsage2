@@ -167,7 +167,7 @@ HELP_LINES = (
     "s          sources: discovered homes, files, quota snapshots, reconciliation",
     "e          export the timeline and the breakdown as CSV files",
     "t          theme (default, midnight, amber, plain)",
-    "x          redact e-mail addresses",
+    "x          redact account names and e-mail addresses",
     "r          rescan now (also re-runs discovery)",
     "Shift+R    restore factory view settings and forget saved preferences",
     "p          shuffle category colours (saved across launches)",
@@ -561,7 +561,7 @@ def account_cells(row: AccountRow, snapshot: Snapshot, view: View) -> list[Cell]
     idle = duration(snapshot.now - row.last_ts) if row.last_ts else "—"
     return [
         ("●", style) if row.running else ("·", "dim"),
-        (clean(row.label), "dim" if row.archived else style),
+        (clean(row.display_label(view.redact)), "dim" if row.archived else style),
         (clean(identity), "text"),
         (clean(row.plan or "—"), "dim"),
         (tally_amount(row.today, metric), "text"),
@@ -716,7 +716,10 @@ def draw_timeline(canvas: Canvas, rect: Rect, snapshot: Snapshot, view: View) ->
             canvas.put(plot_x + index * slot, cache_y, glyph * bar_w, "cache")
     legend_y = label_y + (2 if trend else 1)
     x = inner_x + 1
-    entries = [("■", view.series(name), clean(name)) for name in snapshot.groups]
+    entries = [
+        ("■", view.series(name), clean(snapshot.display_group(name, view.redact)))
+        for name in snapshot.groups
+    ]
     if snapshot.has_hatched:
         entries.append(("▒", "dim", "retained daily total (split unknown)"))
     elif snapshot.has_retained:
@@ -774,7 +777,8 @@ def draw_breakdown(canvas: Canvas, rect: Rect, snapshot: Snapshot, view: View) -
         tally = row.tally
         share = tally.value(snapshot.metric) / whole
         filled = round(share * 8)
-        cells: list[Cell] = [(clean(row.name), view.series(row.name) if colored else "text")]
+        name = snapshot.display_detail(row, view.redact)
+        cells: list[Cell] = [(clean(name), view.series(row.name) if colored else "text")]
         if extra:
             cells.append((clean(row.extra), "dim"))
         cells += [
@@ -829,6 +833,7 @@ def draw_feed(
     snapshot: Snapshot,
     tz: tzinfo,
     names: Mapping[str, tuple[str, Tool]],
+    redact: bool,
 ) -> None:
     canvas.box(rect, "Live feed · newest first", "h: heatmap")
     fitted = fit_columns(FEED_COLUMNS, rect.w - 4)
@@ -850,7 +855,7 @@ def draw_feed(
             FEED_COLUMNS,
             [
                 (stamp, "hi" if age < 20 else "dim"),
-                (clean(label), TOOL_STYLE[tool]),
+                (clean(str(tool) if redact else label), TOOL_STYLE[tool]),
                 (clean(event.model), "text"),
                 (clean(snapshot.project_labels[event.project]), "dim"),
                 (token_text(usage.input), "text"),
@@ -990,12 +995,11 @@ def render(
         canvas.put(max(0, (width - len(message)) // 2), height // 2, message, "warn")
         return canvas.lines(theme)
     frame = layout(width, height, len(snapshot.accounts))
-    names = {row.id: (row.label, row.tool) for row in snapshot.accounts}
-    filter_label = (
-        names[snapshot.account_filter][0]
-        if snapshot.account_filter in names
-        else (snapshot.account_filter)
-    )
+    names = {row.id: (row.display_label(view.redact), row.tool) for row in snapshot.accounts}
+    filter_label = None
+    if snapshot.account_filter is not None:
+        fallback = "account" if view.redact else snapshot.account_filter
+        filter_label = names.get(snapshot.account_filter, (fallback, None))[0]
     draw_header(canvas, width, snapshot, view, mode, tz, filter_label, provider_statuses)
     draw_accounts(canvas, frame.accounts, snapshot, view, frame.account_rows)
     if frame.timeline is not None:
@@ -1006,7 +1010,7 @@ def render(
         if view.heatmap:
             draw_heatmap(canvas, frame.right, snapshot)
         else:
-            draw_feed(canvas, frame.right, snapshot, tz, names)
+            draw_feed(canvas, frame.right, snapshot, tz, names, view.redact)
     draw_footer(canvas, frame.footer, status, alert or status_problem(provider_statuses))
     if view.help:
         draw_overlay(canvas, "Keys", HELP_LINES)

@@ -56,7 +56,17 @@ def test_demo_frame(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_demo_json_is_redactable(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     code, out, _ = call(
-        ["--demo", "--json", "--redact", "--period", "week", "--tz", "UTC"],
+        [
+            "--demo",
+            "--json",
+            "--redact",
+            "--period",
+            "week",
+            "--tz",
+            "UTC",
+            "--breakdown",
+            "account",
+        ],
         {"HOME": str(tmp_path)},
         tmp_path,
         capsys,
@@ -65,6 +75,9 @@ def test_demo_json_is_redactable(tmp_path: Path, capsys: pytest.CaptureFixture[s
     assert code == 0
     assert data["period"] == "week"
     assert len(data["accounts"]) == 4
+    assert [row["label"] for row in data["accounts"]] == ["claude", "codex", "codex", "opencode"]
+    assert len({row["id"] for row in data["accounts"]}) == 4
+    assert "codex-work" not in out
     assert data["accounts"][0]["identity"] == "y…@e….com"
     assert data["totals"]["all"]["total"] > 0
     assert data["rate_tokens_per_minute"] == data["rate"]["tokens_per_minute"]["total"]
@@ -72,7 +85,25 @@ def test_demo_json_is_redactable(tmp_path: Path, capsys: pytest.CaptureFixture[s
     assert data["rate"]["window_seconds"] == 300
     assert data["rate"]["tokens"]["cache_read"] > 0
     assert data["buckets"]
-    assert data["breakdown"]["by"] == "model"
+    assert data["breakdown"]["by"] == "account"
+    assert sum(row["name"] == "codex" for row in data["breakdown"]["rows"]) == 2
+    for bucket in data["buckets"]:
+        assert (
+            sum(tally["total"] for tally in bucket["groups"].values()) == bucket["total"]["total"]
+        )
+
+
+def test_redacted_unknown_account_error_hides_account_names(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    code, _, error = call(
+        ["--demo", "--json", "--redact", "--account", "codex-private"],
+        {"HOME": str(tmp_path)},
+        tmp_path,
+        capsys,
+    )
+    assert code == 2
+    assert error == "tokenusage2: unknown account (known: claude, codex, opencode)\n"
 
 
 def test_doctor_reports_discovery_and_reconciliation(
@@ -108,6 +139,9 @@ def test_doctor_redacts_identities(
     assert code == 0
     assert "w…@c….example" in out
     assert "work@corp.example" not in out
+    assert "codex-work" not in out
+    assert "codex-client" not in out
+    assert "abtop-rate-limits.json" not in out
 
 
 def test_live_frame_uses_the_archive(

@@ -138,6 +138,15 @@ def doctor_lines(
 ) -> list[str]:
     events = ingestor.index.events()
     counts = ingestor.store.event_counts()
+    accounts = discovery.accounts
+    discovered = {account.id for account in accounts}
+    archived = [
+        account for account in ingestor.store.load_accounts() if account.id not in discovered
+    ]
+    labels = {
+        account.id: str(account.tool) if redact else account.label
+        for account in (*accounts, *archived)
+    }
     files: dict[str, int] = {}
     for state in ingestor.files():
         files[state.account] = files.get(state.account, 0) + 1
@@ -149,11 +158,11 @@ def doctor_lines(
         "",
         "ACCOUNTS",
     ]
-    for account in discovery.accounts:
+    for account in accounts:
         count, first, last = counts.get(account.id, (0, None, None))
+        location = "" if redact else f" {display_path(account.home, home)}"
         lines.append(
-            f"  {account.tool:<8} {account.label:<16} {display_path(account.home, home)}"
-            f"  [found via {account.origin}]"
+            f"  {account.tool:<8} {labels[account.id]:<16}{location}  [found via {account.origin}]"
         )
         identity = mask(account.identity) if redact else account.identity
         who = " · ".join(filter(None, (identity, account.plan))) or "identity unknown"
@@ -166,42 +175,37 @@ def doctor_lines(
         )
         for (owner, window), quota in sorted(ingestor.quotas.items()):
             if owner == account.id:
+                source = "local file" if redact and "/" in quota.source else quota.source
                 lines.append(
                     f"           quota {window}: {quota.used_percent:.0f}% · observed "
-                    f"{duration(now - quota.observed_at)} ago via {quota.source}"
+                    f"{duration(now - quota.observed_at)} ago via {source}"
                 )
         summary = reconcile(
             account, events, ingestor.store.get_meta(keys.stats_cache_scale_key(account.id))
         )
         if summary:
             lines.append(f"           {summary}")
-        labels = {known.id: known.label for known in discovery.accounts}
         for other, count in sorted(ingestor.duplicates.get(account.id, {}).items()):
-            lines.append(
-                f"           {count:,} records already counted under {labels.get(other, other)}"
-            )
+            label = labels.get(other, "account" if redact else other)
+            lines.append(f"           {count:,} records already counted under {label}")
         mirror = ingestor.mirror_of(account.id)
         if mirror is not None:
+            label = labels.get(mirror, "account" if redact else mirror)
             lines.append(
-                f"           treated as a copy of {labels.get(mirror, mirror)}: "
-                "its retained daily totals are skipped"
+                f"           treated as a copy of {label}: its retained daily totals are skipped"
             )
-    discovered = {account.id for account in discovery.accounts}
-    archived = [
-        account for account in ingestor.store.load_accounts() if account.id not in discovered
-    ]
     if archived:
         lines += ["", "ARCHIVED (no longer on disk, history kept)"]
         for account in archived:
             count = counts.get(account.id, (0, None, None))[0]
-            lines.append(f"  {account.tool:<8} {account.label:<16} {count:,} events")
+            lines.append(f"  {account.tool:<8} {labels[account.id]:<16} {count:,} events")
     lines += ["", "BACKENDS (models routed away from Anthropic)"]
     for hint in discovery.hints:
         models = ", ".join(hint.models) or "(no model pinned)"
         lines.append(f"  {hint.launcher:<18} {hint.label:<26} {models}  [{hint.source}]")
     if not discovery.hints:
         lines.append("  none found in shell rc files or running processes")
-    if discovery.notes:
+    if discovery.notes and not redact:
         lines += ["", "NOTES"] + [f"  {note}" for note in discovery.notes]
     report = ingestor.last_report
     lines += [
@@ -210,5 +214,6 @@ def doctor_lines(
         f"{report.bytes_read / 2**20:,.1f} MiB · {report.events_changed:,} events changed · "
         f"{report.errors} unparsable lines · {report.seconds * 1000:.0f} ms",
     ]
-    lines += [f"  problem: {problem}" for problem in report.problems[:10]]
+    if not redact:
+        lines += [f"  problem: {problem}" for problem in report.problems[:10]]
     return lines
