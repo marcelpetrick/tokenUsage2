@@ -20,6 +20,14 @@ refuses a newer archive.
   home's frame, `--doctor` report, JSON and CSV exports. Substring checks could
   not notice a changed label, number or column; mutation testing showed it.
 
+## 0.16.1
+
+### Fixed
+
+- Discover Claude account e-mail and plan from the profile's `.config.json`
+  and continue supporting legacy `.claude.json` profiles. Show Team and
+  Enterprise as subscription plans when a personal rate-limit tier also exists.
+
 ## 0.16.0
 
 ### Added

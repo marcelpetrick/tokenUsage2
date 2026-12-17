@@ -207,3 +207,32 @@ def test_claude_identity_skips_files_without_an_account(tmp_path: Path) -> None:
         '{"oauthAccount": {"emailAddress": "dev@example.test", "userRateLimitTier": "team_plan"}}'
     )
     assert claude_identity(claude, home) == ("dev@example.test", "team plan")
+
+
+def test_claude_profile_reads_current_config_and_distinguishes_team_from_tier(
+    tmp_path: Path,
+) -> None:
+    profile = tmp_path / ".claude-work"
+    profile.mkdir()
+    (profile / ".claude.json").write_text(
+        '{"oauthAccount": {"emailAddress": "previous@example.test", '
+        '"organizationType": "claude_pro"}}'
+    )
+    (profile / ".config.json").write_text(
+        '{"oauthAccount": {"emailAddress": "member@example.test", '
+        '"organizationType": "claude_team", "userRateLimitTier": "default_claude_max_5x"}}'
+    )
+    assert claude_identity(profile, tmp_path) == ("member@example.test", "team")
+
+
+def test_claude_current_config_does_not_inherit_a_legacy_identity(tmp_path: Path) -> None:
+    profile = tmp_path / ".claude"
+    profile.mkdir()
+    (tmp_path / ".claude.json").write_text(
+        '{"oauthAccount": {"emailAddress": "previous@example.test"}}'
+    )
+    current = profile / ".config.json"
+    current.write_text('{"oauthAccount": {"organizationType": "claude_team"}}')
+    assert claude_identity(profile, tmp_path) == (None, "team")
+    current.write_text("{}")
+    assert claude_identity(profile, tmp_path) == (None, None)

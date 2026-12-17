@@ -305,23 +305,34 @@ def _pretty_tier(value: str) -> str:
 
 
 def claude_identity(claude_home: Path, home: Path) -> tuple[str | None, str | None]:
-    candidates = [claude_home / ".claude.json"]
-    if claude_home == home / ".claude":
-        candidates.insert(0, home / ".claude.json")
+    current = claude_home / ".config.json"
+    if current.is_file():
+        # A current config without account metadata can represent a signed-out
+        # profile. Avoid picking up an older identity after a migration.
+        candidates = [current]
+    else:
+        candidates = [claude_home / ".claude.json"]
+        if claude_home == home / ".claude":
+            candidates.insert(0, home / ".claude.json")
     for candidate in candidates:
         data = _load_json(candidate)
         if not data:
             continue
         account = data.get("oauthAccount")
-        if isinstance(account, dict) and account.get("emailAddress"):
-            # A personal tier ("default_claude_max_20x") is the most specific;
-            # the organization type ("claude_pro") names the plan otherwise.
-            tier = (
-                account.get("userRateLimitTier")
-                or account.get("organizationType")
-                or account.get("billingType")
-            )
-            return str(account["emailAddress"]), _pretty_tier(str(tier)) if tier else None
+        if isinstance(account, dict):
+            email = account.get("emailAddress")
+            organization = account.get("organizationType")
+            # A Team or Enterprise seat can share a personal rate-limit tier.
+            if organization in ("claude_team", "claude_enterprise"):
+                tier = organization
+            else:
+                tier = (
+                    account.get("userRateLimitTier") or organization or account.get("billingType")
+                )
+            identity = email if isinstance(email, str) and email else None
+            plan = _pretty_tier(tier) if isinstance(tier, str) and tier else None
+            if identity or plan:
+                return identity, plan
         if data.get("primaryApiKey"):
             return "API key", None
     return None, None

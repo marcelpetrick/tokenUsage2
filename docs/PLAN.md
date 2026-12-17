@@ -507,3 +507,12 @@ fixture changes preserve the token counts.
 - Verify the redaction toggle, ordinary output and export totals. Run the full
   local gate, publish 0.16.0 through GitHub Actions, and install the verified
   public wheel locally.
+
+## 20. Claude account metadata after config migration
+
+Claude profiles can store `oauthAccount` in `.config.json`. In the observed
+profile, the older adapter missed both the e-mail and Team subscription. Its
+`max 5x` quota tier is separate from the Team plan. Prefer the current profile
+file when present and retain legacy lookup for older profiles. Verify that a
+current file with no identity cannot inherit an older login, then publish the
+0.16.1 patch through the release workflow.

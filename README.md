@@ -203,9 +203,10 @@ really lives, and its name comes from its steadiest spelling: the config file,
 rc files, default locations and the scan come before the environment and
 running processes. So neither changes with which agents happen to be running.
 
-Identities come from the tools' own files: Claude's `oauthAccount` in
-`.claude.json`, and the e-mail and plan claims of Codex's `id_token` JWT in
-`auth.json` (the token itself is never stored or shown).
+Claude account metadata comes from `oauthAccount` in the profile's
+`.config.json` or the legacy `.claude.json`. Team and Enterprise seats use
+the organization plan even when the profile carries a personal rate-limit tier
+such as `max 5x`. Codex e-mail and plan come from claims in `auth.json`.
 
 ### Backends: which service answered?
 
