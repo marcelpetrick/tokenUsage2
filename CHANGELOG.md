@@ -20,6 +20,13 @@ refuses a newer archive.
   home's frame, `--doctor` report, JSON and CSV exports. Substring checks could
   not notice a changed label, number or column; mutation testing showed it.
 
+## 0.16.2
+
+### Fixed
+
+- Label quota percentages older than an hour as `stale`. The Today token
+  total continues to track recorded requests independently.
+
 ## 0.16.1
 
 ### Fixed

@@ -516,3 +516,11 @@ profile, the older adapter missed both the e-mail and Team subscription. Its
 file when present and retain legacy lookup for older profiles. Verify that a
 current file with no identity cannot inherit an older login, then publish the
 0.16.1 patch through the release workflow.
+
+## 21. Distinguish stale quotas from today's token activity
+
+The December 18, 2026 mini-trigger replay found four archived requests for
+each of the four profiles. The Claude statusline snapshots were still from
+December 17, while the Codex rollouts included fresh quota observations.
+Mark percentages older than one hour as stale and keep their last reset
+countdown. Preserve the unknown state when a quota window has already reset.

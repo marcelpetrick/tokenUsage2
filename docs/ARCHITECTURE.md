@@ -201,7 +201,7 @@ sequenceDiagram
     A->>A: resets_at passed?
     alt window still open
         A-->>R: used %, countdown
-        R-->>R: bar, percentage (dimmed when older than 1 h)
+        R-->>R: bar and percentage, or stale label and last percentage after 1 h
     else window rolled after the last observation
         A-->>R: used unknown (None)
         R-->>R: "?% reset" until a newer observation

@@ -365,9 +365,11 @@ def test_quota_cell_states() -> None:
     fresh = quota_cell(QuotaView("5h", 40.0, NOW + 60, NOW, "x", False), NOW)
     assert sum(len(text) for text, _ in rolled) == sum(len(text) for text, _ in fresh)
     high = quota_cell(QuotaView("5h", 92.0, NOW + 3900, NOW - 7200, "x", False), NOW)
-    assert high[0][1] == "bad"
-    assert high[2][1] == "dim"
-    assert high[3][0].strip() == "1h05m"
+    assert high == [("stale     92% 1h05m", "dim")]
+    assert quota_cell(QuotaView("5h", 92.0, NOW + 3900, NOW - 3600, "x", False), NOW)[0] == (
+        "███████",
+        "bad",
+    )
     unknown_reset = quota_cell(QuotaView("5h", 50.0, None, NOW, "x", False), NOW)
     assert unknown_reset[0][1] == "ok"
 

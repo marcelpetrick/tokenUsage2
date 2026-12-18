@@ -4,7 +4,7 @@
 │ · claude          me@example.com                1.9k    1.9k    6.9k                     █    ███░░░░░  38% 1h00m ████░░░░  49% 1d00h  3h00m       —       — │
 │ · codex-work      work@corp.example                0    5.0k    5.0k                          —                   —                    1d02h       —       — │
 │ · codex-client    API key                          0       0       0                          —                   —                        —       —       — │
-│ · codex           me@example.com                3.3k    3.3k    3.3k                       █  ██░░░░░░  22% 1h00m █████░░░  60% 1d00h  1h55m       —       — │
+│ · codex           me@example.com                3.3k    3.3k    3.3k                       █  stale     22% 1h00m stale     60% 1d00h  1h55m       —       — │
 │ · opencode        —                              125     125     125                       █  —                   —                    1h00m       —       — │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Tokens per day · by account · all tokens incl. cache ─────────────────────────────────────────────────────────────────────────── ←→ select · d/w/m · g · v ─╮
