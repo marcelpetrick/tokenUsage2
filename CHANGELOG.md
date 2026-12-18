@@ -20,6 +20,14 @@ refuses a newer archive.
   home's frame, `--doctor` report, JSON and CSV exports. Substring checks could
   not notice a changed label, number or column; mutation testing showed it.
 
+## 0.16.4
+
+### Fixed
+
+- Honor discovery's ignore list for archived profiles in the dashboard and
+  exports. Their stored usage stays available if the path is removed from the
+  ignore list.
+
 ## 0.16.3
 
 ### Fixed

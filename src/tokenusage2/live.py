@@ -12,7 +12,7 @@ from typing import Protocol
 
 from tokenusage2.aggregate import Lifetime
 from tokenusage2.config import AlertSettings, Config
-from tokenusage2.discover import discover
+from tokenusage2.discover import discover, display_path
 from tokenusage2.doctor import doctor_lines
 from tokenusage2.ingest import Ingestor, Progress, ScanReport
 from tokenusage2.model import Account, Event, QuotaWindow, Tool
@@ -84,13 +84,28 @@ class LiveSource:
         self._project_generation = -1
         self._projects = ProjectResolver(())
         self._discovery_generation = 0
+        self._ignored_accounts: set[str] = set()
+        self._visible_generation = -1
+        self._visible_events: list[Event] = []
         self._discovered_at = clock()
         self._accounts = self._merge_accounts()
 
     def _merge_accounts(self) -> list[Account]:
         known = {account.id for account in self.discovery.accounts}
+        archived = [account for account in self.store.load_accounts() if account.id not in known]
+        if self.config.ignore:
+            ignored_homes = {path.resolve() for path in self.config.ignore}
+            home = self.home.resolve()
+            ignored_ids = {
+                f"{tool}:{display_path(path, home)}" for path in ignored_homes for tool in Tool
+            }
+            self._ignored_accounts = {
+                account.id
+                for account in archived
+                if account.id in ignored_ids or account.home.resolve() in ignored_homes
+            }
         return list(self.discovery.accounts) + [
-            account for account in self.store.load_accounts() if account.id not in known
+            account for account in archived if account.id not in self._ignored_accounts
         ]
 
     def rediscover(self) -> None:
@@ -112,13 +127,26 @@ class LiveSource:
         return report
 
     def events(self) -> list[Event]:
-        return self.ingestor.index.events()
+        events = self.ingestor.index.events()
+        if not self._ignored_accounts:
+            return events
+        generation = self.generation()
+        if generation != self._visible_generation:
+            self._visible_events = [
+                event for event in events if event.account not in self._ignored_accounts
+            ]
+            self._visible_generation = generation
+        return self._visible_events
 
     def generation(self) -> int:
         return self.ingestor.index.generation + self._discovery_generation
 
     def quotas(self) -> list[QuotaWindow]:
-        return list(self.ingestor.quotas.values())
+        return [
+            quota
+            for quota in self.ingestor.quotas.values()
+            if quota.account not in self._ignored_accounts
+        ]
 
     def accounts(self) -> list[Account]:
         return self._accounts
@@ -142,6 +170,7 @@ class LiveSource:
             self.tz,
             self.clock(),
             redact,
+            ignored_accounts=self._ignored_accounts,
         )
         lines.extend(("", "PROVIDER STATUS", *status_lines(self.provider_statuses(), self.clock())))
         return lines
@@ -157,7 +186,14 @@ class LiveSource:
         return self._projects.label(path)
 
     def lifetimes(self) -> Mapping[str, Lifetime]:
-        return self.ingestor.index.lifetimes()
+        lifetimes = self.ingestor.index.lifetimes()
+        if not self._ignored_accounts:
+            return lifetimes
+        return {
+            account: lifetime
+            for account, lifetime in lifetimes.items()
+            if account not in self._ignored_accounts
+        }
 
     def rates(self, tool: Tool, model: str, route: str) -> Rates | None:
         return self.pricer.rates(tool, model, route)

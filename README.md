@@ -203,6 +203,11 @@ really lives, and its name comes from its steadiest spelling: the config file,
 rc files, default locations and the scan come before the environment and
 running processes. So neither changes with which agents happen to be running.
 
+Profiles whose directories disappear remain available from the archive. Add
+the exact path to `[discovery].ignore` to hide a live or archived profile and
+its usage from the dashboard and exports. Remove the entry to show its stored
+history again.
+
 Claude account metadata comes from `oauthAccount` in the profile's
 `.config.json` or the legacy `.claude.json`. Team and Enterprise seats use
 the organization plan even when the profile carries a personal rate-limit tier

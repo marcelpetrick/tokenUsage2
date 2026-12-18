@@ -6,7 +6,7 @@
 
 import sqlite3
 import tomllib
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from contextlib import closing
 from datetime import datetime, tzinfo
 from pathlib import Path
@@ -135,18 +135,23 @@ def doctor_lines(
     tz: tzinfo,
     now: float,
     redact: bool = False,
+    *,
+    ignored_accounts: Collection[str] = (),
 ) -> list[str]:
     events = ingestor.index.events()
     counts = ingestor.store.event_counts()
     accounts = discovery.accounts
     discovered = {account.id for account in accounts}
     archived = [
-        account for account in ingestor.store.load_accounts() if account.id not in discovered
+        account
+        for account in ingestor.store.load_accounts()
+        if account.id not in discovered and account.id not in ignored_accounts
     ]
     labels = {
         account.id: str(account.tool) if redact else account.label
         for account in (*accounts, *archived)
     }
+    labels.update(dict.fromkeys(ignored_accounts, "ignored account"))
     files: dict[str, int] = {}
     for state in ingestor.files():
         files[state.account] = files.get(state.account, 0) + 1

@@ -532,3 +532,10 @@ The installed Claude Code CLI emits both quota windows in its
 Import measured percentages for one verified archive account at a time.
 Connect the parallel mini-trigger to the import and confirm the live archive
 shows a current 5-hour reading for each Claude profile after a run.
+
+## 23. Hide explicitly ignored archived accounts
+
+Discovery already skipped ignored paths, but the live source could reintroduce
+them from SQLite. Apply the same path exclusion to archived accounts and their
+view totals. Verify that reopening a shared archive with an ignore rule leaves
+its stored events intact.
