@@ -524,3 +524,11 @@ each of the four profiles. The Claude statusline snapshots were still from
 December 17, while the Codex rollouts included fresh quota observations.
 Mark percentages older than one hour as stale and keep their last reset
 countdown. Preserve the unknown state when a quota window has already reset.
+
+## 22. Import headless Claude quota observations
+
+The installed Claude Code CLI emits both quota windows in its
+`rate_limit_event` stream, including an explicit zero for a fresh window.
+Import measured percentages for one verified archive account at a time.
+Connect the parallel mini-trigger to the import and confirm the live archive
+shows a current 5-hour reading for each Claude profile after a run.

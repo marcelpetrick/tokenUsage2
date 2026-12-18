@@ -20,6 +20,13 @@ refuses a newer archive.
   home's frame, `--doctor` report, JSON and CSV exports. Substring checks could
   not notice a changed label, number or column; mutation testing showed it.
 
+## 0.16.3
+
+### Fixed
+
+- Import measured 5-hour and weekly Claude quota readings from headless
+  `stream-json` output. Account-specific imports update the ongoing dashboard.
+
 ## 0.16.2
 
 ### Fixed

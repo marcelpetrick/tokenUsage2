@@ -20,6 +20,7 @@ from tokenusage2.parsers import (
     codex_usage,
     count,
     parse_claude_quota,
+    parse_claude_quota_stream,
     parse_opencode_message,
     parse_stats_cache,
     parse_ts,
@@ -41,6 +42,40 @@ def test_claude_record_becomes_an_event() -> None:
     assert event.route == "anthropic"
     assert event.project == "/work/alpha"
     assert event.ts == parse_ts("2026-09-10T08:00:00Z")
+
+
+def test_claude_stream_retains_each_latest_measured_quota_window() -> None:
+    def event(info: object) -> bytes:
+        return encode({"type": "rate_limit_event", "rate_limit_info": info})
+
+    quotas = parse_claude_quota_stream(
+        "claude:work",
+        [
+            encode({"type": "assistant"}),
+            b'{"type":"rate_limit_event"\n',
+            encode({"type": "other", "name": "rate_limit_event"}),
+            event(None),
+            event({"rateLimitType": "five_hour", "utilization": 0.25}),
+            event(
+                {
+                    "unifiedWindows": {
+                        "five_hour": {"utilization": 0, "resetsAt": NOW + 60},
+                        "seven_day": {"utilization": 0.92, "resetsAt": NOW + 3600},
+                    }
+                }
+            ),
+            event({"rateLimitType": "five_hour"}),
+            event({"rateLimitType": "seven_day", "utilization": 10}),
+            event({"rateLimitType": "seven_day_sonnet", "utilization": 1}),
+        ],
+        NOW,
+    )
+    assert [
+        (q.account, q.window, q.used_percent, q.resets_at, q.observed_at, q.source) for q in quotas
+    ] == [
+        ("claude:work", "5h", 0.0, NOW + 60, NOW, "claude stream"),
+        ("claude:work", "week", 92.0, NOW + 3600, NOW, "claude stream"),
+    ]
 
 
 def test_claude_ignores_non_usage_synthetic_and_junk() -> None:

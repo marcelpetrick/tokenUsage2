@@ -473,3 +473,38 @@ def parse_claude_quota(
             )
         )
     return quotas
+
+
+def parse_claude_quota_stream(
+    account: str, lines: Iterable[bytes], observed_at: float
+) -> list[QuotaWindow]:
+    """Keep the last actual utilization for each window in Claude's CLI stream."""
+    quotas: dict[str, QuotaWindow] = {}
+    for line in lines:
+        if b'"rate_limit_event"' not in line:
+            continue
+        event = _loads(line)
+        if event is None or event.get("type") != "rate_limit_event":
+            continue
+        info = event.get("rate_limit_info")
+        if not isinstance(info, dict):
+            continue
+        windows = info.get("unifiedWindows")
+        for key, name in (("five_hour", "5h"), ("seven_day", "week")):
+            window = windows.get(key) if isinstance(windows, dict) else None
+            if not isinstance(window, dict) and info.get("rateLimitType") == key:
+                window = info
+            if not isinstance(window, dict):
+                continue
+            used = window.get("utilization")
+            reset = window.get("resetsAt")
+            if finite_number(used) and 0 <= used <= 1:
+                quotas[name] = QuotaWindow(
+                    account,
+                    name,
+                    float(used) * 100,
+                    float(reset) if finite_number(reset) and reset > 0 else None,
+                    observed_at,
+                    "claude stream",
+                )
+    return list(quotas.values())

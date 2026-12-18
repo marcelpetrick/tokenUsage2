@@ -2,6 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+import io
 import json
 import runpy
 import shutil
@@ -38,6 +39,44 @@ def test_version(capsys: pytest.CaptureFixture[str]) -> None:
         main(["--version"])
     assert stop.value.code == 0
     assert f"tokenusage2 {__version__}" in capsys.readouterr().out
+
+
+def test_import_claude_quota_updates_only_selected_profile(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    archive = tmp_path / "archive.sqlite"
+    personal = Account("claude:a", Tool.CLAUDE, tmp_path / "a", "personal")
+    work = Account("claude:b", Tool.CLAUDE, tmp_path / "b", "work")
+    old_work = QuotaWindow(work.id, "5h", 90, NOW - 5, NOW - 60, "statusline")
+    old_personal = QuotaWindow(personal.id, "5h", 70, NOW - 5, NOW - 60, "statusline")
+    with closing(Store(archive)) as store:
+        store.upsert_accounts([personal, work], NOW - 60)
+        store.upsert_quotas([old_work, old_personal])
+        store.commit()
+        payload = {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+                "unifiedWindows": {"five_hour": {"utilization": 0, "resetsAt": NOW + 3600}}
+            },
+        }
+        monkeypatch.setattr(
+            sys, "stdin", io.TextIOWrapper(io.BytesIO(json.dumps(payload).encode()))
+        )
+        args = ["--import-claude-quota", "work", "--archive", str(archive)]
+        assert main(args, clock=lambda: NOW) == 0
+        assert capsys.readouterr().out == "Updated 1 Claude quota windows\n"
+        assert store.load_quotas() == [
+            old_personal,
+            QuotaWindow(work.id, "5h", 0, NOW + 3600, NOW, "claude stream"),
+        ]
+        monkeypatch.setattr(
+            sys, "stdin", io.TextIOWrapper(io.BytesIO(json.dumps(payload).encode()))
+        )
+        assert main([*args, "--no-archive"], clock=lambda: NOW) == 2
+        assert main([*args, "--import-claude-quota", "unknown"], clock=lambda: NOW) == 2
+        assert "unambiguous archived Claude account" in capsys.readouterr().err
+        assert main(args, clock=lambda: NOW) == 1
+        assert "no Claude quota utilization" in capsys.readouterr().err
 
 
 def test_demo_frame(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

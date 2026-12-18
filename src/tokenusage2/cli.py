@@ -12,8 +12,8 @@ import shutil
 import sys
 import time
 from collections.abc import Callable, Mapping, Sequence
-from contextlib import suppress
-from dataclasses import asdict
+from contextlib import closing, suppress
+from dataclasses import asdict, replace
 from datetime import datetime, tzinfo
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -34,6 +34,8 @@ from tokenusage2.demo import DemoSource
 from tokenusage2.export import TIMELINE_FIELDS, timeline_groups, timeline_rows, to_csv
 from tokenusage2.ingest import ScanReport
 from tokenusage2.live import LiveSource, Source
+from tokenusage2.model import Tool
+from tokenusage2.parsers import parse_claude_quota_stream
 from tokenusage2.preferences import Preferences, default_preferences_path, load_preferences
 from tokenusage2.provider_status import ProviderStatus
 from tokenusage2.render import THEME_NAMES, View, mask, render
@@ -52,6 +54,11 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument("--once", action="store_true", help="print one frame and exit")
     mode.add_argument("--json", action="store_true", help="print a JSON snapshot and exit")
     mode.add_argument("--csv", action="store_true", help="print the timeline as CSV and exit")
+    mode.add_argument(
+        "--import-claude-quota",
+        metavar="ACCOUNT",
+        help="read Claude Code stream-json on stdin and update an archived account's quota",
+    )
     mode.add_argument(
         "--doctor",
         action="store_true",
@@ -283,6 +290,13 @@ def main(
     args = build_parser().parse_args(argv)
     env = dict(os.environ) if env is None else dict(env)
     home = args.home or Path(env.get("HOME") or Path.home())
+    if args.import_claude_quota is not None:
+        if args.demo or args.no_archive:
+            print("tokenusage2: quota import requires a persistent archive", file=sys.stderr)
+            return 2
+        return _import_claude_quota(
+            args.archive or default_archive(home, env), args.import_claude_quota, clock
+        )
     try:
         tz = resolve_tz(args.tz, env)
     except ZoneInfoNotFoundError, ValueError:
@@ -336,6 +350,32 @@ def main(
         return 2
     finally:
         source.close()
+
+
+def _import_claude_quota(archive: Path, selector: str, clock: Callable[[], float]) -> int:
+    quotas = parse_claude_quota_stream(selector, sys.stdin.buffer, clock())
+    if not quotas:
+        print("tokenusage2: no Claude quota utilization in the stream", file=sys.stderr)
+        return 1
+    try:
+        with closing(Store(archive)) as store:
+            store.begin()
+            if outdated := store.newer_schema():
+                raise StoreError(outdated)
+            matches = [
+                account.id
+                for account in store.load_accounts()
+                if account.tool is Tool.CLAUDE and selector in (account.id, account.label)
+            ]
+            if len(matches) != 1:
+                raise StoreError("quota import requires an unambiguous archived Claude account")
+            count = store.upsert_quotas(replace(quota, account=matches[0]) for quota in quotas)
+            store.commit()
+    except StoreError as error:
+        print(f"tokenusage2: {error}", file=sys.stderr)
+        return 2
+    print(f"Updated {count} Claude quota windows")
+    return 0
 
 
 def _outdated(report: ScanReport) -> int:

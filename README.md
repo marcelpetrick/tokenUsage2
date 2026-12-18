@@ -232,7 +232,7 @@ Codex reports its provider per session (`model_provider`), OpenCode per message.
 |------|--------|------|
 | Claude Code | `<home>/projects/**/*.jsonl` | Every content block rewrites the same message, and streaming copies still carry `output_tokens: 0`: one request per `(message.id, requestId)` across all homes, keeping the **largest** copy — a copied home adds nothing and is flagged by `--doctor`. |
 | Claude Code | `<home>/stats-cache.json` | Daily totals of UTC days, used only for days *before* the first surviving transcript's; the split is unknown, so they count toward the raw total only and are drawn hatched. The cache adds up every transcript line — about two per request — so its totals are scaled by the ratio measured on the whole days it shares with transcripts. |
-| Claude Code | statusline snapshots (`<home>/*rate-limit*.json`, `$XDG_STATE_HOME/*/quota/claude.json`) | 5 h / weekly quota, newest snapshot wins. A headless `claude -p` run can update the Today token total through its transcript without refreshing the statusline snapshot. |
+| Claude Code | statusline snapshots or explicitly imported `stream-json` quota events | 5 h / weekly quota, newest observation wins. Statusline files are read from `<home>/*rate-limit*.json` and `$XDG_STATE_HOME/*/quota/claude.json`. |
 | Codex CLI | `<home>/sessions/**/rollout-*.jsonl`, `archived_sessions/` | `token_count` events; rate-limit refreshes repeat the same cumulative total, so one increment per `(thread, cumulative total)` across all homes — a copied home adds nothing and is flagged by `--doctor`. Compaction restarts the cumulative total; increments after a restart are kept apart from earlier ones with the same total. `input_tokens` includes the cached part and is split. Matches Codex's own `threads.tokens_used` (±0–2 %). |
 | Codex CLI | the same events | `rate_limits` per account — live 5 h and weekly quota for each `CODEX_HOME`. |
 | OpenCode | `opencode.db`, table `message` | per assistant message, read past a watermark. A row whose columns do not hold what the schema promises is skipped, like any other unreadable record. |
@@ -348,7 +348,7 @@ audit of the other projects. The tokenUsage2 column describes its current scope.
 ## Command line
 
 ```text
-tokenusage2 [--once | --json | --csv | --doctor] [--demo]
+tokenusage2 [--once | --json | --csv | --doctor | --import-claude-quota ACCOUNT] [--demo]
             [--period day|week|month]
             [--group account|tool|backend|model|project|session]
             [--breakdown account|tool|backend|model|project|session]
@@ -364,6 +364,10 @@ tokenusage2 [--once | --json | --csv | --doctor] [--demo]
 - `--once` prints one frame (great in scripts or `watch`), `--json` a
   machine-readable snapshot, `--csv` the timeline as CSV, `--doctor` the
   sources report.
+- Pipe Claude Code's `-p --output-format stream-json --verbose` output into
+  `tokenusage2 --import-claude-quota ACCOUNT`. Use the Claude account's
+  archived label or ID. The import saves only measured quota percentages and
+  reset times in the archive and keeps newer readings.
 - `--demo` uses deterministic synthetic data, for screenshots and trying it out.
 - `--provider-status` opts into non-blocking checks of the official Claude API,
   Claude Code, Codex API and Codex CLI components. Separate Claude and OpenAI
