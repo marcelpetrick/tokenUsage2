@@ -10,9 +10,19 @@ All notable changes to tokenUsage2. Versions follow semantic versioning; the
 archive schema version is noted whenever it changes, because an older build
 refuses a newer archive.
 
-## Unreleased
+## 0.16.5
 
 ### Quality
+
+- Run mutation testing on every CI push, split into parallel shards by mutant
+  name. A gate merges the shards, fails unless every mutant was checked
+  exactly once and requires 80 % killed among all eligible mutants; timed-out,
+  surviving and untested mutants count against the score. Releases now wait
+  for that gate. The local `--mutation` stage uses the same 80 % bar.
+- Show the measured mutation score in the README instead of the 60 % target.
+  CI publishes the line coverage, branch coverage and mutation score of every
+  `master` run as endpoint JSON on the separate `badges` branch.
+- Update the pinned Ruff development tool from 0.17.7 to 0.17.8.
 
 - Pin the exact output of fixed scenarios in golden files
   ([`tests/test_golden.py`](tests/test_golden.py)): demo frames across periods,
