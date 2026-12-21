@@ -5,8 +5,9 @@
 # -----------------------------------------------------------------------------
 # tokenUsage2 releases
 #
-# A successful tokenUsage2 CI run for a master push whose version is not fully
-# released runs the local pipeline,
+# When the tokenUsage2 CI workflow - local pipeline, coverage and the sharded
+# mutation gate - succeeds for a push to master whose version is not fully
+# released, this workflow runs the local pipeline again on that exact commit,
 # builds sdist and wheel, and creates the tag and release. If a previous run
 # left a tag or release incomplete, missing assets are built from the tagged
 # commit and uploaded without replacing existing assets.
@@ -33,6 +34,7 @@ concurrency:
 jobs:
   release:
     name: Release the pushed version
+    # Only a green CI run of a push to this repository's master releases.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&

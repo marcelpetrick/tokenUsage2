@@ -144,3 +144,19 @@ def test_recovery_uploads_only_missing_asset(tmp_path: Path, present: str) -> No
     uploaded = calls.read_text(encoding="utf-8").splitlines()
     missing = "source" if present == "wheel" else "wheel"
     assert uploaded == [f"release upload v{__version__} dist/{names[missing]}"]
+
+
+def test_release_waits_for_a_green_ci_run_of_the_exact_commit() -> None:
+    """A release must never be published before the mutation gate has passed."""
+    text = WORKFLOW.read_text(encoding="utf-8")
+    trigger = text.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
+    assert "workflow_run:" in trigger
+    assert "workflows: [tokenUsage2]" in trigger
+    assert "push:" not in trigger
+    assert "github.event.workflow_run.conclusion == 'success'" in text
+    assert "github.event.workflow_run.event == 'push'" in text
+    assert "ref: ${{ github.event.workflow_run.head_sha || github.sha }}" in text
+    assert '--target "${RELEASE_SHA}"' in text
+    ci = (ROOT / ".github" / "workflows" / "tokenUsage2.yml").read_text(encoding="utf-8")
+    assert "\nname: tokenUsage2\n" in ci
+    assert "--bar 80" in ci

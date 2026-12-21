@@ -5,12 +5,20 @@
 # -----------------------------------------------------------------------------
 # tokenUsage2 CI
 #
-# Runs exactly the verification that runs locally: ./localPipeline.sh --noRun.
-# The script sets up .venv with the pinned development tools, verifies generated
-# history, runs ruff, ShellCheck, pytest with the 99% line and branch gates and a demo
-# smoke run, builds sdist and wheel, installs the wheel into a clean venv and
-# checks the installed command; every stage is timed and a verdict closes the
-# run. --noRun suppresses the final interactive dashboard launch.
+# The quality job runs exactly the verification that runs locally:
+# ./localPipeline.sh --noRun. The script sets up .venv with the pinned
+# development tools, verifies generated history, runs ruff, ShellCheck, pytest
+# with the 99% line and branch gates and a demo smoke run, builds sdist and
+# wheel, installs the wheel into a clean venv and checks the installed command;
+# every stage is timed and a verdict closes the run. --noRun suppresses the
+# final interactive dashboard launch.
+#
+# Mutation testing (./localPipeline.sh --mutation locally) is split into shards
+# by mutant name so that it fits on hosted runners. The mutation gate merges the
+# shards, fails unless every mutant was checked exactly once, and requires an
+# 80% score. On master the measured line, branch and mutation figures are
+# published as shields.io endpoint JSON on the separate `badges` branch, so no
+# commit lands on master.
 # -----------------------------------------------------------------------------
 name: tokenUsage2
 
@@ -65,6 +73,15 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Keep the coverage badges
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: badge-coverage
+          path: build/badges/
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload coverage and distributions
         if: always()
         uses: actions/upload-artifact@v7.0.2
@@ -77,10 +94,100 @@ jobs:
             dist/
             build/pipeline-logs/
 
-  coverage-badges:
-    name: Publish measured coverage badges
-    needs: quality
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+  mutation:
+    name: Mutation shard (${{ matrix.shard }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Patterns are fnmatch globs over mutmut's mutant names. The gate
+          # rejects the run if a mutant is matched by no shard or by two.
+          - shard: render-a
+            patterns: tokenusage2.render.x_draw_[a-f]*
+          - shard: render-b
+            patterns: tokenusage2.render.x_draw_[g-z]* tokenusage2.render.x_du*
+          - shard: render-c
+            patterns: tokenusage2.render.x_[!d]* tokenusage2.render.xǁ*
+          - shard: cli
+            patterns: tokenusage2.cli.*
+          - shard: aggregate
+            patterns: tokenusage2.aggregate.*
+          - shard: parsers-ingest-discover
+            patterns: tokenusage2.parsers.* tokenusage2.ingest.* tokenusage2.discover.*
+          - shard: tui
+            patterns: tokenusage2.tui.* tokenusage2.export.* tokenusage2.alerts.* tokenusage2.keys.* tokenusage2.model.*
+          - shard: demo-doctor-status
+            patterns: tokenusage2.demo.* tokenusage2.doctor.* tokenusage2.provider_status.*
+          - shard: store-config-small
+            patterns: tokenusage2.store.* tokenusage2.config.* tokenusage2.preferences.* tokenusage2.about.* tokenusage2.procscan.* tokenusage2.projects.* tokenusage2.live.* tokenusage2.pricing.*
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install the pinned development tools
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --quiet -e ".[dev]"
+
+      - name: Run mutmut on this shard
+        env:
+          PATTERNS: ${{ matrix.patterns }}
+        run: |
+          read -ra patterns <<<"${PATTERNS}"
+          .venv/bin/mutmut run --max-children "$(nproc)" "${patterns[@]}"
+          .venv/bin/mutmut export-cicd-stats
+          cat mutants/mutmut-cicd-stats.json
+
+      - name: Upload the shard statistics
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: mutation-${{ matrix.shard }}
+          path: mutants/mutmut-cicd-stats.json
+          if-no-files-found: error
+          retention-days: 14
+
+  mutation-gate:
+    name: Mutation gate (80%)
+    needs: mutation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Download every shard's statistics
+        uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: mutation-*
+          path: shards
+
+      - name: Merge the shards and enforce the bar
+        run: |
+          python3 scripts/quality_gates.py mutation shards/*/mutmut-cicd-stats.json \
+            --bar 80 --badges badges | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the mutation badge
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: badge-mutation
+          path: badges/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  badges:
+    name: Publish measured badges
+    needs: [quality, mutation-gate]
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -89,24 +196,23 @@ jobs:
       group: tokenusage2-coverage-badges
       cancel-in-progress: false
     steps:
-      - name: Check out the measured commit
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Download the quality report
+      - name: Download the measured badges
         uses: actions/download-artifact@v8.0.2
         with:
-          name: tokenusage2-${{ github.sha }}
-          path: quality-artifact
+          pattern: badge-*
+          path: badges
+          merge-multiple: true
 
-      - name: Generate the coverage badges
-        run: python3 scripts/coverage_badges.py quality-artifact/coverage.xml badge-json
-
-      - name: Publish on the badges branch
+      - name: Commit them to the badges branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          shopt -s nullglob
+          files=(badges/*.json)
+          if (( ${#files[@]} == 0 )); then
+            echo "No badge was measured; nothing to publish."
+            exit 0
+          fi
           auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           remote="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
           current=$(git -c http.extraheader="$auth" ls-remote "$remote" refs/heads/master)
@@ -114,22 +220,19 @@ jobs:
             echo 'A newer master commit exists; skip these stale badge values.'
             exit 0
           fi
-          git init -q -b badges "$RUNNER_TEMP/coverage-badges"
-          git -C "$RUNNER_TEMP/coverage-badges" remote add origin "$remote"
-          if git -c http.extraheader="$auth" -C "$RUNNER_TEMP/coverage-badges" \
-              ls-remote --exit-code origin refs/heads/badges >/dev/null; then
-            git -c http.extraheader="$auth" -C "$RUNNER_TEMP/coverage-badges" \
-              fetch -q origin refs/heads/badges
-            git -C "$RUNNER_TEMP/coverage-badges" checkout -q -B badges FETCH_HEAD
-          else
-            code=$?
-            if [[ "$code" != 2 ]]; then exit "$code"; fi
+          git init -q -b badges publish
+          cd publish
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "$remote"
+          if git -c http.extraheader="$auth" fetch -q --depth 1 origin badges; then
+            git checkout -q -B badges FETCH_HEAD
           fi
-          cp badge-json/*.json "$RUNNER_TEMP/coverage-badges/"
-          cd "$RUNNER_TEMP/coverage-badges"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add coverage-lines.json coverage-branches.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -q -m "Coverage for ${GITHUB_SHA}"
-          git -c http.extraheader="$auth" push -q origin HEAD:refs/heads/badges
+          cp "${files[@]/#/../}" .
+          git add -- *.json
+          if git diff --cached --quiet; then
+            echo "Badges unchanged."
+            exit 0
+          fi
+          git commit -q -m "Measured badges for ${GITHUB_SHA}"
+          git -c http.extraheader="$auth" push -q origin HEAD:badges

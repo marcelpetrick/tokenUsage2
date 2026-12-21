@@ -539,3 +539,14 @@ Discovery already skipped ignored paths, but the live source could reintroduce
 them from SQLite. Apply the same path exclusion to archived accounts and their
 view totals. Verify that reopening a shared archive with an ignore rule leaves
 its stored events intact.
+
+## 24. Review every README badge
+
+Audit every badge in `README.md` against the published repository, current
+workflow, release and quality data, checking both the displayed value and the
+link target. The mutation badge showed the 60 % target instead of a measured
+score. Run mutation testing in CI on every push, split into shards by mutant
+name, merge the shards in a gate that requires every mutant to be checked
+exactly once and an 80 % score that counts only kills, and publish line, branch
+and mutation figures as endpoint JSON on the `badges` branch. Releases wait for
+that CI run. Verify the badge values after the first master run.

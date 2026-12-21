@@ -14,7 +14,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 [![Coverage gate: 99% lines and branches](https://img.shields.io/badge/coverage%20gate-99%25%20lines%20%26%20branches-2ea44f.svg)](localPipeline.sh)
 [![Measured line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarcelpetrick%2FtokenUsage2%2Fbadges%2Fcoverage-lines.json)](https://github.com/marcelpetrick/tokenUsage2/actions/workflows/tokenUsage2.yml)
 [![Measured branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarcelpetrick%2FtokenUsage2%2Fbadges%2Fcoverage-branches.json)](https://github.com/marcelpetrick/tokenUsage2/actions/workflows/tokenUsage2.yml)
-[![Mutation gate: 60% with mutmut](https://img.shields.io/badge/mutation%20gate-60%25%20mutmut-2ea44f.svg)](#development)
+[![Mutation score measured by CI on master](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarcelpetrick%2FtokenUsage2%2Fbadges%2Fmutation-score.json)](https://github.com/marcelpetrick/tokenUsage2/actions/workflows/tokenUsage2.yml?query=branch%3Amaster)
 [![Tested with pytest](https://img.shields.io/badge/tested%20with-pytest-0A9EDC.svg?logo=pytest&logoColor=white)](https://docs.pytest.org/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Platform: Linux](https://img.shields.io/badge/platform-Linux-555.svg?logo=linux&logoColor=white)](#requirements)
@@ -466,20 +466,33 @@ only on `PASS`.
 
 Mutation testing uses [mutmut](https://github.com/boxed/mutmut), pinned in the
 development extras. It injects small faults into `src/tokenusage2/` and reruns
-the tests that cover each one; the stage requires that at least 60 % of the
-tested mutants are detected (killed or timed out). Tests that check repository
-files rather than the package are excluded from that run. A run from scratch is
-slow, so the stage is opt-in and not part of CI; later runs reuse the results
-kept in the ignored `mutants/` directory. Reference run on 24 November 2026
-(the 0.15.0 sources: 10,935 mutants from scratch in 48 minutes on 20 CPU
-threads, then 211 new About-overlay mutants incrementally): 75.17 % of 11,146
-(8,361 killed, 18 timed out, 2,762 survived, 5 without covering tests).
+the tests that cover each one; the gate requires that at least 80 % of all
+eligible mutants are killed. Survived, timed-out, suspicious and untested
+mutants all count against the score; only mutants mutmut deliberately skips are
+not eligible. Tests that check repository files rather than the package are
+excluded from that run. Locally the stage is opt-in (`--mutation`) because a
+run from scratch is slow; later runs reuse the results kept in the ignored
+`mutants/` directory.
+
+Golden files in [`tests/golden/`](tests/golden) pin the complete output of
+deterministic scenarios: demo frames, the test home's frame, `--doctor` report,
+sources overlay, JSON and CSV exports. After an intentional output change,
+regenerate them with
+`TOKENUSAGE2_UPDATE_GOLDEN=1 .venv/bin/python -m pytest -q tests/test_golden.py`
+and review the diff.
 
 CI ([`.github/workflows/tokenUsage2.yml`](.github/workflows/tokenUsage2.yml))
 runs `./localPipeline.sh --noRun` on Python 3.14 for every push and pull
 request, puts the pipeline's summary table and a demo frame in the job summary,
-and uploads coverage, stage logs and built distributions. Every push to
-`master` whose version has no tag yet also becomes a
+and uploads coverage, stage logs and built distributions. The same workflow
+splits mutation testing into parallel shards by mutant name; a gate job merges
+their reported counts, checks that the counts account for the reported total,
+and enforces the 80 %
+bar. On `master` the measured line coverage, branch coverage and mutation score
+are published as [shields.io endpoint](https://shields.io/badges/endpoint-badge)
+JSON on the separate `badges` branch, which feeds the badges at the top of this
+page without committing to `master`. Once that workflow succeeds for a push to
+`master` whose version has no tag yet, the version also becomes a
 [GitHub release](https://github.com/marcelpetrick/tokenUsage2/releases) with
 sdist, wheel and that version's changelog section as the notes
 ([`release.yml`](.github/workflows/release.yml)). The C4-style architecture

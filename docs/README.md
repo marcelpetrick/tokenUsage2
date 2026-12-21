@@ -9,7 +9,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 See the [latest stable release](https://github.com/marcelpetrick/tokenUsage2/releases/latest)
 for current release notes and artifacts. A quota window past its reset time shows as
 unknown instead of free, `i` opens an About overlay, line and branch coverage
-must each reach 99%, and opt-in mutation testing is gated at 60%. Runtime
+must each reach 99%, and CI gates the sharded mutation score at 80%. Runtime
 dependencies remain empty.
 
 ## Current guidance

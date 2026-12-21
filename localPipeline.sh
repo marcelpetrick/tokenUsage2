@@ -23,7 +23,7 @@ readonly VENV_DIR="${ROOT_DIR}/.venv"
 readonly VENV_PYTHON="${VENV_DIR}/bin/python"
 readonly APP="${VENV_DIR}/bin/tokenusage2"
 readonly COVERAGE_GATE=99
-readonly MUTATION_GATE=60
+readonly MUTATION_GATE=80
 
 RUN_APP=true
 MUTATION=false
@@ -54,7 +54,7 @@ From a fresh clone to a verified, runnable tokenusage2:
    7. ShellCheck     this script, when shellcheck is installed
    8. Tests          pytest; lines and branches each need 99 % coverage
    9. Smoke run      render one --demo frame
-  10. Mutation       mutmut score of at least 60 % (opt-in with --mutation)
+  10. Mutation       mutmut score of at least 80 % (opt-in with --mutation)
   11. Build          sdist and wheel into dist/
   12. Wheel check    install the wheel into a clean throwaway venv and run it
   13. Binary         .venv/bin/tokenusage2 reports the expected version
@@ -65,9 +65,9 @@ is 0 only when every mandatory stage passed. Afterwards, run the dashboard
 with .venv/bin/tokenusage2.
 
   --noRun        everything except launching the dashboard (what CI runs)
-  --mutation     also run mutation testing; slow (about 50 minutes on 20 CPU
-                 threads from scratch), so it is opt-in. mutmut reuses earlier
-                 results kept in mutants/
+  --mutation     also run mutation testing; slow from scratch, so it is
+                 opt-in locally. CI runs it on every push, split into shards.
+                 mutmut reuses earlier results kept in mutants/
   --fix          apply ruff lint and format fixes before checking
   --verbose      stream every stage's output, not only the failing ones
   --report-dir   keep the stage logs there (default: a temporary directory,
@@ -277,7 +277,8 @@ stage_tests() {
     result="$(sed -E 's/^=+ | =+$//g' <<<"${result}")"
     # pytest-cov gates the combined total; lines and branches must each pass too.
     if ! coverage="$("${VENV_PYTHON}" "${ROOT_DIR}/scripts/quality_gates.py" coverage \
-        "${ROOT_DIR}/coverage.xml" --bar "${COVERAGE_GATE}" 2>&1)" && [[ ${code} -eq 0 ]]; then
+        "${ROOT_DIR}/coverage.xml" --bar "${COVERAGE_GATE}" \
+        --badges "${ROOT_DIR}/build/badges" 2>&1)" && [[ ${code} -eq 0 ]]; then
         code=1
     fi
     DETAILS="${result:-no pytest summary}; ${coverage:-no coverage report}"
@@ -295,7 +296,7 @@ stage_mutation() {
         return 1
     fi
     DETAILS="$("${VENV_PYTHON}" "${ROOT_DIR}/scripts/quality_gates.py" mutation "${stats}" \
-        --bar "${MUTATION_GATE}" 2>&1)"
+        --bar "${MUTATION_GATE}" --badges "${ROOT_DIR}/build/badges" 2>&1)"
 }
 
 stage_smoke() {
