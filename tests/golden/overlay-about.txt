@@ -24,7 +24,7 @@
 │     0 └12  14  16  18  20  22  │                                                                │  27  29  31  02  04  06  08  10│
 │cache%  ▇ █ ▇ ▇ ▇ █ █ ▇ █ ▇ █ █ │ Runtime   Python 3.14.10, standard library only; no            │█ ▇ █ █ █ █ █ █ ▇ ▇ █ ▇ █ ▇ █ █ │
 │ ■ claude  ■ codex  ■ codex-work│           third-party packages.                                │                                │
-╰────────────────────────────────│ Dev tools pytest==9.2.0, pytest-cov==7.1.0, ruff==0.17.7,      │────────────────────────────────╯
+╰────────────────────────────────│ Dev tools pytest==9.2.0, pytest-cov==7.1.0, ruff==0.17.8,      │────────────────────────────────╯
 ╭─ Thu 10 Sep 2026 · by model · c│           build==1.6.1, mutmut==3.10.0                         │ ────────────────── h: heatmap ─╮
 │ model            calls cache r │                                                                │l                 cache   total │
 │ claude-opus-5       53    4.5M │ Agent files are read-only inputs. Prompts, responses and       │de-opus-5         39.8k   41.0k │
