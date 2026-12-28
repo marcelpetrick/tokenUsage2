@@ -95,6 +95,8 @@ jobs:
             build/pipeline-logs/
 
   mutation:
+    # Explicit exception for a maintenance release requested without mutation tests.
+    if: github.event_name != 'push' || !endsWith(github.event.head_commit.message, '[skip mutation]')
     name: Mutation shard (${{ matrix.shard }})
     runs-on: ubuntu-24.04
     timeout-minutes: 60

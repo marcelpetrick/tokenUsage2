@@ -9,8 +9,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 See the [latest stable release](https://github.com/marcelpetrick/tokenUsage2/releases/latest)
 for current release notes and artifacts. A quota window past its reset time shows as
 unknown instead of free, `i` opens an About overlay, line and branch coverage
-must each reach 99%, and CI gates the sharded mutation score at 80%. Runtime
-dependencies remain empty.
+must each reach 99%. CI normally gates the sharded mutation score at 80%.
+An explicitly marked maintenance push can skip mutation testing while keeping
+the other checks. Runtime dependencies remain empty.
 
 ## Current guidance
 

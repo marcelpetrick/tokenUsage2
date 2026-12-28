@@ -488,7 +488,12 @@ and uploads coverage, stage logs and built distributions. The same workflow
 splits mutation testing into parallel shards by mutant name; a gate job merges
 their reported counts, checks that the counts account for the reported total,
 and enforces the 80 %
-bar. On `master` the measured line coverage, branch coverage and mutation score
+bar. For a maintenance release explicitly requested without mutation testing,
+end the pushed HEAD commit message with `[skip mutation]`. CI still runs the
+quality gate and publishes the measured coverage. The mutation badge keeps the
+last measured score.
+
+On `master` the measured line coverage, branch coverage and mutation score
 are published as [shields.io endpoint](https://shields.io/badges/endpoint-badge)
 JSON on the separate `badges` branch, which feeds the badges at the top of this
 page without committing to `master`. Once that workflow succeeds for a push to

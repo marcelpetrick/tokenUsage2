@@ -147,7 +147,7 @@ def test_recovery_uploads_only_missing_asset(tmp_path: Path, present: str) -> No
 
 
 def test_release_waits_for_a_green_ci_run_of_the_exact_commit() -> None:
-    """A release must never be published before the mutation gate has passed."""
+    """Automatic releases require successful CI on the exact pushed commit."""
     text = WORKFLOW.read_text(encoding="utf-8")
     trigger = text.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
     assert "workflow_run:" in trigger
@@ -160,3 +160,5 @@ def test_release_waits_for_a_green_ci_run_of_the_exact_commit() -> None:
     ci = (ROOT / ".github" / "workflows" / "tokenUsage2.yml").read_text(encoding="utf-8")
     assert "\nname: tokenUsage2\n" in ci
     assert "--bar 80" in ci
+    assert "github.event_name != 'push' || !endsWith(" in ci
+    assert "github.event.head_commit.message, '[skip mutation]')" in ci

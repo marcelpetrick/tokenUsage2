@@ -10,6 +10,13 @@ All notable changes to tokenUsage2. Versions follow semantic versioning; the
 archive schema version is noted whenever it changes, because an older build
 refuses a newer archive.
 
+## 0.16.6
+
+### Quality
+
+- Allow an explicitly marked maintenance push to skip the mutation shards.
+  The normal quality, coverage, packaging and release checks still run.
+
 ## 0.16.5
 
 ### Quality

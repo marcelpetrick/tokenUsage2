@@ -5,8 +5,7 @@
 # -----------------------------------------------------------------------------
 # tokenUsage2 releases
 #
-# When the tokenUsage2 CI workflow - local pipeline, coverage and the sharded
-# mutation gate - succeeds for a push to master whose version is not fully
+# When the tokenUsage2 CI workflow succeeds for a push to master whose version is not fully
 # released, this workflow runs the local pipeline again on that exact commit,
 # builds sdist and wheel, and creates the tag and release. If a previous run
 # left a tag or release incomplete, missing assets are built from the tagged

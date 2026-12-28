@@ -550,3 +550,12 @@ name, merge the shards in a gate that requires every mutant to be checked
 exactly once and an 80 % score that counts only kills, and publish line, branch
 and mutation figures as endpoint JSON on the `badges` branch. Releases wait for
 that CI run. Verify the badge values after the first master run.
+
+## 25. December 28 maintenance release
+
+- Verify the v0.16.5 baseline on public `master`. The dependency audit found all
+  non-mutation pins current and GitHub reported no open Dependabot alerts.
+- Validate the Markdown, README badges and five Mermaid diagrams.
+- Publish v0.16.6 after both 99% coverage gates and the package checks pass.
+  This release explicitly skips mutation testing. Ordinary CI keeps its
+  existing mutation gate.
