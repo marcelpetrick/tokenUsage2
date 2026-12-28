@@ -555,7 +555,16 @@ that CI run. Verify the badge values after the first master run.
 
 - Verify the v0.16.5 baseline on public `master`. The dependency audit found all
   non-mutation pins current and GitHub reported no open Dependabot alerts.
-- Validate the Markdown, README badges and five Mermaid diagrams.
-- Publish v0.16.6 after both 99% coverage gates and the package checks pass.
+- Checked all maintained Markdown, 44 external link destinations, 14 README
+  badge images and five Mermaid diagrams. The measured coverage and mutation
+  badges matched the v0.16.5 CI baseline.
+- Publish v0.16.7 after both 99% coverage gates and the package checks pass.
   This release explicitly skips mutation testing. Ordinary CI keeps its
   existing mutation gate.
+
+- Review the [Anthropic model rates](https://platform.claude.com/docs/en/about-claude/pricing)
+  and the [OpenAI Standard tables](https://developers.openai.com/api/docs/pricing.md).
+  The 30-day archive includes both newly released Claude 5.6 IDs. Give them
+  their published cache and base rates ahead of the Claude 5 family rules.
+  Verify the existing OpenAI flagship rates and add the published rates for
+  missing GPT-6 variants and older GPT Pro and nano variants.

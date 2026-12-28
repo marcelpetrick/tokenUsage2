@@ -290,9 +290,10 @@ including default 30-minute cache writes and the higher full-request tier above
 show as `—`. [OpenAI pricing](https://developers.openai.com/api/docs/pricing.md)
 
 The cost timeline uses dollar-scaled bars and a `Cost per …` title; token views
-retain token-scaled axes. Built-in rates include Claude Fable and Mythos 5.2,
-GPT-6.2 Sol and Astra, and GPT-6.3 Astra. Rates apply to archived requests at
-display time.
+retain token-scaled axes. Built-in rates include Claude Opus and Sonnet 5.6, Fable and Mythos 5.2,
+GPT-6.2 Sol and Astra, and GPT-6.3 Astra. The pricing audit also covered
+published OpenAI text-model variants and corrected older GPT Pro and nano
+rates. Rates apply to archived requests at display time.
 Model recognition itself is not allow-list based: the parsers retain every
 model ID reported by the tools. An unfamiliar model stays visible, but its cost
 is marked unpriced until a built-in or `[prices]` entry supplies a rate.

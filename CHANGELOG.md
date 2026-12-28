@@ -10,6 +10,19 @@ All notable changes to tokenUsage2. Versions follow semantic versioning; the
 archive schema version is noted whenever it changes, because an older build
 refuses a newer archive.
 
+## 0.16.7
+
+### Fixed
+
+- Correct standard cost estimates for Claude Opus 5.6 and Sonnet 5.6,
+  including their model-specific cache rates.
+- Add standard costs for published OpenAI text-model variants and correct
+  older GPT Pro and nano rates that were missing or inherited a family rate.
+- Add published standard rates for earlier Claude 4-series models.
+
+This release also includes the explicit mutation opt-out introduced in the
+unpublished 0.16.6 maintenance commit.
+
 ## 0.16.6
 
 ### Quality

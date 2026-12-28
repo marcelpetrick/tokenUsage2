@@ -36,7 +36,8 @@ Preserve these invariants:
   not a health, quality or efficiency score.
 - Cost is a standard-rate estimate. Unknown hosted prices remain visibly
   unpriced; incomplete mixed totals remain marked as lower bounds. Recognized
-  local routes may be zero-priced.
+  local routes may be zero-priced. Verify new model IDs and cache rates against
+  the provider's Standard pricing tables before adding a bundled rate.
 - Compare accounting sources only on like-for-like scope. Claude's stats cache
   counts repeated transcript lines while archive events deduplicate requests;
   Claude quota percentages are not raw token totals. Codex native thread totals
