@@ -240,7 +240,7 @@ Codex reports its provider per session (`model_provider`), OpenCode per message.
 | Claude Code | `<home>/projects/**/*.jsonl` | Every content block rewrites the same message, and streaming copies still carry `output_tokens: 0`: one request per `(message.id, requestId)` across all homes, keeping the **largest** copy — a copied home adds nothing and is flagged by `--doctor`. |
 | Claude Code | `<home>/stats-cache.json` | Daily totals of UTC days, used only for days *before* the first surviving transcript's; the split is unknown, so they count toward the raw total only and are drawn hatched. The cache adds up every transcript line — about two per request — so its totals are scaled by the ratio measured on the whole days it shares with transcripts. |
 | Claude Code | statusline snapshots or explicitly imported `stream-json` quota events | 5 h / weekly quota, newest observation wins. Statusline files are read from `<home>/*rate-limit*.json` and `$XDG_STATE_HOME/*/quota/claude.json`. |
-| Codex CLI | `<home>/sessions/**/rollout-*.jsonl`, `archived_sessions/` | `token_count` events; rate-limit refreshes repeat the same cumulative total, so one increment per `(thread, cumulative total)` across all homes — a copied home adds nothing and is flagged by `--doctor`. Compaction restarts the cumulative total; increments after a restart are kept apart from earlier ones with the same total. `input_tokens` includes the cached part and is split. Matches Codex's own `threads.tokens_used` (±0–2 %). |
+| Codex CLI | `<home>/sessions/**/rollout-*.jsonl`, `archived_sessions/` | `token_count` events. Repeated totals from rate-limit refreshes and copied homes count once. When a cumulative counter restarts, later increments stay separate from earlier ones with the same total. `input_tokens` includes the cached part and is split. |
 | Codex CLI | the same events | `rate_limits` per account — live 5 h and weekly quota for each `CODEX_HOME`. |
 | OpenCode | `opencode.db`, table `message` | per assistant message, read past a watermark. A row whose columns do not hold what the schema promises is skipped, like any other unreadable record. |
 
@@ -256,10 +256,15 @@ every currently surviving Claude source key was present in the archive.
 
 Claude's 5-hour and weekly percentages are server-side subscription quota
 windows, not raw token totals, so they cannot be derived from or compared
-directly with the token columns. Codex's `threads.tokens_used` is comparable
-only for threads both sides still know and only after the latest compaction,
-because compaction restarts its cumulative counter. Use `s` or `--doctor` for
-the live, per-account reconciliation and retained-history explanation.
+directly with the token columns. The Codex `threads.tokens_used` comparison
+covers threads present in both sources and uses usage since the most recent
+counter restart, if one occurred. Codex CLI 0.180.0 can report the new context
+size at compaction with the same cumulative usage, which contributes no new
+request. Use `s` or `--doctor` for the per-account reconciliation.
+
+On 30 December 2026, a read-only replay verified usage records from Claude Code
+2.1.358 and Codex CLI 0.180.0. The installed tools report their versions with
+`claude --version` and `codex --version`.
 
 All tools are normalised to *fresh input · cache read · cache write · output*
 (reasoning is a subset of output). Every request is attributed to its own
@@ -291,11 +296,11 @@ including default 30-minute cache writes and the higher full-request tier above
 272K prompt tokens where offered. Models without a bundled or configured rate
 show as `—`. [OpenAI pricing](https://developers.openai.com/api/docs/pricing.md)
 
-The cost timeline uses dollar-scaled bars and a `Cost per …` title; token views
-retain token-scaled axes. Built-in rates include Claude Opus and Sonnet 5.6, Fable and Mythos 5.2,
-GPT-6.2 Sol and Astra, and GPT-6.3 Astra. The pricing audit also covered
-published OpenAI text-model variants and corrected older GPT Pro and nano
-rates. Rates apply to archived requests at display time.
+Cost timelines use dollar-scaled bars. Built-in rates include Claude Opus and
+Sonnet 5.6, Fable and Mythos 5.2, GPT-6.2 Sol and Astra, and GPT-6.3 Astra. The
+30 December 2026 audit checked the providers' standard rates and added published
+rates for older GPT and Codex models, plus ChatGPT and search model IDs. Rates
+apply to archived requests at display time.
 Model recognition itself is not allow-list based: the parsers retain every
 model ID reported by the tools. An unfamiliar model stays visible, but its cost
 is marked unpriced until a built-in or `[prices]` entry supplies a rate.

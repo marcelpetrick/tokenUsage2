@@ -210,6 +210,29 @@ def test_codex_increments_after_a_counter_restart_keep_their_own_keys() -> None:
     assert later.key == "codex:t:3300:r1"
 
 
+def test_codex_compaction_context_size_does_not_count_as_usage() -> None:
+    parser = CodexParser("acct", {}, "t")
+    first = parser.feed(encode(codex_tokens("2026-09-10T10:00:00Z", 50_000, inp=50_000)))
+    assert first is not None
+    assert first.key == "codex:t:50000"
+
+    compacted = codex_tokens("2026-09-10T10:01:00Z", 50_000)
+    last_usage = compacted["payload"]["info"]["last_token_usage"]
+    last_usage.update(
+        input_tokens=0,
+        cached_input_tokens=0,
+        output_tokens=0,
+        reasoning_output_tokens=0,
+        total_tokens=12_000,
+    )
+    assert parser.feed(encode(compacted)) is None
+
+    next_request = codex_tokens("2026-09-10T10:02:00Z", 50_500, inp=475, cached=400, out=25)
+    final = parser.feed(encode(next_request))
+    assert final is not None
+    assert (final.key, final.usage.total) == ("codex:t:50500", 500)
+
+
 def test_codex_parser_ignores_model_limits_and_junk() -> None:
     parser = CodexParser("acct", {}, "fallback")
     parser.feed(

@@ -10,6 +10,18 @@ All notable changes to tokenUsage2. Versions follow semantic versioning; the
 archive schema version is noted whenever it changes, because an older build
 refuses a newer archive.
 
+## 0.17.1
+
+### Added
+
+- Bundle additional published OpenAI token rates for older Codex and GPT
+  model IDs, along with ChatGPT and search model IDs.
+
+### Verified
+
+- Replay usage metadata from Codex CLI 0.180.0 and Claude Code 2.1.358. Cover
+  Codex's context-only compaction updates in a regression test.
+
 ## 0.17.0
 
 ### Added

@@ -192,6 +192,19 @@ OPENAI_PRICES: tuple[tuple[str, Rates], ...] = (
     ("gpt-5.3*", openai(1.75, 0.175, 14)),
     ("gpt-5.2-pro*", openai(21, 21, 168)),
     ("gpt-5.2*", openai(1.75, 0.175, 14)),
+    ("gpt-5.1", openai(1.25, 0.125, 10)),
+    # Historical Codex list rates are on the individual model pages.
+    ("gpt-5.1-codex", openai(1.25, 0.125, 10)),
+    ("gpt-5.1-codex-max", openai(1.25, 0.125, 10)),
+    ("gpt-5.1-codex-mini", openai(0.25, 0.025, 2)),
+    ("gpt-5-codex", openai(1.25, 0.125, 10)),
+    ("gpt-5-search-api", openai(1.25, 0.125, 10)),
+    ("chat-latest", openai(5, 0.5, 30)),
+    ("gpt-4.1", openai(2, 0.5, 8)),
+    ("gpt-4.1-mini", openai(0.4, 0.1, 1.6)),
+    ("gpt-4.1-nano", openai(0.1, 0.025, 0.4)),
+    ("gpt-4o", openai(2.5, 1.25, 10)),
+    ("gpt-4o-mini", openai(0.15, 0.075, 0.6)),
 )
 OPENAI_UNPRICED = ("gpt-5.3-codex-spark*",)
 

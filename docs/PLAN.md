@@ -576,3 +576,18 @@ that CI run. Verify the badge values after the first master run.
   through the current instant for lifetime usage.
 - Expose both periods in the dashboard, private view preferences and CLI
   exports. Press `y` or `4` for years and `l` or `5` for lifetime.
+
+## 27. December 30 compatibility and pricing audit (0.17.1)
+
+- Replay 6,724 Claude Code 2.1.358 usage records from 45 transcript files and
+  632 Codex CLI 0.180.0 usage records from seven rollouts. Three other Codex
+  records kept the cumulative usage unchanged and reported only the context
+  size after compaction. Add a regression for those records.
+- Compare bundled rates with the published [Claude model pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+  and [OpenAI Standard tables](https://developers.openai.com/api/docs/pricing.md).
+  Direct hosted models seen in the prior 30 days already had rates. Add
+  published rates for legacy [GPT-5.1 Codex](https://developers.openai.com/api/docs/models/gpt-5.1-codex)
+  and [GPT-5 Codex](https://developers.openai.com/api/docs/models/gpt-5-codex) IDs,
+  GPT-5.1, GPT-4.1 and GPT-4o variants, plus the ChatGPT and search IDs.
+- Check all six build and development pins against PyPI. Each matches the
+  current release. GitHub lists no open Dependabot alerts.
