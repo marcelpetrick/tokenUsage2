@@ -6,7 +6,7 @@
 │ · codex-work        3.4M   22.9M   53.8M ▂▆▂▄▂▁▂▁▅▃      ▁▁▃▆█▃▅▄ ██░░░░░░  27% 2h30m ░░░░░░░░   4% 6d19h    10m       —       — │
 │ · opencode             0    175k    241k ▂ ▅   █                  —                   —                   17h09m       —       — │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Tokens per day · by account · all tokens incl. cache ─────────────────────────────────────────────── ←→ select · d/w/m · g · v ─╮
+╭─ Tokens per day · by account · all tokens incl. cache ────────────────────────────────────────────────── ←→ · d/w/m/y/l · g · v ─╮
 │ 44.0M ┤                                                                                              ▂       ▂           █       │
 │       │                        ╭─ About ─────────────────────────────────────────── esc: close ─╮    █       █           █   ▁   │
 │       │                        │ tokenUsage2 <version>                                             │    █       █           █   █   │
@@ -41,4 +41,4 @@
 │                                                                      ││ 13:33:52 codex       gpt-5.6-sol            129k    139k │
 │ Σ 7 rows           199   16.5M    325k   17.9M ≥$23.39               ││ 13:32:58 claude      claude-opus-5          114k    116k │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
- q quit  d/w/m period  ←→ select  g group  b breakdown  v metric  a account  h heatmap  s sources  p palette  t theme        golden 
+ q quit  1–5 period  ←→ select  g group  b breakdown  v metric  a account  h heatmap  s sources  p palette  t theme          golden 

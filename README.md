@@ -23,7 +23,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 A live, btop-style terminal dashboard for the tokens your coding agents burn —
 **Claude Code, Codex CLI and OpenCode**, across **every local account and
-backend**, as daily, weekly and monthly views. Read-only, offline by default,
+backend**, with daily, weekly, monthly, yearly and lifetime views. Read-only, offline by default,
 and no API keys.
 
 **Author: Marcel Petrick <mail@marcelpetrick.it>**
@@ -126,7 +126,7 @@ start and refresh only reads what was appended. The latest reference run covered
 |-------|---------|
 | **Header** | Clock, trailing 5-minute rates shown as `<total>/min incl cache · <fresh>/min fresh · 5m avg`, today / week / month / all-time totals, and optional separate Claude/OpenAI health bubbles. Green means fully operational, yellow means a partial issue or maintenance, red means all tracked components are down, and grey means unknown/checking. |
 | **Accounts** | One row per discovered account: tool, label, e-mail, plan, today/week/month/all, a 24 h sparkline, idle time, total and fresh 5-minute rates, and **5 h and weekly quotas** with reset countdowns. A `stale` percentage was observed more than an hour ago. `?% reset` means the window passed its reset time and current use is unknown. `●` marks accounts with a running agent process. |
-| **Timeline** | Stacked bars for the last N days, ISO weeks or months — coloured by account, tool, backend, model or project with 20 distinct series colours before the palette repeats. The cursor selects a bar and scrolls back through the whole history. Retained history whose split is unknown is drawn hatched (`▒`) — in the fresh, output and cost views, which cannot count it, a bucket holding it is marked `░`. The neutral `cache%` row below the dates is aligned with the buckets and shows cache reads / (fresh input + cache reads + cache writes); it is a reuse ratio, not a health status. |
+| **Timeline** | Stacked bars for days, ISO weeks, months, calendar years, or all recorded usage in a single lifetime bar. Colours group usage by account, tool, backend, model or project, with 20 distinct series colours before the palette repeats. The cursor selects a bar and scrolls back through the whole history. Retained history whose split is unknown is drawn hatched (`▒`) — in the fresh, output and cost views, which cannot count it, a bucket holding it is marked `░`. The neutral `cache%` row below the dates is aligned with the buckets and shows cache reads / (fresh input + cache reads + cache writes); it is a reuse ratio, not a health status. |
 | **Breakdown** | The selected bar by model (with backend), project, session (with its first and last request), backend, account or tool: calls, fresh input, cache read, cache write, output, total, share, and the same cache-read share of prompt tokens. |
 | **Live feed** | The newest requests as they land — model, project and token split; rows younger than 20 s are highlighted. |
 | **Heatmap** | Hour-of-day × weekday activity over the last four weeks (replaces the feed on `h`). |
@@ -146,6 +146,8 @@ window or burn episode; `--json` lists them.
 | Key | Action |
 |-----|--------|
 | `d` `w` `m` (or `1` `2` `3`) | daily / weekly / monthly buckets |
+| `y` (or `4`) | calendar-year buckets in the dashboard time zone |
+| `l` (or `5`) | lifetime summary across all recorded dates |
 | `←` `→` `[` `]` | move the bucket cursor · `PgUp` `PgDn` page · `Home` oldest · `End` now |
 | `g` | colour the timeline by account → tool → backend → model → project |
 | `b` | breakdown by model → project → session → backend → account → tool |
@@ -348,14 +350,14 @@ audit of the other projects. The tokenUsage2 column describes its current scope.
 | Data | Token Use binary + stats-cache + `threads.tokens_used` | open transcripts of running sessions | rollout quota + statusline bridge | all transcripts, own archive |
 | Codex accounts | `~/.codex` only | `~/.codex` only | per process via `CODEX_HOME` | every `CODEX_HOME`, found automatically |
 | Claude backends | not separated | not separated | n/a | Anthropic vs. each Ollama host / proxy |
-| History | a snapshot | current sessions | none | daily / weekly / monthly, survives cleanup |
+| History | a snapshot | current sessions | none | daily / weekly / monthly / yearly / lifetime, survives cleanup |
 | Claude dedup | Token Use (by message) | sums every line | n/a | by message, largest copy wins |
 
 ## Command line
 
 ```text
 tokenusage2 [--once | --json | --csv | --doctor | --import-claude-quota ACCOUNT] [--demo]
-            [--period day|week|month]
+            [--period day|week|month|year|lifetime]
             [--group account|tool|backend|model|project|session]
             [--breakdown account|tool|backend|model|project|session]
             [--metric total|fresh|output|cost] [--account LABEL_OR_ID]

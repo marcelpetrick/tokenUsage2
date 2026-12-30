@@ -50,7 +50,7 @@ recovery before they can be displayed.
 
 A live, read-only terminal dashboard (in the spirit of btop, abtop and
 AgentWhileTrue) that shows how many tokens every local coding agent burns,
-per tool, per account and per backend, as daily, weekly and monthly views.
+per tool, per account and per backend, with daily, weekly, monthly, yearly and lifetime views.
 
 See the [latest release](https://github.com/marcelpetrick/tokenUsage2/releases/latest)
 for its verified version. Press `i` for the About overlay and `p` to explore saved category palettes;
@@ -115,9 +115,10 @@ Implemented across releases (✓) and backlog (·):
 - ✓ Accounts panel: one row per discovered account — tool, label, identity
   (e-mail, redactable), plan, today/week/month, 24 h sparkline, last activity,
   **live quota bars** (5 h and weekly) with reset countdown.
-- ✓ Timeline: stacked bars for the last N days / ISO weeks / months, coloured
-  by account, tool, backend, model or project with 20 colours before repetition;
-  a cursor selects a bucket and scrolls back through history.
+- ✓ Timeline: stacked bars for days, ISO weeks, months and calendar years,
+  plus a single lifetime bar. Colours group usage by account, tool, backend,
+  model or project with 20 colours before repetition. The cursor selects a
+  bucket and scrolls back through history.
 - ✓ Breakdown of the selected bucket by model, project, session, backend,
   account or tool: calls, fresh input, cache read, cache write, output, total,
   cost and share bar.
@@ -568,3 +569,10 @@ that CI run. Verify the badge values after the first master run.
   their published cache and base rates ahead of the Claude 5 family rules.
   Verify the existing OpenAI flagship rates and add the published rates for
   missing GPT-6 variants and older GPT Pro and nano variants.
+
+## 26. Yearly and lifetime overviews (0.17.0)
+
+- Use local January 1 boundaries for the yearly timeline and one bucket
+  through the current instant for lifetime usage.
+- Expose both periods in the dashboard, private view preferences and CLI
+  exports. Press `y` or `4` for years and `l` or `5` for lifetime.

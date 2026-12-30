@@ -154,7 +154,7 @@ THEME_NAMES = tuple(THEMES)
 
 HELP_LINES = (
     "q          quit",
-    "d w m      daily, weekly or monthly buckets (also 1 2 3)",
+    "d w m y l  day, week, month, year or lifetime (also 1 2 3 4 5)",
     "← → [ ]    move the bucket cursor (scrolls back through history)",
     "PgUp PgDn  page back / forward     Home  oldest data     End  current bucket",
     "g          colour the timeline by account, tool, backend or model",
@@ -177,7 +177,7 @@ HELP_LINES = (
 )
 HINTS = (
     ("q", "quit"),
-    ("d/w/m", "period"),
+    ("1–5", "period"),
     ("←→", "select"),
     ("g", "group"),
     ("b", "breakdown"),
@@ -640,8 +640,14 @@ def stack_cells(
 def draw_timeline(canvas: Canvas, rect: Rect, snapshot: Snapshot, view: View) -> None:
     metric = snapshot.metric
     measure = "Cost" if metric is Metric.COST else "Tokens"
-    title = f"{measure} per {snapshot.period} · by {snapshot.group} · {METRIC_HELP[metric]}"
-    canvas.box(rect, title, "←→ select · d/w/m · g · v")
+    heading = (
+        f"Lifetime {measure.lower()}"
+        if snapshot.period is Period.LIFETIME
+        else f"{measure} per {snapshot.period}"
+    )
+    title = f"{heading} · by {snapshot.group} · {METRIC_HELP[metric]}"
+    hint = "d/w/m/y/l · g · v" if snapshot.period is Period.LIFETIME else "←→ · d/w/m/y/l · g · v"
+    canvas.box(rect, title, hint)
     inner_x, inner_y = rect.x + 1, rect.y + 1
     inner_w, inner_h = rect.w - 2, rect.h - 2
     trend = inner_h >= 8  # room for the cache-efficiency row under the labels
@@ -755,7 +761,11 @@ def draw_breakdown(canvas: Canvas, rect: Rect, snapshot: Snapshot, view: View) -
     extra = BREAKDOWN_EXTRA.get(snapshot.detail)
     columns = [Column(str(snapshot.detail), 10, "<", 0, flex=True)]
     if extra:
-        columns.append(Column(extra, 18, "<", 6))
+        date_range = snapshot.detail is GroupBy.SESSION and snapshot.period in (
+            Period.YEAR,
+            Period.LIFETIME,
+        )
+        columns.append(Column(extra, 23 if date_range else 18, "<", 6))
     columns += [
         Column("calls", 6, ">", 3),
         Column("fresh", 7, ">", 4),
@@ -946,7 +956,7 @@ def draw_header(
             canvas.put(len(left) + (room - len(middle)) // 2, 0, middle, "header")
 
 
-def draw_footer(canvas: Canvas, rect: Rect, status: str, alert: str = "") -> None:
+def draw_footer(canvas: Canvas, rect: Rect, status: str, alert: str, *, selectable: bool) -> None:
     """Key hints on the left; the status — or an active alert — on the right."""
     style = "dim"
     if alert:
@@ -955,6 +965,8 @@ def draw_footer(canvas: Canvas, rect: Rect, status: str, alert: str = "") -> Non
     limit = rect.w - len(status) - 2
     x = 1
     for key, description in HINTS:
+        if key == "←→" and not selectable:
+            continue
         if x + len(key) + len(description) + 3 > limit:
             break
         x = canvas.put(x, rect.y, key, "accent")
@@ -1012,7 +1024,13 @@ def render(
             draw_heatmap(canvas, frame.right, snapshot)
         else:
             draw_feed(canvas, frame.right, snapshot, tz, names, view.redact)
-    draw_footer(canvas, frame.footer, status, alert or status_problem(provider_statuses))
+    draw_footer(
+        canvas,
+        frame.footer,
+        status,
+        alert or status_problem(provider_statuses),
+        selectable=snapshot.period is not Period.LIFETIME,
+    )
     if view.help:
         draw_overlay(canvas, "Keys", HELP_LINES)
     elif view.sources:

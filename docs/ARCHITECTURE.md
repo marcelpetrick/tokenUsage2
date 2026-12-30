@@ -24,6 +24,10 @@ explains how the parts fit together.
   resolved at display time, so a presentation change never rewrites history.
 - Rendering produces plain strings on a cell canvas, so every frame can be
   tested without a terminal.
+- Timeline aggregation uses local calendar boundaries for days, ISO weeks,
+  months and years. The lifetime view groups all events through the snapshot
+  time into one bucket. Both the timeline and selected breakdown use the
+  same account filter, and exports reuse the same aggregation.
 
 ## Level 1: system context
 

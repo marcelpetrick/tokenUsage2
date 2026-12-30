@@ -11,6 +11,7 @@ import termios
 import time
 from collections.abc import Sequence
 from dataclasses import replace
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -29,6 +30,7 @@ from tokenusage2.tui import (
     _decode_keys,
     _terminate,
     bucket_count,
+    data_span,
     decode_keys,
     export_view,
     run,
@@ -313,6 +315,28 @@ def test_bucket_count_follows_width_and_history() -> None:
     assert bucket_count(view, 160, 48, 4, span=3) == 14
     assert bucket_count(view, 160, 48, 4, span=30) == 30
     assert bucket_count(View(period=Period.MONTH), 160, 48, 4, span=200) == 36
+
+
+@pytest.mark.parametrize(("keys", "period"), [("y4", Period.YEAR), ("l5", Period.LIFETIME)])
+def test_long_period_keys_and_cursor(keys: str, period: Period) -> None:
+    now = datetime(2026, 1, 5, 12, tzinfo=BERLIN).timestamp()
+    source = DemoSource(BERLIN, clock=lambda: now, days=8)
+    view = View()
+    controller = Controller(view)
+    for key in keys:
+        controller.handle("m", [])
+        controller.handle("home", [])
+        controller.handle(key, [])
+        assert (view.period, view.cursor) == (period, 0)
+    controller.handle("home", [])
+    assert view.cursor == (10**6 if period is Period.YEAR else 0)
+    span = data_span(source, view, now, BERLIN)
+    assert span == (2 if period is Period.YEAR else 1)
+    count = bucket_count(view, 100, 40, 4, span)
+    snapshot = take_snapshot(source, view, now=now, tz=BERLIN, count=count)
+    assert len(snapshot.buckets) == span
+    assert view.cursor == span - 1
+    assert snapshot.selected == 0
 
 
 def test_terminal_session_restores_the_tty() -> None:

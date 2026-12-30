@@ -34,9 +34,14 @@ PERIOD_KEYS = {
     "2": Period.WEEK,
     "m": Period.MONTH,
     "3": Period.MONTH,
+    "y": Period.YEAR,
+    "4": Period.YEAR,
+    "l": Period.LIFETIME,
+    "5": Period.LIFETIME,
 }
-MAX_BUCKETS = {Period.DAY: 120, Period.WEEK: 52, Period.MONTH: 36}
-MIN_BUCKETS = {Period.DAY: 14, Period.WEEK: 8, Period.MONTH: 6}
+CURSOR_KEYS = {"left", "[", ",", "right", "]", ".", "pgup", "pgdn", "home", "end"}
+MAX_BUCKETS = {Period.DAY: 120, Period.WEEK: 52, Period.MONTH: 36, Period.YEAR: 36}
+MIN_BUCKETS = {Period.DAY: 14, Period.WEEK: 8, Period.MONTH: 6, Period.YEAR: 1}
 INTERVALS = (0.5, 1.0, 2.0, 5.0, 10.0, 30.0)
 GROUPS = (GroupBy.ACCOUNT, GroupBy.TOOL, GroupBy.BACKEND, GroupBy.MODEL, GroupBy.PROJECT)
 DETAILS = (
@@ -141,6 +146,8 @@ class Controller:
         elif key in PERIOD_KEYS:
             if PERIOD_KEYS[key] is not view.period:
                 view.period, view.cursor = PERIOD_KEYS[key], 0
+        elif view.period is Period.LIFETIME and key in CURSOR_KEYS:
+            return None
         elif key in {"left", "[", ","}:
             view.cursor += 1
         elif key in {"right", "]", "."}:
@@ -217,7 +224,11 @@ def take_snapshot(
 
 def data_span(source: Source, view: View, now: float, tz: tzinfo) -> int | None:
     """How many buckets the loaded history covers, oldest event to now."""
+    if view.period is Period.LIFETIME:
+        return 1
     events = source.events()
+    if view.period is Period.YEAR and (not events or events[0].ts > now):
+        return 1
     if not events:
         return None
     return (
@@ -234,8 +245,12 @@ def bucket_count(
     view: View, width: int, height: int, accounts: int, span: int | None = None
 ) -> int:
     """Buckets to show: as many as fit, but no more than the history covers."""
+    if view.period is Period.LIFETIME:
+        return 1
     wanted = MAX_BUCKETS[view.period] if span is None else max(MIN_BUCKETS[view.period], span)
     capacity = layout(width, height, accounts).capacity
+    if view.period is Period.YEAR:
+        capacity //= 2  # four cells per calendar-year label
     return max(1, min(capacity, MAX_BUCKETS[view.period], wanted))
 
 

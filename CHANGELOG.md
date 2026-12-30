@@ -10,6 +10,15 @@ All notable changes to tokenUsage2. Versions follow semantic versioning; the
 archive schema version is noted whenever it changes, because an older build
 refuses a newer archive.
 
+## 0.17.0
+
+### Added
+
+- Press `y` or `4` for calendar-year buckets and `l` or `5` for a single
+  lifetime bucket. Both views support the usual metrics, groupings, breakdowns,
+  account filters and exports. Use `--period year` or `--period lifetime` on
+  the command line.
+
 ## 0.16.7
 
 ### Fixed

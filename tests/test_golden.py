@@ -17,6 +17,7 @@ After an intentional output change, regenerate the files and review the diff:
 import os
 import re
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -178,8 +179,19 @@ def test_demo_output_is_unchanged(
 
 @pytest.mark.parametrize("name", sorted(HOME_CASES))
 def test_home_output_is_unchanged(
-    name: str, home: FakeHome, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    name: str,
+    home: FakeHome,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    scan = LiveSource.scan
+
+    def scan_with_fixed_duration(source, progress=None):
+        return replace(scan(source, progress), seconds=0.0)
+
+    # The duration affects footer alignment before output normalization runs.
+    monkeypatch.setattr(LiveSource, "scan", scan_with_fixed_duration)
     out = _run(HOME_CASES[name], home.env, tmp_path, capsys)
     _check(name, _normalise(out, tmp_path))
 

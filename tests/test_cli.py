@@ -2,6 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+import csv
 import io
 import json
 import runpy
@@ -441,6 +442,40 @@ def test_exports_cover_the_whole_history(
     assert len(json.loads(out)["buckets"]) == 91
     code, out, _ = call(["--demo", "--csv", "--tz", "UTC"], env, tmp_path, capsys)
     assert len({line.split(",")[1] for line in out.splitlines()[1:]}) == 91
+
+
+@pytest.mark.parametrize(
+    ("period", "labels"), [("year", ["2025", "2026"]), ("lifetime", ["Lifetime"])]
+)
+def test_long_period_exports_reconcile_with_filtered_all_time(
+    period: str, labels: list[str], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    now = datetime(2026, 1, 5, 12, tzinfo=UTC).timestamp()
+    args = ["--demo", "--tz", "UTC", "--period", period, "--metric", "cost", "--account", "codex"]
+    env = {"HOME": str(tmp_path)}
+    assert main([*args, "--json"], env=env, clock=lambda: now) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert [bucket["label"] for bucket in data["buckets"]] == labels
+    assert (
+        sum(bucket["total"]["total"] for bucket in data["buckets"])
+        == data["totals"]["all"]["total"]
+    )
+    assert sum(bucket["total"]["cost"] for bucket in data["buckets"]) == pytest.approx(
+        data["totals"]["all"]["cost"]
+    )
+    assert data["breakdown"]["bucket"] == labels[-1]
+    assert main([*args, "--csv"], env=env, clock=lambda: now) == 0
+    rows = list(csv.DictReader(io.StringIO(capsys.readouterr().out)))
+    assert [(row["period"], row["bucket"], row["group"]) for row in rows] == [
+        (period, label, "codex") for label in labels
+    ]
+    assert (
+        main([*args, "--once", "--width", "100", "--height", "40"], env=env, clock=lambda: now) == 0
+    )
+    frame = capsys.readouterr().out
+    assert ("Cost per year" if period == "year" else "Lifetime cost") in frame
+    assert f"{labels[-1]} · by model" in frame
+    assert ("←→ select" in frame.splitlines()[-1]) == (period == "year")
 
 
 def test_a_corrupt_archive_is_a_clear_error_not_a_traceback(

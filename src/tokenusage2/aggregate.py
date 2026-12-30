@@ -40,6 +40,8 @@ class Period(StrEnum):
     DAY = "day"
     WEEK = "week"
     MONTH = "month"
+    YEAR = "year"
+    LIFETIME = "lifetime"
 
 
 class GroupBy(StrEnum):
@@ -58,7 +60,13 @@ class Metric(StrEnum):
     COST = "cost"
 
 
-DEFAULT_BUCKETS = {Period.DAY: 30, Period.WEEK: 16, Period.MONTH: 12}
+DEFAULT_BUCKETS = {
+    Period.DAY: 30,
+    Period.WEEK: 16,
+    Period.MONTH: 12,
+    Period.YEAR: 1,
+    Period.LIFETIME: 1,
+}
 METRIC_HELP = {
     Metric.TOTAL: "all tokens incl. cache",
     Metric.FRESH: "fresh input + output",
@@ -221,6 +229,8 @@ def period_start(period: Period, day: date) -> date:
         return day - timedelta(days=day.weekday())
     if period is Period.MONTH:
         return day.replace(day=1)
+    if period is Period.YEAR:
+        return date(day.year, 1, 1)
     return day
 
 
@@ -229,6 +239,8 @@ def shift(period: Period, start: date, steps: int) -> date:
         return start + timedelta(days=steps)
     if period is Period.WEEK:
         return start + timedelta(weeks=steps)
+    if period is Period.YEAR:
+        return date(start.year + steps, 1, 1)
     months = start.year * 12 + start.month - 1 + steps
     return date(months // 12, months % 12 + 1, 1)
 
@@ -238,6 +250,8 @@ def periods_back(period: Period, earlier: date, later: date) -> int:
     first, last = period_start(period, earlier), period_start(period, later)
     if period is Period.MONTH:
         return (last.year * 12 + last.month) - (first.year * 12 + first.month)
+    if period is Period.YEAR:
+        return last.year - first.year
     days = (last - first).days
     return days // 7 if period is Period.WEEK else days
 
@@ -253,6 +267,11 @@ def labels(period: Period, start: date) -> tuple[str, str]:
         return f"W{week:02d}", f"week {week} · {start:%d %b} - {start + timedelta(days=6):%d %b}"
     if period is Period.MONTH:
         return f"{start:%b}", f"{start:%B %Y}"
+    if period is Period.YEAR:
+        year = f"{start.year:04d}"
+        return year, year
+    if period is Period.LIFETIME:
+        return "All", "Lifetime"
     return f"{start:%d}", f"{start:%a %d %b %Y}"
 
 
@@ -498,12 +517,27 @@ def build_snapshot(
         return price(event.tool, event.model, event.route)
 
     today = datetime.fromtimestamp(now, tz).date()
-    count = count or DEFAULT_BUCKETS[period]
-    cursor = min(max(0, cursor), MAX_CURSOR)
-    window_back = max(0, cursor - (count - 1))
-    newest = shift(period, period_start(period, today), -window_back)
-    starts = [shift(period, newest, step) for step in range(-(count - 1), 2)]
-    edges = [midnight(day, tz) for day in starts]
+    if period is Period.LIFETIME:
+        start_ts = timestamps[0] if visible_stop else midnight(today, tz)
+        starts = [datetime.fromtimestamp(start_ts, tz).date()]
+        edges = [start_ts, visible_end]
+        selected = 0
+    else:
+        count = count or DEFAULT_BUCKETS[period]
+        cursor_limit = MAX_CURSOR
+        if period is Period.YEAR:
+            count = min(count, today.year)
+            cursor_limit = today.year - 1
+        cursor = min(max(0, cursor), cursor_limit)
+        window_back = max(0, cursor - (count - 1))
+        newest = shift(period, period_start(period, today), -window_back)
+        starts = [shift(period, newest, step) for step in range(-(count - 1), 1)]
+        edges = [midnight(day, tz) for day in starts]
+        if period is Period.YEAR and newest.year == date.max.year:
+            edges.append(visible_end)
+        else:
+            edges.append(midnight(shift(period, newest, 1), tz))
+        selected = count - 1 - (cursor - window_back)
     day_start = midnight(today, tz)
     week_start = midnight(period_start(Period.WEEK, today), tz)
     month_start = midnight(period_start(Period.MONTH, today), tz)
@@ -520,13 +554,13 @@ def build_snapshot(
     ):
         for name, start in (("month", month_start), ("week", week_start), ("today", day_start)):
             index = bisect_left(edges, start)
-            if index < len(starts) - 1 and edges[index] == start:
+            if index < len(starts) and edges[index] == start:
                 reusable_starts[name] = index
     reuse_accounts = bool(reusable_starts)
     bucket_accounts: dict[str, str] = {}
 
     buckets = []
-    for index, start in enumerate(starts[:-1]):
+    for index, start in enumerate(starts):
         short, long = labels(period, start)
         buckets.append(Bucket(start, edges[index], edges[index + 1], short, long))
     session_labels: dict[tuple[str, str], str] = {}
@@ -570,7 +604,6 @@ def build_snapshot(
         key for key, weight in sorted(weights.items(), key=lambda kv: (-kv[1], kv[0])) if weight > 0
     ]
 
-    selected = count - 1 - (cursor - window_back)
     breakdown_rows: dict[tuple[str, str], BreakdownRow] = {}
     if buckets:
         chosen = buckets[selected]
@@ -590,11 +623,12 @@ def build_snapshot(
                 row.first_ts = event.ts
             row.last_ts = event.ts
     if detail is GroupBy.SESSION:
+        stamp = "%Y-%m-%d" if period in (Period.YEAR, Period.LIFETIME) else "%H:%M"
         for row in breakdown_rows.values():
             first, last = (
                 datetime.fromtimestamp(ts or 0.0, tz) for ts in (row.first_ts, row.last_ts)
             )
-            row.extra = f"{first:%H:%M} → {last:%H:%M}"
+            row.extra = f"{first:{stamp}} → {last:{stamp}}"
     breakdown = sorted(
         breakdown_rows.values(), key=lambda row: (-row.tally.value(metric), row.name)
     )

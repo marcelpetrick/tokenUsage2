@@ -7,7 +7,7 @@
 │ · codex           me@example.com                3.3k    3.3k    3.3k                       █  stale     22% 1h00m stale     60% 1d00h  1h55m       —       — │
 │ · opencode        —                              125     125     125                       █  —                   —                    1h00m       —       — │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Tokens per day · by account · all tokens incl. cache ─────────────────────────────────────────────────────────────────────────── ←→ select · d/w/m · g · v ─╮
+╭─ Tokens per day · by account · all tokens incl. cache ────────────────────────────────────────────────────────────────────────────── ←→ · d/w/m/y/l · g · v ─╮
 │  5.3k ┤                                        ░░░░░░░                                                                         ▂▂▂▂▂▂▂   5.3k███             │
 │       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
 │       │                                        ▒▒▒▒▒▒▒                                                                         ███████   ███████             │
@@ -45,4 +45,4 @@
 │                                                                                      ││                                                                      │
 │ Σ 4 rows             5    1.5k    3.1k  100tok  575tok    5.3k  ≥$0.02               ││                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────╯
- q quit  d/w/m period  ←→ select  g group  b breakdown  v metric  a account  h heatmap  s sources  p palette  t theme   7 events · scan <n> ms · refresh every 2s 
+ q quit  1–5 period  ←→ select  g group  b breakdown  v metric  a account  h heatmap  s sources  p palette  t theme     7 events · scan <n> ms · refresh every 2s 

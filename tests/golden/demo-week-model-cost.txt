@@ -6,7 +6,7 @@
 │ · codex-work           $7.95  $66.46    $156 ▁▆▂▆▂▅▂▁▂▂▅▃      ▁▁▃█▇█ ██░░░░░░  27% 2h30m ░░░░░░░░   4% 6d19h    17m │
 │ · opencode                $0      $0      $0 ▁▂▂ ▅   █          ▃ ▄   —                   —                    2h06m │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Cost per week · by model · standard-rate estimate (USD) ──────────────────────────────── ←→ select · d/w/m · g · v ─╮
+╭─ Cost per week · by model · standard-rate estimate (USD) ─────────────────────────────────── ←→ · d/w/m/y/l · g · v ─╮
 │  $246 ┤                                                                             ▃▃▃▃▃▃ ██████                    │
 │       │                                                                      ▅▅▅▅▅▅ ██████ ██████                    │
 │       │                                                               ▄▄▄▄▄▄ ██████ ██████ ██████                    │
@@ -37,4 +37,4 @@
 │                                                                ││ 11:42:15 codex-work  gpt-6-astra     62.0k   75.4k │
 │ Σ 6 rows            118M    2.3M    128M   ≥$164               ││ 11:41:10 codex-work  gpt-6-astra     15.6k   19.2k │
 ╰────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────╯
- q quit  d/w/m period  ←→ select  g group  b breakdown  v metric           17,716 events · scan <n> ms · refresh every 2s 
+ q quit  1–5 period  ←→ select  g group  b breakdown  v metric             17,716 events · scan <n> ms · refresh every 2s 

@@ -48,7 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="tokenusage2",
         description="Live token usage of Claude Code, Codex CLI and OpenCode across every "
-        "local account, as daily, weekly and monthly views.",
+        "local account, with daily, weekly, monthly, yearly and lifetime views.",
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--once", action="store_true", help="print one frame and exit")

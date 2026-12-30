@@ -87,6 +87,65 @@ def test_labels() -> None:
     assert labels(Period.MONTH, date(2026, 9, 1)) == ("Sep", "September 2026")
 
 
+def test_year_view_uses_local_january_boundaries_and_scrolls() -> None:
+    new_year = datetime(2026, 1, 1, tzinfo=BERLIN).timestamp()
+    events = [ev(new_year - 1), ev(new_year, "b"), ev(NOW)]
+    snapshot = snap(events, period=Period.YEAR, count=2)
+    assert [(b.start, b.short, b.total.calls) for b in snapshot.buckets] == [
+        (date(2025, 1, 1), "2025", 1),
+        (date(2026, 1, 1), "2026", 2),
+    ]
+    assert snapshot.buckets[0].end_ts == new_year
+    older = snap(events, period=Period.YEAR, count=1, cursor=1)
+    assert older.selected_bucket is not None
+    assert older.selected_bucket.long == "2025"
+    assert older.breakdown[0].tally.total == 100
+
+
+@pytest.mark.parametrize("year", [2026, 9999])
+def test_year_cursor_stays_in_date_range(year: int) -> None:
+    now = datetime(year, 9, 10, tzinfo=BERLIN).timestamp()
+    for cursor, expected in [(0, year), (10**9, 1)]:
+        snapshot = build_snapshot([], [], [], now=now, tz=BERLIN, period=Period.YEAR, cursor=cursor)
+        assert snapshot.buckets[0].start == date(expected, 1, 1)
+
+
+def test_lifetime_uses_filtered_history_and_current_time() -> None:
+    old = datetime(2022, 4, 2, 12, tzinfo=BERLIN).timestamp()
+    events = [
+        ev(old - 86400, "b"),
+        ev(old, usage=Usage(unsplit=50)),
+        ev(at(5)),
+        ev(NOW),
+        ev(NOW + 1),
+    ]
+    snapshot = snap(
+        events,
+        period=Period.LIFETIME,
+        account_filter="a",
+        count=30,
+        cursor=500,
+        detail=GroupBy.SESSION,
+    )
+    assert snapshot.selected == 0
+    (bucket,) = snapshot.buckets
+    assert (bucket.start, bucket.long) == (date(2022, 4, 2), "Lifetime")
+    assert bucket.total == snapshot.all
+    assert (bucket.total.total, bucket.total.calls, bucket.total.unsplit) == (250, 2, 50)
+    assert set(bucket.groups) == {"alpha"}
+    (row,) = snapshot.breakdown
+    assert row.extra == "2022-04-02 → 2026-09-10"
+    assert row.tally.total == 250
+
+
+def test_lifetime_without_visible_events_still_has_one_bucket() -> None:
+    snapshot = snap([ev(NOW + 1)], period=Period.LIFETIME)
+    (bucket,) = snapshot.buckets
+    assert bucket.start == TODAY
+    assert bucket.total.total == 0
+    assert not snapshot.breakdown
+
+
 def test_the_dst_change_day_is_exactly_one_bucket() -> None:
     now = datetime(2026, 10, 26, 12, tzinfo=BERLIN).timestamp()
     snapshot = build_snapshot([], [], [], now=now, tz=BERLIN, count=3)

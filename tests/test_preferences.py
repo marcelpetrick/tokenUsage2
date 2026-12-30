@@ -20,10 +20,11 @@ from tokenusage2.preferences import (
 from tokenusage2.render import View
 
 
-def test_preferences_round_trip_privately_and_reset(tmp_path: Path) -> None:
+@pytest.mark.parametrize("period", [Period.WEEK, Period.YEAR, Period.LIFETIME])
+def test_preferences_round_trip_privately_and_reset(tmp_path: Path, period: Period) -> None:
     path = tmp_path / "state" / "tokenusage2" / "view.json"
     chosen = Preferences(
-        period=Period.WEEK,
+        period=period,
         group=GroupBy.MODEL,
         metric=Metric.COST,
         detail=GroupBy.PROJECT,
